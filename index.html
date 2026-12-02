@@ -89,7 +89,7 @@
         .bottom-action-inner { width: 100%; max-width: 620px; display: flex; justify-content: center; }
         .btn-huge { height: 75px !important; font-size: 20px !important; border-radius: 16px !important; font-weight: bold; margin: 0 !important; width: 100%; display: flex; justify-content: center; align-items: center; }
         #action-buttons { width: 100%; display: flex; justify-content: space-between; gap: 15px; margin: 0; }
-        #action-buttons .btn { width: 100%; padding: 0; } 
+        #action-buttons .btn { width: 100%; padding: 0; flex:1; min-width:0; } 
     </style>
     
     <script>
@@ -7322,6 +7322,9 @@ const listeningBank = [
 ];
 
     </script>
+    <script>
+        document.write('<script src="ondoku.js?t=' + new Date().getTime() + '"><\/script>');
+    </script>
 </head>
 <body>
 <div id="app">
@@ -7338,9 +7341,32 @@ const listeningBank = [
                 <option value="kanji">✍️ 汉字练习题库</option>
                 <option value="falseFriends">⚠️ 汉字陷阱 (同形异义)</option>
                 <option value="listening">🎧 N1 听力专项词库（800词）</option>
+                <option value="ondoku">🎧 N1 音読语汇专项（3251词）</option>
             </select>
         </div>
 
+        <div id="ondoku-tools" class="settings-box hidden" style="border-left-color:#3498db;background:#eef7ff;">
+            <strong style="color:#2980b9;">🎧 音読語彙・快速筛查</strong>
+            <select id="ondoku-range" style="margin:8px 0;">
+                <option value="priority">你近期漏听的原表词（12词）</option>
+                <option value="new">尚未学习的词（最多500词）</option>
+                <option value="1-500">ID 1–500（500词）</option>
+<option value="501-1000">ID 501–1000（500词）</option>
+<option value="1001-1500">ID 1001–1500（500词）</option>
+<option value="1501-2000">ID 1501–2000（500词）</option>
+<option value="2001-2500">ID 2001–2500（500词）</option>
+<option value="2501-3000">ID 2501–3000（500词）</option>
+<option value="3001-3251">ID 3001–3251（251词）</option>
+                <option value="all">全部3251词</option>
+                <option value="weak">历史薄弱词（含反应慢）</option>
+            </select>
+            <select id="ondoku-prompt" style="margin:4px 0 8px;">
+                <option value="kana">TTS＋纯假名</option>
+                <option value="audio">仅音频（不显示文字）</option>
+            </select>
+            <p style="font-size:12px;color:#7f8c8d;">每词只判定一次，不插入重复题。反应慢和不认识均记入弱点；可在结束后复习。原表含少量非音读词，读音释义未逐条辞典复核。</p>
+            <button class="btn btn-primary" style="width:100%;margin:0;" onclick="startOndokuScreen()">🎧 开始音读筛查</button>
+        </div>
         <div id="listening-tools" class="settings-box hidden" style="border-left-color:#3498db;background:#eef7ff;">
             <strong style="color:#2980b9;">🎧 听力专项・快速筛查</strong>
             <select id="listening-domain" style="margin:8px 0;">
@@ -7516,13 +7542,14 @@ const listeningBank = [
             </div>
         </div>
 
-        <p class="keyboard-hint" style="margin-bottom: 80px;">⌨️ PC快捷键：[Space]解答 | [←]もう一度 | [→]覚えた | [↑]发音</p>
+        <p class="keyboard-hint" style="margin-bottom: 80px;">⌨️ PC快捷键：[Space]解答 | [←]もう一度 | [→]覚えた | [↑]发音 | [4]反应慢（音读筛查）</p>
 
         <div class="bottom-action-bar">
             <div class="bottom-action-inner">
                 <button id="btn-show-answer" class="btn btn-primary btn-huge" onclick="showAnswer()">解答を表示</button>
                 <div id="action-buttons" class="hidden">
                     <button class="btn btn-danger btn-huge" onclick="markWord('forgotten')">もう一度</button>
+                    <button id="btn-slow" class="btn btn-warning btn-huge hidden" onclick="markWord('slow')">反应慢</button>
                     <button class="btn btn-success btn-huge" onclick="markWord('known')">覚えた</button>
                 </div>
             </div>
@@ -7534,6 +7561,7 @@ const listeningBank = [
         <div class="stat-box">
             <p>✅ 初回判定【覚えた】：<span id="stat-known-count" style="color:#2ecc71; font-weight:bold; font-size: 18px;">0</span> 个</p>
             <p>❌ 初回判定【もう一度】：<span id="stat-forgot-count" style="color:#e74c3c; font-weight:bold; font-size: 18px;">0</span> 个</p>
+            <p id="stat-slow-row" class="hidden" style="color:#e67e22;">其中反应慢：<span id="stat-slow-count">0</span> 个（已计入上方薄弱词）</p>
             <p style="margin-top: 15px; font-size: 12px; color: #8e44ad; font-weight:bold;">* 仅该单词在本次会话的初次反应会计入忘却曲线。</p>
             <p id="save-notice" style="margin-top: 10px; font-size: 13px; color: #7f8c8d; border-top: 1px dashed #ccc; padding-top: 10px;">💾 学习记录已自动保存。</p>
         </div>
@@ -7606,9 +7634,9 @@ const listeningBank = [
     function switchDictionary() {
         activeBankName = document.getElementById('dictionary-select').value;
         updateListeningTools();
-        if (activeBankName === 'listening') {
+        if (activeBankName === 'listening' || activeBankName === 'ondoku') {
             document.getElementById('study-mode-select').value = 'jp2cn';
-            document.getElementById('prompt-type-select').value = 'audio';
+            document.getElementById('prompt-type-select').value = activeBankName === 'ondoku' ? 'kana' : 'audio';
         } else {
             document.getElementById('prompt-type-select').value = localStorage.getItem('n1_prompt_type') || 'standard';
         }
@@ -7619,6 +7647,7 @@ const listeningBank = [
 
     function updateListeningTools() {
         document.getElementById('listening-tools').classList.toggle('hidden', activeBankName !== 'listening');
+        document.getElementById('ondoku-tools').classList.toggle('hidden', activeBankName !== 'ondoku');
     }
 
     function startListeningScreen() {
@@ -7628,7 +7657,24 @@ const listeningBank = [
         sessionMode = 'screening'; initSession(words);
     }
 
+    const ondokuPriority = new Set(["勧誘", "密集", "拠点", "指摘", "汚職", "細工", "繊維", "識別", "負担", "追求", "陳列", "隔週"]);
+    function startOndokuScreen() {
+        if (activeBankName !== 'ondoku') return;
+        let bank = getCurrentBank();
+        if (!bank.length) return alert('未加载 ondoku.js，请确认与 index.html 位于同一目录。');
+        let range = document.getElementById('ondoku-range').value;
+        let logs = getLogs(), studied = new Set(logs.map(l=>l.wordId));
+        let weak = new Set(logs.filter(l=>l.status==='forgotten').map(l=>l.wordId));
+        let selected = bank;
+        if (range === 'priority') selected = bank.filter(w=>ondokuPriority.has(w.kanji));
+        else if (range === 'new') selected = bank.filter(w=>!studied.has(w.id)).slice(0,500);
+        else if (range === 'weak') selected = bank.filter(w=>weak.has(w.id));
+        else if (range !== 'all') { let [a,b] = range.split('-').map(Number); selected = bank.filter(w=>w.id>=a && w.id<=b); }
+        if (!selected.length) return alert('该范围没有可学习的词。');
+        sessionMode = 'screening'; initSession(selected);
+    }
     function getCurrentBank() {
+        if (activeBankName === 'ondoku') return typeof ondokuBank !== 'undefined' ? ondokuBank : [];
         if (activeBankName === 'listening') return listeningBank;
         if (activeBankName === 'hiragana') return typeof hiraganaBank !== 'undefined' ? hiraganaBank : [];
         if (activeBankName === 'kundoku') return typeof kundokuBank !== 'undefined' ? kundokuBank : [];
@@ -7643,6 +7689,7 @@ const listeningBank = [
         if (activeBankName === 'kanji') return 'vocab_logs_kanji';
         if (activeBankName === 'falseFriends') return 'vocab_logs_falsefriends';
         if (activeBankName === 'listening') return 'vocab_logs_listening';
+        if (activeBankName === 'ondoku') return 'vocab_logs_ondoku';
         return activeBankName === 'hiragana' ? 'vocab_logs' : 'vocab_logs_kundoku'; 
     }
     
@@ -7651,6 +7698,7 @@ const listeningBank = [
         if (activeBankName === 'kanji') return 'srs_data_kanji';
         if (activeBankName === 'falseFriends') return 'srs_data_falsefriends';
         if (activeBankName === 'listening') return 'srs_data_listening';
+        if (activeBankName === 'ondoku') return 'srs_data_ondoku';
         return activeBankName === 'hiragana' ? 'srs_data' : 'srs_data_kundoku'; 
     }
 
@@ -7785,12 +7833,14 @@ const listeningBank = [
             kanji: JSON.parse(localStorage.getItem('vocab_logs_kanji') || '[]'),
             falseFriends: JSON.parse(localStorage.getItem('vocab_logs_falsefriends') || '[]'),
             listening: JSON.parse(localStorage.getItem('vocab_logs_listening') || '[]'),
+            ondoku: JSON.parse(localStorage.getItem('vocab_logs_ondoku') || '[]'),
             srs_hiragana: JSON.parse(localStorage.getItem('srs_data') || '{}'),
             srs_kundoku: JSON.parse(localStorage.getItem('srs_data_kundoku') || '{}'),
             srs_personal: JSON.parse(localStorage.getItem('srs_data_personal') || '{}'),
             srs_kanji: JSON.parse(localStorage.getItem('srs_data_kanji') || '{}'),
             srs_falseFriends: JSON.parse(localStorage.getItem('srs_data_falsefriends') || '{}'),
-            srs_listening: JSON.parse(localStorage.getItem('srs_data_listening') || '{}')
+            srs_listening: JSON.parse(localStorage.getItem('srs_data_listening') || '{}'),
+            srs_ondoku: JSON.parse(localStorage.getItem('srs_data_ondoku') || '{}')
         };
     }
 
@@ -7822,6 +7872,8 @@ const listeningBank = [
         if (data.srs_falseFriends) localStorage.setItem('srs_data_falsefriends', JSON.stringify(data.srs_falseFriends));
         if (data.listening) localStorage.setItem('vocab_logs_listening', JSON.stringify(data.listening));
         if (data.srs_listening) localStorage.setItem('srs_data_listening', JSON.stringify(data.srs_listening));
+        if (data.ondoku) localStorage.setItem('vocab_logs_ondoku', JSON.stringify(data.ondoku));
+        if (data.srs_ondoku) localStorage.setItem('srs_data_ondoku', JSON.stringify(data.srs_ondoku));
         cleanUpDuplicateLogs(); updateHistoryCalendar(); updateDueCountDisplay();
     }
 
@@ -7831,8 +7883,8 @@ const listeningBank = [
         localStorage.setItem('cloud_bin_id', binId); localStorage.setItem('cloud_api_key', apiKey);
         let rawData = getCombinedLogs();
         let payloadData = {
-            h: minifyLogs(rawData.hiragana), k: minifyLogs(rawData.kundoku), p: minifyLogs(rawData.personal), kj: minifyLogs(rawData.kanji), ff: minifyLogs(rawData.falseFriends), li: minifyLogs(rawData.listening),
-            sh: minifySRS(rawData.srs_hiragana), sk: minifySRS(rawData.srs_kundoku), sp: minifySRS(rawData.srs_personal), skj: minifySRS(rawData.srs_kanji), sff: minifySRS(rawData.srs_falseFriends), sli: minifySRS(rawData.srs_listening)
+            h: minifyLogs(rawData.hiragana), k: minifyLogs(rawData.kundoku), p: minifyLogs(rawData.personal), kj: minifyLogs(rawData.kanji), ff: minifyLogs(rawData.falseFriends), li: minifyLogs(rawData.listening), on: minifyLogs(rawData.ondoku),
+            sh: minifySRS(rawData.srs_hiragana), sk: minifySRS(rawData.srs_kundoku), sp: minifySRS(rawData.srs_personal), skj: minifySRS(rawData.srs_kanji), sff: minifySRS(rawData.srs_falseFriends), sli: minifySRS(rawData.srs_listening), son: minifySRS(rawData.srs_ondoku)
         };
         let compressedData = LZString.compressToBase64(JSON.stringify(payloadData)); let payload = { data: compressedData, compressed: true };
         let btn = document.getElementById('btn-upload'); btn.innerText = "上传中...";
@@ -7866,7 +7918,9 @@ const listeningBank = [
                     srs_falseFriends: finalData.sff ? unminifySRS(finalData.sff) : (finalData.srs_falseFriends || {}),
                     // 旧版云备份无听力数据时不覆盖本地新题库记录。
                     listening: finalData.li !== undefined ? unminifyLogs(finalData.li) : finalData.listening,
-                    srs_listening: finalData.sli !== undefined ? unminifySRS(finalData.sli) : finalData.srs_listening
+                    srs_listening: finalData.sli !== undefined ? unminifySRS(finalData.sli) : finalData.srs_listening,
+                    ondoku: finalData.on !== undefined ? unminifyLogs(finalData.on) : finalData.ondoku,
+                    srs_ondoku: finalData.son !== undefined ? unminifySRS(finalData.son) : finalData.srs_ondoku
                 };
                 restoreCombinedLogs(restored); alert("🎉 同期成功！"); closeSyncModal();
             } else { let err = await response.json(); alert(`❌ Error: ${err.message}`); }
@@ -7890,6 +7944,7 @@ const listeningBank = [
             localStorage.removeItem('vocab_logs'); localStorage.removeItem('vocab_logs_kundoku'); localStorage.removeItem('vocab_logs_personal'); localStorage.removeItem('vocab_logs_kanji'); localStorage.removeItem('vocab_logs_falsefriends');
             localStorage.removeItem('srs_data'); localStorage.removeItem('srs_data_kundoku'); localStorage.removeItem('srs_data_personal'); localStorage.removeItem('srs_data_kanji'); localStorage.removeItem('srs_data_falsefriends');
             localStorage.removeItem('vocab_logs_listening'); localStorage.removeItem('srs_data_listening');
+            localStorage.removeItem('vocab_logs_ondoku'); localStorage.removeItem('srs_data_ondoku');
             updateHistoryCalendar(); updateDueCountDisplay(); alert("🗑️ 消去しました！");
         }
     }
@@ -7925,7 +7980,7 @@ const listeningBank = [
 
     function startHistoryReview(type) { let words = type === 'forgotten' ? currentHistoryWords.forgotten : currentHistoryWords.all; if (words.length === 0) return alert('該当する単语がありません'); sessionMode = 'history'; initSession(words); }
     function startCustomStudy() { let bank = getCurrentBank(); let selectedIds = Array.from(document.querySelectorAll('.word-checkbox:checked')).map(cb => parseInt(cb.value)); if (selectedIds.length === 0) return alert('选择为空'); document.getElementById('select-all-cb').checked = false; sessionMode = 'normal'; initSession(selectedIds.map(id => bank.find(w => w.id === id)).filter(w => w)); }
-    function startSessionForgottenReview() { if (sessionForgottenWords.length === 0) return; sessionMode = 'history'; initSession([...sessionForgottenWords]); }
+    function startSessionForgottenReview() { if (sessionForgottenWords.length === 0) return; sessionMode = activeBankName === 'ondoku' ? 'screening' : 'history'; initSession([...sessionForgottenWords]); }
 
     function initSession(words) {
         if (words.length === 0) return;
@@ -7936,7 +7991,7 @@ const listeningBank = [
         currentStudyMode = document.getElementById('study-mode-select').value || 'jp2cn';
         currentRequiredSteps = parseInt(document.getElementById('relearn-steps-select').value) || 2;
         currentPromptType = document.getElementById('prompt-type-select').value || 'standard';
-        if (sessionMode === 'screening') { currentStudyMode = 'jp2cn'; currentPromptType = 'audio'; } 
+        if (sessionMode === 'screening') { currentStudyMode = 'jp2cn'; currentPromptType = activeBankName === 'ondoku' ? document.getElementById('ondoku-prompt').value : 'audio'; } 
         clearSessionBackup(); hideAllViews(); document.getElementById('study-view').classList.remove('hidden');
         history.pushState({ isStudying: true }, '', '#study'); renderWord();
         if (sessionMode === 'screening') saveSessionBackup();
@@ -7945,6 +8000,7 @@ const listeningBank = [
     function renderWord() {
         if (currentIndex >= queue.length) return finishSession();
         let word = queue[currentIndex];
+        document.getElementById('btn-slow').classList.toggle('hidden', !(activeBankName === 'ondoku' && sessionMode === 'screening'));
         let pe = document.getElementById('card-prompt'), aT = document.getElementById('card-answer-title'), mE = document.getElementById('card-meaning');
         let ps = document.getElementById('prompt-speak'), as = document.getElementById('answer-speak'), rsEl = document.getElementById('relearn-status'); 
         let exContainer = document.getElementById('card-example'), exPrimary = document.getElementById('ex-primary'), exSecondary = document.getElementById('ex-secondary'), exSecContainer = document.getElementById('ex-secondary-container'), labelPrimary = document.getElementById('label-primary'), labelSecondary = document.getElementById('label-secondary');
@@ -7983,7 +8039,7 @@ const listeningBank = [
                 exContainer.classList.remove('hidden'); 
                 exSecContainer.classList.add('hidden'); exPSpeak.classList.remove('hidden'); exSSpeak.classList.add('hidden');
             } else { exContainer.classList.add('hidden'); }
-            if (currentPromptType === 'audio') {
+            if (currentPromptType === 'audio' || (activeBankName === 'ondoku' && currentPromptType === 'kana')) {
                 exContainer.classList.add('hidden');
                 if (word.example_jp) document.getElementById('audio-example-btn').classList.remove('hidden');
             }
@@ -8020,7 +8076,7 @@ const listeningBank = [
         
         document.getElementById('ex-secondary-container').classList.remove('hidden'); document.getElementById('action-buttons').classList.remove('hidden'); document.getElementById('btn-show-answer').classList.add('hidden');
         if (currentStudyMode === 'cn2jp') { document.getElementById('answer-speak').classList.remove('hidden'); }
-        speakCurrentWord();
+        if (activeBankName !== 'ondoku' || sessionMode !== 'screening') speakCurrentWord();
     }
 
     function markWord(status) {
@@ -8053,13 +8109,16 @@ const listeningBank = [
     function exitStudyEarly() { if (confirm("終了しますか？")) finishSession(); }
     
     function finishSession() {
-        let knownCount = 0; let forgotCount = 0; sessionForgottenWords = []; 
+        let knownCount = 0; let forgotCount = 0; let slowCount = 0; sessionForgottenWords = []; 
         for (let wordIdStr in firstImpressions) {
             let id = parseInt(wordIdStr); let status = firstImpressions[wordIdStr];
+            if (status === 'slow') { slowCount++; status = 'forgotten'; }
             if (status === 'known') { knownCount++; } else { forgotCount++; let wordObj = queue.find(w => w.id === id); if (wordObj && !sessionForgottenWords.some(w => w.id === id)) { sessionForgottenWords.push(wordObj); } }
             if (sessionMode !== 'history') { saveLog(id, getMaxRound(id) + 1, status); updateSRS(id, status); }
         }
         document.getElementById('stat-known-count').innerText = knownCount; document.getElementById('stat-forgot-count').innerText = forgotCount;
+        document.getElementById('stat-slow-row').classList.toggle('hidden', !(activeBankName === 'ondoku' && sessionMode === 'screening'));
+        document.getElementById('stat-slow-count').innerText = slowCount;
         
         let reviewBtn = document.getElementById('btn-review-forgotten');
         if (forgotCount > 0) { reviewBtn.classList.remove('hidden'); reviewBtn.innerText = `🔄 復習 ${forgotCount} 个「もう一度」的单词`; } else { reviewBtn.classList.add('hidden'); }
@@ -8074,7 +8133,7 @@ const listeningBank = [
         if (document.getElementById('study-view').classList.contains('hidden')) return;
         let b = document.getElementById('btn-show-answer'), a = document.getElementById('action-buttons');
         if (!b.classList.contains('hidden')) { if (event.code === 'Space' || event.code === 'Enter') { event.preventDefault(); showAnswer(); } } 
-        else if (!a.classList.contains('hidden')) { if (event.code === 'ArrowLeft' || event.key === '1') { event.preventDefault(); markWord('forgotten'); } else if (event.code === 'ArrowRight' || event.key === '2') { event.preventDefault(); markWord('known'); } }
+        else if (!a.classList.contains('hidden')) { if (event.key === '4' && activeBankName === 'ondoku' && sessionMode === 'screening') { event.preventDefault(); markWord('slow'); } else if (event.code === 'ArrowLeft' || event.key === '1') { event.preventDefault(); markWord('forgotten'); } else if (event.code === 'ArrowRight' || event.key === '2') { event.preventDefault(); markWord('known'); } }
         if (event.code === 'ArrowUp' || event.key === '3') { event.preventDefault(); speakCurrentWord(); }
     });
 
@@ -8112,7 +8171,7 @@ const listeningBank = [
     function closeWordDetail() { document.getElementById('word-detail-modal').classList.add('hidden'); }
 
     (function autoFixCorruptedDates() {
-        ['srs_data', 'srs_data_kundoku', 'srs_data_personal', 'srs_data_kanji', 'srs_data_falsefriends', 'srs_data_listening'].forEach(key => {
+        ['srs_data', 'srs_data_kundoku', 'srs_data_personal', 'srs_data_kanji', 'srs_data_falsefriends', 'srs_data_listening', 'srs_data_ondoku'].forEach(key => {
             let bank = JSON.parse(localStorage.getItem(key) || '{}'); let fixed = false;
             for (let id in bank) { if (bank[id].i > 180) { bank[id].i = 180; let nd = new Date(); nd.setDate(nd.getDate() + 180); bank[id].d = nd.toISOString().split('T')[0]; fixed = true; } }
             if (fixed) localStorage.setItem(key, JSON.stringify(bank));
@@ -8131,7 +8190,7 @@ const listeningBank = [
             setTimeout(() => {
                 if (confirm("中断された学習セッションがあります。続きから再開しますか？\n（キャンセルすると破棄されます）")) {
                     let backup = JSON.parse(backupStr); queue = backup.queue; historyStack = backup.historyStack; firstImpressions = backup.firstImpressions; currentIndex = backup.currentIndex; relearnSteps = backup.relearnSteps || {}; currentStudyMode = backup.currentStudyMode; sessionMode = backup.sessionMode || 'normal'; currentRequiredSteps = backup.currentRequiredSteps || parseInt(document.getElementById('relearn-steps-select').value) || 2; currentPromptType = backup.currentPromptType || 'standard';
-                    if (backup.activeBankName) { activeBankName = backup.activeBankName; document.getElementById('dictionary-select').value = activeBankName; updateListeningTools(); if (activeBankName === 'listening') document.getElementById('prompt-type-select').value = currentPromptType; }
+                    if (backup.activeBankName) { activeBankName = backup.activeBankName; document.getElementById('dictionary-select').value = activeBankName; updateListeningTools(); if (activeBankName === 'listening' || activeBankName === 'ondoku') document.getElementById('prompt-type-select').value = currentPromptType; if (activeBankName === 'ondoku' && ['kana','audio'].includes(currentPromptType)) document.getElementById('ondoku-prompt').value = currentPromptType; }
                     hideAllViews(); document.getElementById('study-view').classList.remove('hidden'); history.pushState({ isStudying: true }, '', '#study'); renderWord();
                 } else { clearSessionBackup(); }
             }, 300);
