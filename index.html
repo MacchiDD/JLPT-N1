@@ -95,6 +95,7233 @@
     <script>
         document.write('<script src="words.js?t=' + new Date().getTime() + '"><\/script>');
     </script>
+    <script>
+// words.js 词库文件
+// JLPT N1 跨题材听力专项词汇：800词（原创筛查词库，非官方真题频次统计）
+const listeningBank = [
+    // ===== 01. 企业经营、职场、商务（100词，ID 1–100）=====
+    {
+        id: 1,
+        word: "しいれ",
+        kanji: "仕入れ",
+        kana: "しいれ",
+        meaning: "进货、采购",
+        example_jp: "商品の仕入れを担当しています。",
+        example_cn: "我负责商品采购。"
+    },
+    {
+        id: 2,
+        word: "うりあげだか",
+        kanji: "売上高",
+        kana: "うりあげだか",
+        meaning: "销售额",
+        example_jp: "今月の売上高が伸びた。",
+        example_cn: "本月销售额增长了。"
+    },
+    {
+        id: 3,
+        word: "はんろ",
+        kanji: "販路",
+        kana: "はんろ",
+        meaning: "销售渠道",
+        example_jp: "海外にも販路を広げたい。",
+        example_cn: "想把销售渠道拓展到海外。"
+    },
+    {
+        id: 4,
+        word: "とりひきさき",
+        kanji: "取引先",
+        kana: "とりひきさき",
+        meaning: "客户、交易对象",
+        example_jp: "取引先に連絡してください。",
+        example_cn: "请联系客户。"
+    },
+    {
+        id: 5,
+        word: "みつもり",
+        kanji: "見積もり",
+        kana: "みつもり",
+        meaning: "报价、估算",
+        example_jp: "工事の見積もりを取った。",
+        example_cn: "取得了工程报价。"
+    },
+    {
+        id: 6,
+        word: "のうき",
+        kanji: "納期",
+        kana: "のうき",
+        meaning: "交货期限",
+        example_jp: "納期に間に合いそうにない。",
+        example_cn: "恐怕赶不上交货期限。"
+    },
+    {
+        id: 7,
+        word: "けいひ",
+        kanji: "経費",
+        kana: "けいひ",
+        meaning: "经费、费用",
+        example_jp: "出張の経費を減らす。",
+        example_cn: "减少出差经费。"
+    },
+    {
+        id: 8,
+        word: "ざいこ",
+        kanji: "在庫",
+        kana: "ざいこ",
+        meaning: "库存",
+        example_jp: "在庫が残っているか確認する。",
+        example_cn: "确认是否还有库存。"
+    },
+    {
+        id: 9,
+        word: "ひとで",
+        kanji: "人手",
+        kana: "ひとで",
+        meaning: "人力、人手",
+        example_jp: "週末は人手が足りない。",
+        example_cn: "周末人手不够。"
+    },
+    {
+        id: 10,
+        word: "ひきつぎ",
+        kanji: "引き継ぎ",
+        kana: "ひきつぎ",
+        meaning: "工作交接",
+        example_jp: "後任への引き継ぎを済ませた。",
+        example_cn: "完成了向继任者的交接。"
+    },
+    {
+        id: 11,
+        word: "わりふり",
+        kanji: "割り振り",
+        kana: "わりふり",
+        meaning: "分配",
+        example_jp: "仕事の割り振りを見直す。",
+        example_cn: "重新审视工作分配。"
+    },
+    {
+        id: 12,
+        word: "さいさん",
+        kanji: "採算",
+        kana: "さいさん",
+        meaning: "盈亏、经济效益",
+        example_jp: "この価格では採算が合わない。",
+        example_cn: "这个价格不合算。"
+    },
+    {
+        id: 13,
+        word: "うれゆき",
+        kanji: "売れ行き",
+        kana: "うれゆき",
+        meaning: "销路、销售情况",
+        example_jp: "新商品の売れ行きが好調だ。",
+        example_cn: "新商品销路很好。"
+    },
+    {
+        id: 14,
+        word: "しなぎれ",
+        kanji: "品切れ",
+        kana: "しなぎれ",
+        meaning: "缺货、售罄",
+        example_jp: "人気商品は品切れになった。",
+        example_cn: "热门商品卖光了。"
+    },
+    {
+        id: 15,
+        word: "ねあげ",
+        kanji: "値上げ",
+        kana: "ねあげ",
+        meaning: "涨价",
+        example_jp: "来月から値上げを実施する。",
+        example_cn: "下月开始涨价。"
+    },
+    {
+        id: 16,
+        word: "ねさげ",
+        kanji: "値下げ",
+        kana: "ねさげ",
+        meaning: "降价",
+        example_jp: "旧型の商品を値下げする。",
+        example_cn: "给旧型号商品降价。"
+    },
+    {
+        id: 17,
+        word: "げんか",
+        kanji: "原価",
+        kana: "げんか",
+        meaning: "成本价",
+        example_jp: "材料の原価が上がった。",
+        example_cn: "材料成本上涨了。"
+    },
+    {
+        id: 18,
+        word: "りえき",
+        kanji: "利益",
+        kana: "りえき",
+        meaning: "利润、利益",
+        example_jp: "十分な利益が出なかった。",
+        example_cn: "没有获得足够利润。"
+    },
+    {
+        id: 19,
+        word: "あかじ",
+        kanji: "赤字",
+        kana: "あかじ",
+        meaning: "亏损、赤字",
+        example_jp: "今年は赤字になる見込みだ。",
+        example_cn: "预计今年会亏损。"
+    },
+    {
+        id: 20,
+        word: "くろじ",
+        kanji: "黒字",
+        kana: "くろじ",
+        meaning: "盈利、盈余",
+        example_jp: "ようやく黒字に転じた。",
+        example_cn: "终于转为盈利。"
+    },
+    {
+        id: 21,
+        word: "しゅうえき",
+        kanji: "収益",
+        kana: "しゅうえき",
+        meaning: "收益",
+        example_jp: "広告からの収益が増えた。",
+        example_cn: "广告收益增加了。"
+    },
+    {
+        id: 22,
+        word: "けいえい",
+        kanji: "経営",
+        kana: "けいえい",
+        meaning: "经营、管理",
+        example_jp: "店舗の経営を任されている。",
+        example_cn: "受托经营店铺。"
+    },
+    {
+        id: 23,
+        word: "ぎょうせき",
+        kanji: "業績",
+        kana: "ぎょうせき",
+        meaning: "业绩",
+        example_jp: "会社の業績が回復した。",
+        example_cn: "公司业绩恢复了。"
+    },
+    {
+        id: 24,
+        word: "じぎょう",
+        kanji: "事業",
+        kana: "じぎょう",
+        meaning: "事业、业务",
+        example_jp: "新しい事業を始める。",
+        example_cn: "开展新业务。"
+    },
+    {
+        id: 25,
+        word: "ぶしょ",
+        kanji: "部署",
+        kana: "ぶしょ",
+        meaning: "部门",
+        example_jp: "担当の部署に問い合わせる。",
+        example_cn: "向负责部门咨询。"
+    },
+    {
+        id: 26,
+        word: "はいぞく",
+        kanji: "配属",
+        kana: "はいぞく",
+        meaning: "分配到部门",
+        example_jp: "営業部に配属された。",
+        example_cn: "被分配到营业部。"
+    },
+    {
+        id: 27,
+        word: "いどう",
+        kanji: "異動",
+        kana: "いどう",
+        meaning: "调职、岗位变动",
+        example_jp: "来月から別の支店に異動する。",
+        example_cn: "下月起调往其他分店。"
+    },
+    {
+        id: 28,
+        word: "ふにん",
+        kanji: "赴任",
+        kana: "ふにん",
+        meaning: "赴任、到任",
+        example_jp: "大阪の支店に赴任した。",
+        example_cn: "到大阪分店任职。"
+    },
+    {
+        id: 29,
+        word: "こうにん",
+        kanji: "後任",
+        kana: "こうにん",
+        meaning: "继任者",
+        example_jp: "後任がまだ決まっていない。",
+        example_cn: "继任者尚未确定。"
+    },
+    {
+        id: 30,
+        word: "たんとうしゃ",
+        kanji: "担当者",
+        kana: "たんとうしゃ",
+        meaning: "负责人",
+        example_jp: "担当者が席を外している。",
+        example_cn: "负责人暂时离席。"
+    },
+    {
+        id: 31,
+        word: "じょうし",
+        kanji: "上司",
+        kana: "じょうし",
+        meaning: "上司",
+        example_jp: "まず上司に相談する。",
+        example_cn: "先和上司商量。"
+    },
+    {
+        id: 32,
+        word: "ぶか",
+        kanji: "部下",
+        kana: "ぶか",
+        meaning: "下属",
+        example_jp: "部下の意見も聞く。",
+        example_cn: "也听取下属意见。"
+    },
+    {
+        id: 33,
+        word: "どうりょう",
+        kanji: "同僚",
+        kana: "どうりょう",
+        meaning: "同事",
+        example_jp: "同僚に仕事を頼んだ。",
+        example_cn: "请同事帮忙做工作。"
+    },
+    {
+        id: 34,
+        word: "きんむ",
+        kanji: "勤務",
+        kana: "きんむ",
+        meaning: "工作、值勤",
+        example_jp: "交代で夜間勤務をする。",
+        example_cn: "轮流值夜班。"
+    },
+    {
+        id: 35,
+        word: "しゅっきん",
+        kanji: "出勤",
+        kana: "しゅっきん",
+        meaning: "上班",
+        example_jp: "明日は早めに出勤する。",
+        example_cn: "明天早点上班。"
+    },
+    {
+        id: 36,
+        word: "けっきん",
+        kanji: "欠勤",
+        kana: "けっきん",
+        meaning: "缺勤",
+        example_jp: "体調不良で欠勤した。",
+        example_cn: "因身体不适缺勤。"
+    },
+    {
+        id: 37,
+        word: "ざんぎょう",
+        kanji: "残業",
+        kana: "ざんぎょう",
+        meaning: "加班",
+        example_jp: "今週は残業が続いている。",
+        example_cn: "本周持续加班。"
+    },
+    {
+        id: 38,
+        word: "きゅうか",
+        kanji: "休暇",
+        kana: "きゅうか",
+        meaning: "休假",
+        example_jp: "来週休暇を取る予定だ。",
+        example_cn: "计划下周休假。"
+    },
+    {
+        id: 39,
+        word: "シフト",
+        kanji: "シフト",
+        kana: "シフト",
+        meaning: "轮班、排班",
+        example_jp: "来月のシフトを調整する。",
+        example_cn: "调整下月排班。"
+    },
+    {
+        id: 40,
+        word: "きゅうじん",
+        kanji: "求人",
+        kana: "きゅうじん",
+        meaning: "招聘",
+        example_jp: "求人の広告を出す。",
+        example_cn: "刊登招聘广告。"
+    },
+    {
+        id: 41,
+        word: "さいよう",
+        kanji: "採用",
+        kana: "さいよう",
+        meaning: "录用、采用",
+        example_jp: "新卒者を採用する。",
+        example_cn: "录用应届毕业生。"
+    },
+    {
+        id: 42,
+        word: "おうぼ",
+        kanji: "応募",
+        kana: "おうぼ",
+        meaning: "报名、应聘",
+        example_jp: "アルバイトに応募した。",
+        example_cn: "报名应聘兼职。"
+    },
+    {
+        id: 43,
+        word: "ぼしゅう",
+        kanji: "募集",
+        kana: "ぼしゅう",
+        meaning: "招募",
+        example_jp: "参加者を募集している。",
+        example_cn: "正在招募参加者。"
+    },
+    {
+        id: 44,
+        word: "けんしゅう",
+        kanji: "研修",
+        kana: "けんしゅう",
+        meaning: "培训",
+        example_jp: "新人向けの研修を行う。",
+        example_cn: "开展新人培训。"
+    },
+    {
+        id: 45,
+        word: "じっせき",
+        kanji: "実績",
+        kana: "じっせき",
+        meaning: "实际成绩、业绩",
+        example_jp: "これまでの実績を評価する。",
+        example_cn: "评价过去的实际成绩。"
+    },
+    {
+        id: 46,
+        word: "たいぐう",
+        kanji: "待遇",
+        kana: "たいぐう",
+        meaning: "待遇",
+        example_jp: "社員の待遇を改善する。",
+        example_cn: "改善员工待遇。"
+    },
+    {
+        id: 47,
+        word: "てあて",
+        kanji: "手当",
+        kana: "てあて",
+        meaning: "津贴",
+        example_jp: "通勤手当が支給される。",
+        example_cn: "发放通勤津贴。"
+    },
+    {
+        id: 48,
+        word: "ちんぎん",
+        kanji: "賃金",
+        kana: "ちんぎん",
+        meaning: "工资",
+        example_jp: "最低賃金が引き上げられた。",
+        example_cn: "最低工资提高了。"
+    },
+    {
+        id: 49,
+        word: "よさん",
+        kanji: "予算",
+        kana: "よさん",
+        meaning: "预算",
+        example_jp: "予算を超えないようにする。",
+        example_cn: "尽量不超出预算。"
+    },
+    {
+        id: 50,
+        word: "けっさん",
+        kanji: "決算",
+        kana: "けっさん",
+        meaning: "结算、财务决算",
+        example_jp: "年度末に決算を行う。",
+        example_cn: "在财年末进行决算。"
+    },
+    {
+        id: 51,
+        word: "せいきゅうしょ",
+        kanji: "請求書",
+        kana: "せいきゅうしょ",
+        meaning: "账单、请款单",
+        example_jp: "請求書をメールで送る。",
+        example_cn: "通过邮件发送账单。"
+    },
+    {
+        id: 52,
+        word: "りょうしゅうしょ",
+        kanji: "領収書",
+        kana: "りょうしゅうしょ",
+        meaning: "收据",
+        example_jp: "領収書を発行してください。",
+        example_cn: "请开具收据。"
+    },
+    {
+        id: 53,
+        word: "はっちゅう",
+        kanji: "発注",
+        kana: "はっちゅう",
+        meaning: "下订单、订货",
+        example_jp: "必要な部品を発注する。",
+        example_cn: "订购所需零部件。"
+    },
+    {
+        id: 54,
+        word: "じゅちゅう",
+        kanji: "受注",
+        kana: "じゅちゅう",
+        meaning: "接订单",
+        example_jp: "大きな仕事を受注した。",
+        example_cn: "接到了大订单。"
+    },
+    {
+        id: 55,
+        word: "のうひん",
+        kanji: "納品",
+        kana: "のうひん",
+        meaning: "交货",
+        example_jp: "商品は金曜日に納品される。",
+        example_cn: "商品将在周五交付。"
+    },
+    {
+        id: 56,
+        word: "はいそう",
+        kanji: "配送",
+        kana: "はいそう",
+        meaning: "配送",
+        example_jp: "配送に三日かかる。",
+        example_cn: "配送需要三天。"
+    },
+    {
+        id: 57,
+        word: "こんぽう",
+        kanji: "梱包",
+        kana: "こんぽう",
+        meaning: "包装、打包",
+        example_jp: "壊れないように梱包する。",
+        example_cn: "为防破损而打包。"
+    },
+    {
+        id: 58,
+        word: "へんぴん",
+        kanji: "返品",
+        kana: "へんぴん",
+        meaning: "退货",
+        example_jp: "不良品を返品する。",
+        example_cn: "退回次品。"
+    },
+    {
+        id: 59,
+        word: "へんきん",
+        kanji: "返金",
+        kana: "へんきん",
+        meaning: "退款",
+        example_jp: "全額返金してもらった。",
+        example_cn: "获得了全额退款。"
+    },
+    {
+        id: 60,
+        word: "わりびき",
+        kanji: "割引",
+        kana: "わりびき",
+        meaning: "折扣",
+        example_jp: "会員には割引がある。",
+        example_cn: "会员有折扣。"
+    },
+    {
+        id: 61,
+        word: "ていか",
+        kanji: "定価",
+        kana: "ていか",
+        meaning: "定价、原价",
+        example_jp: "定価より安く買えた。",
+        example_cn: "以低于定价的价格买到了。"
+    },
+    {
+        id: 62,
+        word: "はんばいそくしん",
+        kanji: "販売促進",
+        kana: "はんばいそくしん",
+        meaning: "促销",
+        example_jp: "販売促進のために試食会を開く。",
+        example_cn: "为促销举办试吃会。"
+    },
+    {
+        id: 63,
+        word: "せんでん",
+        kanji: "宣伝",
+        kana: "せんでん",
+        meaning: "宣传",
+        example_jp: "新商品をネットで宣伝する。",
+        example_cn: "在网上宣传新商品。"
+    },
+    {
+        id: 64,
+        word: "こうこく",
+        kanji: "広告",
+        kana: "こうこく",
+        meaning: "广告",
+        example_jp: "駅に広告を出した。",
+        example_cn: "在车站投放了广告。"
+    },
+    {
+        id: 65,
+        word: "チラシ",
+        kanji: "チラシ",
+        kana: "チラシ",
+        meaning: "传单",
+        example_jp: "店の前でチラシを配る。",
+        example_cn: "在店门口发传单。"
+    },
+    {
+        id: 66,
+        word: "こきゃく",
+        kanji: "顧客",
+        kana: "こきゃく",
+        meaning: "顾客、客户",
+        example_jp: "顧客の要望を調べる。",
+        example_cn: "调查客户需求。"
+    },
+    {
+        id: 67,
+        word: "じょうれんきゃく",
+        kanji: "常連客",
+        kana: "じょうれんきゃく",
+        meaning: "老顾客、常客",
+        example_jp: "常連客が増えてきた。",
+        example_cn: "常客逐渐增多了。"
+    },
+    {
+        id: 68,
+        word: "きゃくそう",
+        kanji: "客層",
+        kana: "きゃくそう",
+        meaning: "顾客群体",
+        example_jp: "時間帯によって客層が違う。",
+        example_cn: "不同时段的顾客群不同。"
+    },
+    {
+        id: 69,
+        word: "じゅよう",
+        kanji: "需要",
+        kana: "じゅよう",
+        meaning: "需求",
+        example_jp: "冬は暖房器具の需要が増える。",
+        example_cn: "冬季取暖设备的需求增加。"
+    },
+    {
+        id: 70,
+        word: "きょうきゅう",
+        kanji: "供給",
+        kana: "きょうきゅう",
+        meaning: "供给",
+        example_jp: "部品の供給が追いつかない。",
+        example_cn: "零部件供应跟不上。"
+    },
+    {
+        id: 71,
+        word: "しじょう",
+        kanji: "市場",
+        kana: "しじょう",
+        meaning: "市场",
+        example_jp: "海外の市場に参入する。",
+        example_cn: "进入海外市场。"
+    },
+    {
+        id: 72,
+        word: "きょうごう",
+        kanji: "競合",
+        kana: "きょうごう",
+        meaning: "竞争、竞争对手",
+        example_jp: "競合する店が増えた。",
+        example_cn: "竞争的店铺增多了。"
+    },
+    {
+        id: 73,
+        word: "けいやく",
+        kanji: "契約",
+        kana: "けいやく",
+        meaning: "合同、签约",
+        example_jp: "一年間の契約を結ぶ。",
+        example_cn: "签订为期一年的合同。"
+    },
+    {
+        id: 74,
+        word: "こうしょう",
+        kanji: "交渉",
+        kana: "こうしょう",
+        meaning: "谈判、交涉",
+        example_jp: "価格について交渉する。",
+        example_cn: "就价格进行谈判。"
+    },
+    {
+        id: 75,
+        word: "しょうだん",
+        kanji: "商談",
+        kana: "しょうだん",
+        meaning: "商业洽谈",
+        example_jp: "午後から商談が入っている。",
+        example_cn: "下午安排了商务洽谈。"
+    },
+    {
+        id: 76,
+        word: "アポ",
+        kanji: "アポ",
+        kana: "アポ",
+        meaning: "预约、约见",
+        example_jp: "取引先の担当者とアポを取る。",
+        example_cn: "与客户预约会面。"
+    },
+    {
+        id: 77,
+        word: "うちあわせ",
+        kanji: "打ち合わせ",
+        kana: "うちあわせ",
+        meaning: "事前商讨、碰头会",
+        example_jp: "明日の打ち合わせは十時からだ。",
+        example_cn: "明天的碰头会十点开始。"
+    },
+    {
+        id: 78,
+        word: "ぎだい",
+        kanji: "議題",
+        kana: "ぎだい",
+        meaning: "议题",
+        example_jp: "次の議題に移る。",
+        example_cn: "进入下一个议题。"
+    },
+    {
+        id: 79,
+        word: "ぎじろく",
+        kanji: "議事録",
+        kana: "ぎじろく",
+        meaning: "会议记录",
+        example_jp: "会議の議事録を作成する。",
+        example_cn: "编写会议记录。"
+    },
+    {
+        id: 80,
+        word: "りんぎ",
+        kanji: "稟議",
+        kana: "りんぎ",
+        meaning: "内部书面审批",
+        example_jp: "購入について稟議にかける。",
+        example_cn: "就采购事项提交内部审批。"
+    },
+    {
+        id: 81,
+        word: "しょうにん",
+        kanji: "承認",
+        kana: "しょうにん",
+        meaning: "批准、认可",
+        example_jp: "上司の承認を得る。",
+        example_cn: "获得上司批准。"
+    },
+    {
+        id: 82,
+        word: "きかく",
+        kanji: "企画",
+        kana: "きかく",
+        meaning: "策划、企划",
+        example_jp: "新しいイベントを企画する。",
+        example_cn: "策划新活动。"
+    },
+    {
+        id: 83,
+        word: "ていあん",
+        kanji: "提案",
+        kana: "ていあん",
+        meaning: "提议、方案",
+        example_jp: "改善策を提案した。",
+        example_cn: "提出了改进方案。"
+    },
+    {
+        id: 84,
+        word: "ほうしん",
+        kanji: "方針",
+        kana: "ほうしん",
+        meaning: "方针",
+        example_jp: "今後の方針を決める。",
+        example_cn: "决定今后的方针。"
+    },
+    {
+        id: 85,
+        word: "みとおし",
+        kanji: "見通し",
+        kana: "みとおし",
+        meaning: "预期、前景",
+        example_jp: "売上が伸びる見通しだ。",
+        example_cn: "预计销售额会增长。"
+    },
+    {
+        id: 86,
+        word: "もくひょう",
+        kanji: "目標",
+        kana: "もくひょう",
+        meaning: "目标",
+        example_jp: "今月の目標を達成した。",
+        example_cn: "实现了本月目标。"
+    },
+    {
+        id: 87,
+        word: "しんちょく",
+        kanji: "進捗",
+        kana: "しんちょく",
+        meaning: "进度",
+        example_jp: "作業の進捗を報告する。",
+        example_cn: "汇报工作进度。"
+    },
+    {
+        id: 88,
+        word: "こうりつ",
+        kanji: "効率",
+        kana: "こうりつ",
+        meaning: "效率",
+        example_jp: "作業の効率を上げる。",
+        example_cn: "提高工作效率。"
+    },
+    {
+        id: 89,
+        word: "てじゅん",
+        kanji: "手順",
+        kana: "てじゅん",
+        meaning: "步骤、流程",
+        example_jp: "手順を確認してから始める。",
+        example_cn: "确认步骤之后再开始。"
+    },
+    {
+        id: 90,
+        word: "だんどり",
+        kanji: "段取り",
+        kana: "だんどり",
+        meaning: "事先安排、筹备",
+        example_jp: "会議の段取りを整える。",
+        example_cn: "做好会议准备工作。"
+    },
+    {
+        id: 91,
+        word: "てはい",
+        kanji: "手配",
+        kana: "てはい",
+        meaning: "安排、调度",
+        example_jp: "会場の手配をお願いします。",
+        example_cn: "请安排会场。"
+    },
+    {
+        id: 92,
+        word: "にってい",
+        kanji: "日程",
+        kana: "にってい",
+        meaning: "日程",
+        example_jp: "訪問の日程を変更する。",
+        example_cn: "变更访问日程。"
+    },
+    {
+        id: 93,
+        word: "しめきり",
+        kanji: "締め切り",
+        kana: "しめきり",
+        meaning: "截止期限",
+        example_jp: "提出の締め切りは明日だ。",
+        example_cn: "提交截止时间是明天。"
+    },
+    {
+        id: 94,
+        word: "えんき",
+        kanji: "延期",
+        kana: "えんき",
+        meaning: "延期",
+        example_jp: "発売を一週間延期する。",
+        example_cn: "发售推迟一周。"
+    },
+    {
+        id: 95,
+        word: "まえだおし",
+        kanji: "前倒し",
+        kana: "まえだおし",
+        meaning: "提前",
+        example_jp: "納品日を前倒しする。",
+        example_cn: "提前交货日期。"
+    },
+    {
+        id: 96,
+        word: "クレーム",
+        kanji: "クレーム",
+        kana: "クレーム",
+        meaning: "投诉、抱怨",
+        example_jp: "商品へのクレームが寄せられた。",
+        example_cn: "收到了针对商品的投诉。"
+    },
+    {
+        id: 97,
+        word: "といあわせ",
+        kanji: "問い合わせ",
+        kana: "といあわせ",
+        meaning: "咨询、询问",
+        example_jp: "電話での問い合わせが多い。",
+        example_cn: "电话咨询很多。"
+    },
+    {
+        id: 98,
+        word: "たいおう",
+        kanji: "対応",
+        kana: "たいおう",
+        meaning: "应对、处理",
+        example_jp: "苦情に迅速に対応する。",
+        example_cn: "迅速处理投诉。"
+    },
+    {
+        id: 99,
+        word: "ぎょうむ",
+        kanji: "業務",
+        kana: "ぎょうむ",
+        meaning: "业务、工作",
+        example_jp: "日々の業務を簡素化する。",
+        example_cn: "简化日常业务。"
+    },
+    {
+        id: 100,
+        word: "いたく",
+        kanji: "委託",
+        kana: "いたく",
+        meaning: "委托、外包",
+        example_jp: "配送を外部に委託する。",
+        example_cn: "将配送委托给外部机构。"
+    },
+
+    // ===== 02. 科学、机械、技术、产品开发（80词，ID 101–180）=====
+    {
+        id: 101,
+        word: "きろくかい",
+        kanji: "記録会",
+        kana: "きろくかい",
+        meaning: "成绩测定会",
+        example_jp: "来月記録会が開かれる。",
+        example_cn: "下月举办成绩测定会。"
+    },
+    {
+        id: 102,
+        word: "しうんてん",
+        kanji: "試運転",
+        kana: "しうんてん",
+        meaning: "试运行",
+        example_jp: "機械の試運転を行う。",
+        example_cn: "进行机器试运行。"
+    },
+    {
+        id: 103,
+        word: "せきがいせん",
+        kanji: "赤外線",
+        kana: "せきがいせん",
+        meaning: "红外线",
+        example_jp: "赤外線で信号を送る。",
+        example_cn: "用红外线发送信号。"
+    },
+    {
+        id: 104,
+        word: "じゅしんき",
+        kanji: "受信機",
+        kana: "じゅしんき",
+        meaning: "接收器",
+        example_jp: "受信機の反応が鈍い。",
+        example_cn: "接收器反应迟钝。"
+    },
+    {
+        id: 105,
+        word: "タイヤ",
+        kanji: "タイヤ",
+        kana: "タイヤ",
+        meaning: "轮胎",
+        example_jp: "タイヤを交換する。",
+        example_cn: "更换轮胎。"
+    },
+    {
+        id: 106,
+        word: "ちょっけい",
+        kanji: "直径",
+        kana: "ちょっけい",
+        meaning: "直径",
+        example_jp: "車輪の直径を変える。",
+        example_cn: "改变车轮直径。"
+    },
+    {
+        id: 107,
+        word: "ついきゅう",
+        kanji: "追求",
+        kana: "ついきゅう",
+        meaning: "追求",
+        example_jp: "軽さを追求した。",
+        example_cn: "追求轻量化。"
+    },
+    {
+        id: 108,
+        word: "バッテリー",
+        kanji: "バッテリー",
+        kana: "バッテリー",
+        meaning: "电池、蓄电池",
+        example_jp: "バッテリーが長く持たない。",
+        example_cn: "电池续航不长。"
+    },
+    {
+        id: 109,
+        word: "しゃりん",
+        kanji: "車輪",
+        kana: "しゃりん",
+        meaning: "车轮",
+        example_jp: "車輪を大きくする。",
+        example_cn: "增大车轮。"
+    },
+    {
+        id: 110,
+        word: "はぐるま",
+        kanji: "歯車",
+        kana: "はぐるま",
+        meaning: "齿轮",
+        example_jp: "歯車がかみ合わない。",
+        example_cn: "齿轮无法啮合。"
+    },
+    {
+        id: 111,
+        word: "ぶひん",
+        kanji: "部品",
+        kana: "ぶひん",
+        meaning: "零件",
+        example_jp: "故障した部品を取り替える。",
+        example_cn: "更换故障零件。"
+    },
+    {
+        id: 112,
+        word: "ほんたい",
+        kanji: "本体",
+        kana: "ほんたい",
+        meaning: "主体、机身",
+        example_jp: "本体の重さを測る。",
+        example_cn: "测量机身重量。"
+    },
+    {
+        id: 113,
+        word: "しさくひん",
+        kanji: "試作品",
+        kana: "しさくひん",
+        meaning: "试制品、原型",
+        example_jp: "試作品を作って性能を調べる。",
+        example_cn: "制作原型并调查性能。"
+    },
+    {
+        id: 114,
+        word: "ふぐあい",
+        kanji: "不具合",
+        kana: "ふぐあい",
+        meaning: "故障、异常",
+        example_jp: "装置に不具合が見つかった。",
+        example_cn: "发现装置存在故障。"
+    },
+    {
+        id: 115,
+        word: "たいきゅうせい",
+        kanji: "耐久性",
+        kana: "たいきゅうせい",
+        meaning: "耐久性",
+        example_jp: "素材の耐久性を高める。",
+        example_cn: "提高材料耐久性。"
+    },
+    {
+        id: 116,
+        word: "まさつ",
+        kanji: "摩擦",
+        kana: "まさつ",
+        meaning: "摩擦",
+        example_jp: "摩擦を減らす工夫をする。",
+        example_cn: "想办法减少摩擦。"
+    },
+    {
+        id: 117,
+        word: "しんどう",
+        kanji: "振動",
+        kana: "しんどう",
+        meaning: "振动",
+        example_jp: "運転中の振動が大きい。",
+        example_cn: "运行中的振动很大。"
+    },
+    {
+        id: 118,
+        word: "じゅうでん",
+        kanji: "充電",
+        kana: "じゅうでん",
+        meaning: "充电",
+        example_jp: "使用前に充電してください。",
+        example_cn: "使用前请充电。"
+    },
+    {
+        id: 119,
+        word: "ほうでん",
+        kanji: "放電",
+        kana: "ほうでん",
+        meaning: "放电",
+        example_jp: "電池が自然に放電する。",
+        example_cn: "电池自然放电。"
+    },
+    {
+        id: 120,
+        word: "でんあつ",
+        kanji: "電圧",
+        kana: "でんあつ",
+        meaning: "电压",
+        example_jp: "電圧が安定しない。",
+        example_cn: "电压不稳定。"
+    },
+    {
+        id: 121,
+        word: "でんりゅう",
+        kanji: "電流",
+        kana: "でんりゅう",
+        meaning: "电流",
+        example_jp: "回路に電流が流れる。",
+        example_cn: "电路中有电流流过。"
+    },
+    {
+        id: 122,
+        word: "でんげん",
+        kanji: "電源",
+        kana: "でんげん",
+        meaning: "电源",
+        example_jp: "作業前に電源を切る。",
+        example_cn: "作业前关闭电源。"
+    },
+    {
+        id: 123,
+        word: "はいせん",
+        kanji: "配線",
+        kana: "はいせん",
+        meaning: "布线、接线",
+        example_jp: "配線に間違いがないか調べる。",
+        example_cn: "检查接线是否有误。"
+    },
+    {
+        id: 124,
+        word: "かいろ",
+        kanji: "回路",
+        kana: "かいろ",
+        meaning: "电路、回路",
+        example_jp: "回路を組み直す。",
+        example_cn: "重新组装电路。"
+    },
+    {
+        id: 125,
+        word: "たんし",
+        kanji: "端子",
+        kana: "たんし",
+        meaning: "端子、接线柱",
+        example_jp: "端子にケーブルをつなぐ。",
+        example_cn: "将电缆接到端子上。"
+    },
+    {
+        id: 126,
+        word: "せっしょく",
+        kanji: "接触",
+        kana: "せっしょく",
+        meaning: "接触",
+        example_jp: "接触不良が原因だった。",
+        example_cn: "原因是接触不良。"
+    },
+    {
+        id: 127,
+        word: "センサー",
+        kanji: "センサー",
+        kana: "センサー",
+        meaning: "传感器",
+        example_jp: "センサーが温度を検知する。",
+        example_cn: "传感器检测温度。"
+    },
+    {
+        id: 128,
+        word: "リモコン",
+        kanji: "リモコン",
+        kana: "リモコン",
+        meaning: "遥控器",
+        example_jp: "リモコンで車を操作する。",
+        example_cn: "用遥控器操纵车辆。"
+    },
+    {
+        id: 129,
+        word: "そうしん",
+        kanji: "送信",
+        kana: "そうしん",
+        meaning: "发送信号、发送",
+        example_jp: "無線でデータを送信する。",
+        example_cn: "通过无线方式发送数据。"
+    },
+    {
+        id: 130,
+        word: "じゅしん",
+        kanji: "受信",
+        kana: "じゅしん",
+        meaning: "接收信号、接收",
+        example_jp: "電波を受信できない。",
+        example_cn: "无法接收电波。"
+    },
+    {
+        id: 131,
+        word: "でんぱ",
+        kanji: "電波",
+        kana: "でんぱ",
+        meaning: "电波",
+        example_jp: "ここは電波が届きにくい。",
+        example_cn: "这里电波难以到达。"
+    },
+    {
+        id: 132,
+        word: "しんごう",
+        kanji: "信号",
+        kana: "しんごう",
+        meaning: "信号",
+        example_jp: "装置に信号を送る。",
+        example_cn: "向装置发送信号。"
+    },
+    {
+        id: 133,
+        word: "つうしん",
+        kanji: "通信",
+        kana: "つうしん",
+        meaning: "通信",
+        example_jp: "無線通信が途切れた。",
+        example_cn: "无线通信中断了。"
+    },
+    {
+        id: 134,
+        word: "そうち",
+        kanji: "装置",
+        kana: "そうち",
+        meaning: "装置",
+        example_jp: "新しい装置を取り付ける。",
+        example_cn: "安装新装置。"
+    },
+    {
+        id: 135,
+        word: "きき",
+        kanji: "機器",
+        kana: "きき",
+        meaning: "机器、器材",
+        example_jp: "測定機器を準備する。",
+        example_cn: "准备测量仪器。"
+    },
+    {
+        id: 136,
+        word: "きぐ",
+        kanji: "器具",
+        kana: "きぐ",
+        meaning: "器具",
+        example_jp: "実験に使う器具を洗う。",
+        example_cn: "清洗实验器具。"
+    },
+    {
+        id: 137,
+        word: "こうぐ",
+        kanji: "工具",
+        kana: "こうぐ",
+        meaning: "工具",
+        example_jp: "専用の工具が必要だ。",
+        example_cn: "需要专用工具。"
+    },
+    {
+        id: 138,
+        word: "ねじ",
+        kanji: "ねじ",
+        kana: "ねじ",
+        meaning: "螺丝",
+        example_jp: "ねじをしっかり締める。",
+        example_cn: "把螺丝拧紧。"
+    },
+    {
+        id: 139,
+        word: "ナット",
+        kanji: "ナット",
+        kana: "ナット",
+        meaning: "螺母",
+        example_jp: "ナットが緩んでいる。",
+        example_cn: "螺母松了。"
+    },
+    {
+        id: 140,
+        word: "じく",
+        kanji: "軸",
+        kana: "じく",
+        meaning: "轴",
+        example_jp: "回転する軸を固定する。",
+        example_cn: "固定旋转轴。"
+    },
+    {
+        id: 141,
+        word: "ベルト",
+        kanji: "ベルト",
+        kana: "ベルト",
+        meaning: "皮带、传动带",
+        example_jp: "伝動用のベルトを張り直す。",
+        example_cn: "重新张紧传动带。"
+    },
+    {
+        id: 142,
+        word: "モーター",
+        kanji: "モーター",
+        kana: "モーター",
+        meaning: "电动机",
+        example_jp: "モーターの出力を上げる。",
+        example_cn: "提高电动机输出功率。"
+    },
+    {
+        id: 143,
+        word: "どうりょく",
+        kanji: "動力",
+        kana: "どうりょく",
+        meaning: "动力",
+        example_jp: "電気を動力として利用する。",
+        example_cn: "利用电力作为动力。"
+    },
+    {
+        id: 144,
+        word: "しゅつりょく",
+        kanji: "出力",
+        kana: "しゅつりょく",
+        meaning: "输出、输出功率",
+        example_jp: "出力を一定に保つ。",
+        example_cn: "保持输出功率恒定。"
+    },
+    {
+        id: 145,
+        word: "かいてんすう",
+        kanji: "回転数",
+        kana: "かいてんすう",
+        meaning: "转速、旋转次数",
+        example_jp: "回転数を落としてみる。",
+        example_cn: "试着降低转速。"
+    },
+    {
+        id: 146,
+        word: "かそく",
+        kanji: "加速",
+        kana: "かそく",
+        meaning: "加速",
+        example_jp: "坂道で加速しにくい。",
+        example_cn: "在坡道上难以加速。"
+    },
+    {
+        id: 147,
+        word: "げんそく",
+        kanji: "減速",
+        kana: "げんそく",
+        meaning: "减速",
+        example_jp: "曲がる前に減速する。",
+        example_cn: "转弯前减速。"
+    },
+    {
+        id: 148,
+        word: "かじゅう",
+        kanji: "荷重",
+        kana: "かじゅう",
+        meaning: "载荷",
+        example_jp: "荷重をかけて強度を調べる。",
+        example_cn: "施加载荷以检查强度。"
+    },
+    {
+        id: 149,
+        word: "じゅうしん",
+        kanji: "重心",
+        kana: "じゅうしん",
+        meaning: "重心",
+        example_jp: "重心を低くして安定させる。",
+        example_cn: "降低重心以提高稳定性。"
+    },
+    {
+        id: 150,
+        word: "きょうど",
+        kanji: "強度",
+        kana: "きょうど",
+        meaning: "强度",
+        example_jp: "材料の強度を測定する。",
+        example_cn: "测定材料强度。"
+    },
+    {
+        id: 151,
+        word: "けいりょうか",
+        kanji: "軽量化",
+        kana: "けいりょうか",
+        meaning: "轻量化",
+        example_jp: "部品の軽量化を進める。",
+        example_cn: "推进零件轻量化。"
+    },
+    {
+        id: 152,
+        word: "そざい",
+        kanji: "素材",
+        kana: "そざい",
+        meaning: "素材、材料",
+        example_jp: "軽い素材を選んだ。",
+        example_cn: "选用了轻质材料。"
+    },
+    {
+        id: 153,
+        word: "じゅし",
+        kanji: "樹脂",
+        kana: "じゅし",
+        meaning: "树脂、塑料材料",
+        example_jp: "樹脂で部品を作る。",
+        example_cn: "用树脂制作零件。"
+    },
+    {
+        id: 154,
+        word: "きんぞく",
+        kanji: "金属",
+        kana: "きんぞく",
+        meaning: "金属",
+        example_jp: "金属は熱を伝えやすい。",
+        example_cn: "金属容易传热。"
+    },
+    {
+        id: 155,
+        word: "かこう",
+        kanji: "加工",
+        kana: "かこう",
+        meaning: "加工",
+        example_jp: "金属を細かく加工する。",
+        example_cn: "精细加工金属。"
+    },
+    {
+        id: 156,
+        word: "くみたて",
+        kanji: "組み立て",
+        kana: "くみたて",
+        meaning: "组装",
+        example_jp: "組み立てに時間がかかった。",
+        example_cn: "组装花了不少时间。"
+    },
+    {
+        id: 157,
+        word: "せっけい",
+        kanji: "設計",
+        kana: "せっけい",
+        meaning: "设计",
+        example_jp: "構造を設計し直す。",
+        example_cn: "重新设计结构。"
+    },
+    {
+        id: 158,
+        word: "ずめん",
+        kanji: "図面",
+        kana: "ずめん",
+        meaning: "图纸",
+        example_jp: "図面通りに部品を作る。",
+        example_cn: "按照图纸制作零件。"
+    },
+    {
+        id: 159,
+        word: "すんぽう",
+        kanji: "寸法",
+        kana: "すんぽう",
+        meaning: "尺寸",
+        example_jp: "寸法が合っているか確かめる。",
+        example_cn: "确认尺寸是否吻合。"
+    },
+    {
+        id: 160,
+        word: "あつみ",
+        kanji: "厚み",
+        kana: "あつみ",
+        meaning: "厚度",
+        example_jp: "板の厚みを測る。",
+        example_cn: "测量板材厚度。"
+    },
+    {
+        id: 161,
+        word: "はんけい",
+        kanji: "半径",
+        kana: "はんけい",
+        meaning: "半径",
+        example_jp: "円の半径を求める。",
+        example_cn: "求圆的半径。"
+    },
+    {
+        id: 162,
+        word: "めんせき",
+        kanji: "面積",
+        kana: "めんせき",
+        meaning: "面积",
+        example_jp: "接する面積を広くする。",
+        example_cn: "扩大接触面积。"
+    },
+    {
+        id: 163,
+        word: "たいせき",
+        kanji: "体積",
+        kana: "たいせき",
+        meaning: "体积",
+        example_jp: "水の体積を測る。",
+        example_cn: "测量水的体积。"
+    },
+    {
+        id: 164,
+        word: "ようりょう",
+        kanji: "容量",
+        kana: "ようりょう",
+        meaning: "容量",
+        example_jp: "電池の容量を増やす。",
+        example_cn: "增大电池容量。"
+    },
+    {
+        id: 165,
+        word: "みつど",
+        kanji: "密度",
+        kana: "みつど",
+        meaning: "密度",
+        example_jp: "材料によって密度が異なる。",
+        example_cn: "不同材料的密度不同。"
+    },
+    {
+        id: 166,
+        word: "あつりょく",
+        kanji: "圧力",
+        kana: "あつりょく",
+        meaning: "压力",
+        example_jp: "内部の圧力が高くなった。",
+        example_cn: "内部压力升高了。"
+    },
+    {
+        id: 167,
+        word: "ねつでんどう",
+        kanji: "熱伝導",
+        kana: "ねつでんどう",
+        meaning: "热传导",
+        example_jp: "熱伝導のよい材料を使う。",
+        example_cn: "使用导热性好的材料。"
+    },
+    {
+        id: 168,
+        word: "ぜつえん",
+        kanji: "絶縁",
+        kana: "ぜつえん",
+        meaning: "绝缘",
+        example_jp: "感電を防ぐために絶縁する。",
+        example_cn: "进行绝缘以防触电。"
+    },
+    {
+        id: 169,
+        word: "ぼうすい",
+        kanji: "防水",
+        kana: "ぼうすい",
+        meaning: "防水",
+        example_jp: "屋外用なので防水加工が必要だ。",
+        example_cn: "用于户外，所以需要防水处理。"
+    },
+    {
+        id: 170,
+        word: "しょうもう",
+        kanji: "消耗",
+        kana: "しょうもう",
+        meaning: "消耗、磨损",
+        example_jp: "部品の消耗が激しい。",
+        example_cn: "零件磨损严重。"
+    },
+    {
+        id: 171,
+        word: "れっか",
+        kanji: "劣化",
+        kana: "れっか",
+        meaning: "老化、性能下降",
+        example_jp: "電池が劣化してきた。",
+        example_cn: "电池逐渐老化了。"
+    },
+    {
+        id: 172,
+        word: "ごさ",
+        kanji: "誤差",
+        kana: "ごさ",
+        meaning: "误差",
+        example_jp: "測定の誤差を小さくする。",
+        example_cn: "减小测量误差。"
+    },
+    {
+        id: 173,
+        word: "せいど",
+        kanji: "精度",
+        kana: "せいど",
+        meaning: "精度",
+        example_jp: "測定の精度を高める。",
+        example_cn: "提高测量精度。"
+    },
+    {
+        id: 174,
+        word: "せいのう",
+        kanji: "性能",
+        kana: "せいのう",
+        meaning: "性能",
+        example_jp: "新型の性能を比較する。",
+        example_cn: "比较新型号的性能。"
+    },
+    {
+        id: 175,
+        word: "きのう",
+        kanji: "機能",
+        kana: "きのう",
+        meaning: "功能",
+        example_jp: "不要な機能を省く。",
+        example_cn: "省去不必要的功能。"
+    },
+    {
+        id: 176,
+        word: "ふか",
+        kanji: "負荷",
+        kana: "ふか",
+        meaning: "负荷",
+        example_jp: "モーターに負荷がかかる。",
+        example_cn: "电动机承受负荷。"
+    },
+    {
+        id: 177,
+        word: "はんのう",
+        kanji: "反応",
+        kana: "はんのう",
+        meaning: "反应",
+        example_jp: "ボタンを押しても反応がない。",
+        example_cn: "按下按钮也没有反应。"
+    },
+    {
+        id: 178,
+        word: "ちょうせつ",
+        kanji: "調節",
+        kana: "ちょうせつ",
+        meaning: "调节",
+        example_jp: "速度を手動で調節する。",
+        example_cn: "手动调节速度。"
+    },
+    {
+        id: 179,
+        word: "かいりょう",
+        kanji: "改良",
+        kana: "かいりょう",
+        meaning: "改良",
+        example_jp: "装置を改良したが効果がなかった。",
+        example_cn: "改良了装置但没有效果。"
+    },
+    {
+        id: 180,
+        word: "かどう",
+        kanji: "稼働",
+        kana: "かどう",
+        meaning: "运转、运行",
+        example_jp: "機械は昼夜稼働している。",
+        example_cn: "机器昼夜运转。"
+    },
+
+    // ===== 03. 农业、种植、食品加工（80词，ID 181–260）=====
+    {
+        id: 181,
+        word: "なえ",
+        kanji: "苗",
+        kana: "なえ",
+        meaning: "幼苗",
+        example_jp: "畑に苗を植える。",
+        example_cn: "在田里种植幼苗。"
+    },
+    {
+        id: 182,
+        word: "どじょう",
+        kanji: "土壌",
+        kana: "どじょう",
+        meaning: "土壤",
+        example_jp: "土壌の質を調べる。",
+        example_cn: "调查土壤质量。"
+    },
+    {
+        id: 183,
+        word: "ひりょう",
+        kanji: "肥料",
+        kana: "ひりょう",
+        meaning: "肥料",
+        example_jp: "適量の肥料を与える。",
+        example_cn: "施用适量肥料。"
+    },
+    {
+        id: 184,
+        word: "のうやく",
+        kanji: "農薬",
+        kana: "のうやく",
+        meaning: "农药",
+        example_jp: "農薬の使用を減らす。",
+        example_cn: "减少农药使用。"
+    },
+    {
+        id: 185,
+        word: "がいちゅう",
+        kanji: "害虫",
+        kana: "がいちゅう",
+        meaning: "害虫",
+        example_jp: "害虫から作物を守る。",
+        example_cn: "保护农作物免受害虫侵害。"
+    },
+    {
+        id: 186,
+        word: "さいばい",
+        kanji: "栽培",
+        kana: "さいばい",
+        meaning: "栽培",
+        example_jp: "温室で野菜を栽培する。",
+        example_cn: "在温室里栽培蔬菜。"
+    },
+    {
+        id: 187,
+        word: "しゅうかく",
+        kanji: "収穫",
+        kana: "しゅうかく",
+        meaning: "收获、采收",
+        example_jp: "秋に米を収穫する。",
+        example_cn: "秋天收割稻米。"
+    },
+    {
+        id: 188,
+        word: "しゅっか",
+        kanji: "出荷",
+        kana: "しゅっか",
+        meaning: "出货、上市",
+        example_jp: "野菜を市場に出荷する。",
+        example_cn: "将蔬菜运往市场。"
+    },
+    {
+        id: 189,
+        word: "ひんしゅかいりょう",
+        kanji: "品種改良",
+        kana: "ひんしゅかいりょう",
+        meaning: "品种改良",
+        example_jp: "品種改良で病気に強くする。",
+        example_cn: "通过品种改良增强抗病能力。"
+    },
+    {
+        id: 190,
+        word: "ひあたり",
+        kanji: "日当たり",
+        kana: "ひあたり",
+        meaning: "日照条件",
+        example_jp: "日当たりのよい場所に植える。",
+        example_cn: "种在日照良好的地方。"
+    },
+    {
+        id: 191,
+        word: "みずはけ",
+        kanji: "水はけ",
+        kana: "みずはけ",
+        meaning: "排水性",
+        example_jp: "水はけの悪い土地だ。",
+        example_cn: "这块地排水不良。"
+    },
+    {
+        id: 192,
+        word: "うえつけ",
+        kanji: "植え付け",
+        kana: "うえつけ",
+        meaning: "定植、栽种",
+        example_jp: "春に苗の植え付けを行う。",
+        example_cn: "春天进行幼苗定植。"
+    },
+    {
+        id: 193,
+        word: "たねまき",
+        kanji: "種まき",
+        kana: "たねまき",
+        meaning: "播种",
+        example_jp: "種まきの時期を早める。",
+        example_cn: "提前播种时间。"
+    },
+    {
+        id: 194,
+        word: "はつが",
+        kanji: "発芽",
+        kana: "はつが",
+        meaning: "发芽",
+        example_jp: "一週間ほどで発芽する。",
+        example_cn: "约一周后发芽。"
+    },
+    {
+        id: 195,
+        word: "め",
+        kanji: "芽",
+        kana: "め",
+        meaning: "芽",
+        example_jp: "新しい芽が出てきた。",
+        example_cn: "长出了新芽。"
+    },
+    {
+        id: 196,
+        word: "ね",
+        kanji: "根",
+        kana: "ね",
+        meaning: "根",
+        example_jp: "根が十分に伸びた。",
+        example_cn: "根已经充分伸展。"
+    },
+    {
+        id: 197,
+        word: "くき",
+        kanji: "茎",
+        kana: "くき",
+        meaning: "茎",
+        example_jp: "茎が折れないようにする。",
+        example_cn: "防止茎折断。"
+    },
+    {
+        id: 198,
+        word: "は",
+        kanji: "葉",
+        kana: "は",
+        meaning: "叶子",
+        example_jp: "葉が黄色くなってきた。",
+        example_cn: "叶子开始变黄了。"
+    },
+    {
+        id: 199,
+        word: "み",
+        kanji: "実",
+        kana: "み",
+        meaning: "果实",
+        example_jp: "今年は実がたくさんついた。",
+        example_cn: "今年结了很多果实。"
+    },
+    {
+        id: 200,
+        word: "つぼみ",
+        kanji: "つぼみ",
+        kana: "つぼみ",
+        meaning: "花蕾",
+        example_jp: "つぼみが膨らんできた。",
+        example_cn: "花蕾逐渐鼓起来了。"
+    },
+    {
+        id: 201,
+        word: "かいか",
+        kanji: "開花",
+        kana: "かいか",
+        meaning: "开花",
+        example_jp: "桜の開花が早まった。",
+        example_cn: "樱花开花时间提前了。"
+    },
+    {
+        id: 202,
+        word: "じゅふん",
+        kanji: "受粉",
+        kana: "じゅふん",
+        meaning: "授粉",
+        example_jp: "虫が受粉を助ける。",
+        example_cn: "昆虫帮助授粉。"
+    },
+    {
+        id: 203,
+        word: "かふん",
+        kanji: "花粉",
+        kana: "かふん",
+        meaning: "花粉",
+        example_jp: "風で花粉が運ばれる。",
+        example_cn: "花粉随风传播。"
+    },
+    {
+        id: 204,
+        word: "ざっそう",
+        kanji: "雑草",
+        kana: "ざっそう",
+        meaning: "杂草",
+        example_jp: "畑の雑草を抜く。",
+        example_cn: "拔掉田里的杂草。"
+    },
+    {
+        id: 205,
+        word: "たがやす",
+        kanji: "耕す",
+        kana: "たがやす",
+        meaning: "耕地",
+        example_jp: "機械で土を耕す。",
+        example_cn: "用机器耕地。"
+    },
+    {
+        id: 206,
+        word: "こうさく",
+        kanji: "耕作",
+        kana: "こうさく",
+        meaning: "耕作",
+        example_jp: "耕作に適した土地だ。",
+        example_cn: "这是适合耕作的土地。"
+    },
+    {
+        id: 207,
+        word: "たんぼ",
+        kanji: "田んぼ",
+        kana: "たんぼ",
+        meaning: "水田、稻田",
+        example_jp: "田んぼに水を入れる。",
+        example_cn: "往稻田里灌水。"
+    },
+    {
+        id: 208,
+        word: "はたけ",
+        kanji: "畑",
+        kana: "はたけ",
+        meaning: "旱地、菜地",
+        example_jp: "畑で大根を育てる。",
+        example_cn: "在菜地里种萝卜。"
+    },
+    {
+        id: 209,
+        word: "のうち",
+        kanji: "農地",
+        kana: "のうち",
+        meaning: "农田、农业用地",
+        example_jp: "使われていない農地が増えた。",
+        example_cn: "闲置农地增加了。"
+    },
+    {
+        id: 210,
+        word: "おんしつ",
+        kanji: "温室",
+        kana: "おんしつ",
+        meaning: "温室",
+        example_jp: "温室で温度を管理する。",
+        example_cn: "在温室里控制温度。"
+    },
+    {
+        id: 211,
+        word: "ビニールハウス",
+        kanji: "ビニールハウス",
+        kana: "ビニールハウス",
+        meaning: "塑料大棚",
+        example_jp: "ビニールハウスでイチゴを育てる。",
+        example_cn: "在塑料大棚里种草莓。"
+    },
+    {
+        id: 212,
+        word: "みずやり",
+        kanji: "水やり",
+        kana: "みずやり",
+        meaning: "浇水",
+        example_jp: "朝に水やりをする。",
+        example_cn: "早上浇水。"
+    },
+    {
+        id: 213,
+        word: "すいぶん",
+        kanji: "水分",
+        kana: "すいぶん",
+        meaning: "水分",
+        example_jp: "土の水分を保つ。",
+        example_cn: "保持土壤水分。"
+    },
+    {
+        id: 214,
+        word: "かんそう",
+        kanji: "乾燥",
+        kana: "かんそう",
+        meaning: "干燥",
+        example_jp: "乾燥しすぎないようにする。",
+        example_cn: "注意不要过度干燥。"
+    },
+    {
+        id: 215,
+        word: "しつど",
+        kanji: "湿度",
+        kana: "しつど",
+        meaning: "湿度",
+        example_jp: "室内の湿度を下げる。",
+        example_cn: "降低室内湿度。"
+    },
+    {
+        id: 216,
+        word: "たいひ",
+        kanji: "堆肥",
+        kana: "たいひ",
+        meaning: "堆肥",
+        example_jp: "落ち葉を堆肥にする。",
+        example_cn: "将落叶制成堆肥。"
+    },
+    {
+        id: 217,
+        word: "ゆうきさいばい",
+        kanji: "有機栽培",
+        kana: "ゆうきさいばい",
+        meaning: "有机栽培",
+        example_jp: "有機栽培に取り組んでいる。",
+        example_cn: "正在开展有机栽培。"
+    },
+    {
+        id: 218,
+        word: "むのうやく",
+        kanji: "無農薬",
+        kana: "むのうやく",
+        meaning: "无农药",
+        example_jp: "無農薬で野菜を育てる。",
+        example_cn: "不使用农药种植蔬菜。"
+    },
+    {
+        id: 219,
+        word: "びょうがい",
+        kanji: "病害",
+        kana: "びょうがい",
+        meaning: "病害",
+        example_jp: "作物の病害を防ぐ。",
+        example_cn: "预防农作物病害。"
+    },
+    {
+        id: 220,
+        word: "まびき",
+        kanji: "間引き",
+        kana: "まびき",
+        meaning: "间苗、疏苗",
+        example_jp: "苗の間引きを行う。",
+        example_cn: "进行间苗。"
+    },
+    {
+        id: 221,
+        word: "せんてい",
+        kanji: "剪定",
+        kana: "せんてい",
+        meaning: "修剪枝条",
+        example_jp: "冬に枝の剪定をする。",
+        example_cn: "冬天修剪枝条。"
+    },
+    {
+        id: 222,
+        word: "えだ",
+        kanji: "枝",
+        kana: "えだ",
+        meaning: "树枝、枝条",
+        example_jp: "伸びすぎた枝を切る。",
+        example_cn: "剪掉长得过长的枝条。"
+    },
+    {
+        id: 223,
+        word: "かじゅ",
+        kanji: "果樹",
+        kana: "かじゅ",
+        meaning: "果树",
+        example_jp: "果樹の栽培が盛んだ。",
+        example_cn: "果树种植很兴盛。"
+    },
+    {
+        id: 224,
+        word: "さくもつ",
+        kanji: "作物",
+        kana: "さくもつ",
+        meaning: "农作物",
+        example_jp: "寒さに強い作物を選ぶ。",
+        example_cn: "选择耐寒农作物。"
+    },
+    {
+        id: 225,
+        word: "ひんしゅ",
+        kanji: "品種",
+        kana: "ひんしゅ",
+        meaning: "品种",
+        example_jp: "甘みの強い品種を選んだ。",
+        example_cn: "选择了甜度高的品种。"
+    },
+    {
+        id: 226,
+        word: "せいいく",
+        kanji: "生育",
+        kana: "せいいく",
+        meaning: "生长、发育",
+        example_jp: "野菜の生育が遅れている。",
+        example_cn: "蔬菜生长迟缓。"
+    },
+    {
+        id: 227,
+        word: "せいじゅく",
+        kanji: "成熟",
+        kana: "せいじゅく",
+        meaning: "成熟",
+        example_jp: "果実が十分に成熟した。",
+        example_cn: "果实充分成熟了。"
+    },
+    {
+        id: 228,
+        word: "しゅうりょう",
+        kanji: "収量",
+        kana: "しゅうりょう",
+        meaning: "收成、产量",
+        example_jp: "今年は収量が少ない。",
+        example_cn: "今年产量较少。"
+    },
+    {
+        id: 229,
+        word: "ほうさく",
+        kanji: "豊作",
+        kana: "ほうさく",
+        meaning: "丰收",
+        example_jp: "今年は米が豊作だった。",
+        example_cn: "今年稻米丰收了。"
+    },
+    {
+        id: 230,
+        word: "ふさく",
+        kanji: "不作",
+        kana: "ふさく",
+        meaning: "歉收",
+        example_jp: "冷夏で不作になった。",
+        example_cn: "因夏季偏冷而歉收。"
+    },
+    {
+        id: 231,
+        word: "さんち",
+        kanji: "産地",
+        kana: "さんち",
+        meaning: "产地",
+        example_jp: "産地から直接取り寄せる。",
+        example_cn: "直接从产地订购。"
+    },
+    {
+        id: 232,
+        word: "とくさんひん",
+        kanji: "特産品",
+        kana: "とくさんひん",
+        meaning: "特产",
+        example_jp: "地元の特産品を販売する。",
+        example_cn: "销售当地特产。"
+    },
+    {
+        id: 233,
+        word: "せんど",
+        kanji: "鮮度",
+        kana: "せんど",
+        meaning: "新鲜程度",
+        example_jp: "野菜の鮮度を保つ。",
+        example_cn: "保持蔬菜的新鲜度。"
+    },
+    {
+        id: 234,
+        word: "せんべつ",
+        kanji: "選別",
+        kana: "せんべつ",
+        meaning: "筛选、分拣",
+        example_jp: "大きさごとに選別する。",
+        example_cn: "按大小进行分拣。"
+    },
+    {
+        id: 235,
+        word: "きかく",
+        kanji: "規格",
+        kana: "きかく",
+        meaning: "规格、标准",
+        example_jp: "規格に合わない野菜も売る。",
+        example_cn: "也销售不符合规格的蔬菜。"
+    },
+    {
+        id: 236,
+        word: "りゅうつう",
+        kanji: "流通",
+        kana: "りゅうつう",
+        meaning: "流通",
+        example_jp: "農産物の流通を効率化する。",
+        example_cn: "提高农产品流通效率。"
+    },
+    {
+        id: 237,
+        word: "のうさんぶつ",
+        kanji: "農産物",
+        kana: "のうさんぶつ",
+        meaning: "农产品",
+        example_jp: "地元の農産物を使う。",
+        example_cn: "使用当地农产品。"
+    },
+    {
+        id: 238,
+        word: "ちくさん",
+        kanji: "畜産",
+        kana: "ちくさん",
+        meaning: "畜牧业",
+        example_jp: "この地域は畜産が盛んだ。",
+        example_cn: "这个地区畜牧业兴盛。"
+    },
+    {
+        id: 239,
+        word: "しりょう",
+        kanji: "飼料",
+        kana: "しりょう",
+        meaning: "饲料",
+        example_jp: "家畜の飼料が不足している。",
+        example_cn: "家畜饲料不足。"
+    },
+    {
+        id: 240,
+        word: "かちく",
+        kanji: "家畜",
+        kana: "かちく",
+        meaning: "家畜",
+        example_jp: "家畜の健康を管理する。",
+        example_cn: "管理家畜健康。"
+    },
+    {
+        id: 241,
+        word: "ぎょかくりょう",
+        kanji: "漁獲量",
+        kana: "ぎょかくりょう",
+        meaning: "捕捞量",
+        example_jp: "魚の漁獲量が減少した。",
+        example_cn: "鱼类捕捞量减少了。"
+    },
+    {
+        id: 242,
+        word: "ようしょく",
+        kanji: "養殖",
+        kana: "ようしょく",
+        meaning: "养殖",
+        example_jp: "海で魚を養殖する。",
+        example_cn: "在海里养鱼。"
+    },
+    {
+        id: 243,
+        word: "げんりょう",
+        kanji: "原料",
+        kana: "げんりょう",
+        meaning: "原料",
+        example_jp: "大豆を原料にして作る。",
+        example_cn: "以大豆为原料制作。"
+    },
+    {
+        id: 244,
+        word: "しょくひんてんかぶつ",
+        kanji: "食品添加物",
+        kana: "しょくひんてんかぶつ",
+        meaning: "食品添加剂",
+        example_jp: "食品添加物の表示を確認する。",
+        example_cn: "确认食品添加剂标示。"
+    },
+    {
+        id: 245,
+        word: "ほぞんりょう",
+        kanji: "保存料",
+        kana: "ほぞんりょう",
+        meaning: "防腐剂",
+        example_jp: "保存料を使っていない。",
+        example_cn: "没有使用防腐剂。"
+    },
+    {
+        id: 246,
+        word: "はっこう",
+        kanji: "発酵",
+        kana: "はっこう",
+        meaning: "发酵",
+        example_jp: "大豆を発酵させる。",
+        example_cn: "使大豆发酵。"
+    },
+    {
+        id: 247,
+        word: "じゅくせい",
+        kanji: "熟成",
+        kana: "じゅくせい",
+        meaning: "熟成、陈化",
+        example_jp: "チーズを長期間熟成させる。",
+        example_cn: "使奶酪长期熟成。"
+    },
+    {
+        id: 248,
+        word: "さっきん",
+        kanji: "殺菌",
+        kana: "さっきん",
+        meaning: "杀菌",
+        example_jp: "加熱して殺菌する。",
+        example_cn: "通过加热杀菌。"
+    },
+    {
+        id: 249,
+        word: "れいとう",
+        kanji: "冷凍",
+        kana: "れいとう",
+        meaning: "冷冻",
+        example_jp: "魚をすぐに冷凍する。",
+        example_cn: "立即将鱼冷冻。"
+    },
+    {
+        id: 250,
+        word: "かいとう",
+        kanji: "解凍",
+        kana: "かいとう",
+        meaning: "解冻",
+        example_jp: "冷蔵庫でゆっくり解凍する。",
+        example_cn: "在冷藏室慢慢解冻。"
+    },
+    {
+        id: 251,
+        word: "れいぞう",
+        kanji: "冷蔵",
+        kana: "れいぞう",
+        meaning: "冷藏",
+        example_jp: "開封後は冷蔵してください。",
+        example_cn: "开封后请冷藏。"
+    },
+    {
+        id: 252,
+        word: "しょうみきげん",
+        kanji: "賞味期限",
+        kana: "しょうみきげん",
+        meaning: "最佳食用期限",
+        example_jp: "賞味期限を確認する。",
+        example_cn: "确认最佳食用期限。"
+    },
+    {
+        id: 253,
+        word: "しょうひきげん",
+        kanji: "消費期限",
+        kana: "しょうひきげん",
+        meaning: "安全食用期限",
+        example_jp: "消費期限内に食べる。",
+        example_cn: "在安全食用期限内食用。"
+    },
+    {
+        id: 254,
+        word: "しょくざい",
+        kanji: "食材",
+        kana: "しょくざい",
+        meaning: "食材",
+        example_jp: "旬の食材を使う。",
+        example_cn: "使用应季食材。"
+    },
+    {
+        id: 255,
+        word: "しゅん",
+        kanji: "旬",
+        kana: "しゅん",
+        meaning: "当季、最佳时节",
+        example_jp: "今はタケノコが旬だ。",
+        example_cn: "现在正是竹笋当季。"
+    },
+    {
+        id: 256,
+        word: "ゆでる",
+        kanji: "茹でる",
+        kana: "ゆでる",
+        meaning: "水煮",
+        example_jp: "野菜をさっと茹でる。",
+        example_cn: "把蔬菜稍微煮一下。"
+    },
+    {
+        id: 257,
+        word: "むす",
+        kanji: "蒸す",
+        kana: "むす",
+        meaning: "蒸",
+        example_jp: "芋を柔らかくなるまで蒸す。",
+        example_cn: "将薯类蒸至软烂。"
+    },
+    {
+        id: 258,
+        word: "いためる",
+        kanji: "炒める",
+        kana: "いためる",
+        meaning: "炒",
+        example_jp: "野菜を油で炒める。",
+        example_cn: "用油炒蔬菜。"
+    },
+    {
+        id: 259,
+        word: "にこむ",
+        kanji: "煮込む",
+        kana: "にこむ",
+        meaning: "炖煮",
+        example_jp: "弱火でじっくり煮込む。",
+        example_cn: "用小火慢慢炖煮。"
+    },
+    {
+        id: 260,
+        word: "したごしらえ",
+        kanji: "下ごしらえ",
+        kana: "したごしらえ",
+        meaning: "烹饪前的处理",
+        example_jp: "野菜の下ごしらえを先に済ませる。",
+        example_cn: "先完成蔬菜的预处理。"
+    },
+
+    // ===== 04. 医疗、营养、健康（60词，ID 261–320）=====
+    {
+        id: 261,
+        word: "えいようし",
+        kanji: "栄養士",
+        kana: "えいようし",
+        meaning: "营养师",
+        example_jp: "栄養士に食事について相談する。",
+        example_cn: "向营养师咨询饮食问题。"
+    },
+    {
+        id: 262,
+        word: "えいようそ",
+        kanji: "栄養素",
+        kana: "えいようそ",
+        meaning: "营养素",
+        example_jp: "必要な栄養素を摂取する。",
+        example_cn: "摄取所需营养素。"
+    },
+    {
+        id: 263,
+        word: "せっしゅ",
+        kanji: "摂取",
+        kana: "せっしゅ",
+        meaning: "摄取",
+        example_jp: "塩分の摂取を控える。",
+        example_cn: "控制盐分摄入。"
+    },
+    {
+        id: 264,
+        word: "しょくもつせんい",
+        kanji: "食物繊維",
+        kana: "しょくもつせんい",
+        meaning: "膳食纤维",
+        example_jp: "野菜には食物繊維が多い。",
+        example_cn: "蔬菜富含膳食纤维。"
+    },
+    {
+        id: 265,
+        word: "しょうか",
+        kanji: "消化",
+        kana: "しょうか",
+        meaning: "消化",
+        example_jp: "温野菜は消化しやすい。",
+        example_cn: "熟蔬菜容易消化。"
+    },
+    {
+        id: 266,
+        word: "きゅうしゅう",
+        kanji: "吸収",
+        kana: "きゅうしゅう",
+        meaning: "吸收",
+        example_jp: "腸で栄養を吸収する。",
+        example_cn: "在肠道吸收营养。"
+    },
+    {
+        id: 267,
+        word: "いちょう",
+        kanji: "胃腸",
+        kana: "いちょう",
+        meaning: "胃肠",
+        example_jp: "胃腸の調子が悪い。",
+        example_cn: "胃肠状况不好。"
+    },
+    {
+        id: 268,
+        word: "かねつ",
+        kanji: "加熱",
+        kana: "かねつ",
+        meaning: "加热",
+        example_jp: "中心まで十分に加熱する。",
+        example_cn: "充分加热到食物中心。"
+    },
+    {
+        id: 269,
+        word: "おんやさい",
+        kanji: "温野菜",
+        kana: "おんやさい",
+        meaning: "熟蔬菜",
+        example_jp: "生野菜より温野菜のほうが食べやすい。",
+        example_cn: "熟蔬菜比生蔬菜更容易入口。"
+    },
+    {
+        id: 270,
+        word: "なまやさい",
+        kanji: "生野菜",
+        kana: "なまやさい",
+        meaning: "生蔬菜",
+        example_jp: "生野菜をサラダにする。",
+        example_cn: "将生蔬菜做成沙拉。"
+    },
+    {
+        id: 271,
+        word: "かさ",
+        kanji: "かさ",
+        kana: "かさ",
+        meaning: "体积、容量",
+        example_jp: "加熱するとかさが減る。",
+        example_cn: "加热后体积减少。"
+    },
+    {
+        id: 272,
+        word: "ミネラル",
+        kanji: "ミネラル",
+        kana: "ミネラル",
+        meaning: "矿物质",
+        example_jp: "ミネラルも必要な栄養素だ。",
+        example_cn: "矿物质也是必要的营养素。"
+    },
+    {
+        id: 273,
+        word: "ビタミン",
+        kanji: "ビタミン",
+        kana: "ビタミン",
+        meaning: "维生素",
+        example_jp: "果物にはビタミンが含まれる。",
+        example_cn: "水果含有维生素。"
+    },
+    {
+        id: 274,
+        word: "たんぱくしつ",
+        kanji: "たんぱく質",
+        kana: "たんぱくしつ",
+        meaning: "蛋白质",
+        example_jp: "肉や豆からたんぱく質を取る。",
+        example_cn: "从肉和豆类摄取蛋白质。"
+    },
+    {
+        id: 275,
+        word: "ししつ",
+        kanji: "脂質",
+        kana: "ししつ",
+        meaning: "脂质、脂肪类",
+        example_jp: "食品の脂質の量を確認する。",
+        example_cn: "确认食品中的脂质量。"
+    },
+    {
+        id: 276,
+        word: "たんすいかぶつ",
+        kanji: "炭水化物",
+        kana: "たんすいかぶつ",
+        meaning: "碳水化合物",
+        example_jp: "米には炭水化物が多い。",
+        example_cn: "米饭富含碳水化合物。"
+    },
+    {
+        id: 277,
+        word: "とうぶん",
+        kanji: "糖分",
+        kana: "とうぶん",
+        meaning: "糖分",
+        example_jp: "飲み物の糖分が気になる。",
+        example_cn: "在意饮料中的糖分。"
+    },
+    {
+        id: 278,
+        word: "えんぶん",
+        kanji: "塩分",
+        kana: "えんぶん",
+        meaning: "盐分",
+        example_jp: "塩分を取りすぎないようにする。",
+        example_cn: "注意不要摄取过多盐分。"
+    },
+    {
+        id: 279,
+        word: "カロリー",
+        kanji: "カロリー",
+        kana: "カロリー",
+        meaning: "热量、卡路里",
+        example_jp: "一食分のカロリーを計算する。",
+        example_cn: "计算一餐的热量。"
+    },
+    {
+        id: 280,
+        word: "たいしゃ",
+        kanji: "代謝",
+        kana: "たいしゃ",
+        meaning: "代谢",
+        example_jp: "運動と代謝の関係を調べる。",
+        example_cn: "研究运动与代谢的关系。"
+    },
+    {
+        id: 281,
+        word: "けっとうち",
+        kanji: "血糖値",
+        kana: "けっとうち",
+        meaning: "血糖值",
+        example_jp: "食後の血糖値を測る。",
+        example_cn: "测量餐后血糖。"
+    },
+    {
+        id: 282,
+        word: "けつあつ",
+        kanji: "血圧",
+        kana: "けつあつ",
+        meaning: "血压",
+        example_jp: "毎朝血圧を測っている。",
+        example_cn: "每天早上测量血压。"
+    },
+    {
+        id: 283,
+        word: "みゃくはく",
+        kanji: "脈拍",
+        kana: "みゃくはく",
+        meaning: "脉搏",
+        example_jp: "運動後に脈拍を測る。",
+        example_cn: "运动后测量脉搏。"
+    },
+    {
+        id: 284,
+        word: "たいおん",
+        kanji: "体温",
+        kana: "たいおん",
+        meaning: "体温",
+        example_jp: "体温が平熱に戻った。",
+        example_cn: "体温恢复正常。"
+    },
+    {
+        id: 285,
+        word: "めんえき",
+        kanji: "免疫",
+        kana: "めんえき",
+        meaning: "免疫",
+        example_jp: "免疫の仕組みを学ぶ。",
+        example_cn: "学习免疫机制。"
+    },
+    {
+        id: 286,
+        word: "かんせん",
+        kanji: "感染",
+        kana: "かんせん",
+        meaning: "感染",
+        example_jp: "感染を防ぐ対策を取る。",
+        example_cn: "采取预防感染的措施。"
+    },
+    {
+        id: 287,
+        word: "しょうじょう",
+        kanji: "症状",
+        kana: "しょうじょう",
+        meaning: "症状",
+        example_jp: "症状が長引いている。",
+        example_cn: "症状持续不退。"
+    },
+    {
+        id: 288,
+        word: "はつねつ",
+        kanji: "発熱",
+        kana: "はつねつ",
+        meaning: "发烧",
+        example_jp: "急な発熱で休んだ。",
+        example_cn: "因突然发烧而请假。"
+    },
+    {
+        id: 289,
+        word: "ずつう",
+        kanji: "頭痛",
+        kana: "ずつう",
+        meaning: "头痛",
+        example_jp: "朝から頭痛がする。",
+        example_cn: "从早上开始头痛。"
+    },
+    {
+        id: 290,
+        word: "はきけ",
+        kanji: "吐き気",
+        kana: "はきけ",
+        meaning: "恶心、想吐",
+        example_jp: "吐き気が治まらない。",
+        example_cn: "恶心感没有缓解。"
+    },
+    {
+        id: 291,
+        word: "めまい",
+        kanji: "めまい",
+        kana: "めまい",
+        meaning: "眩晕",
+        example_jp: "立ち上がるとめまいがする。",
+        example_cn: "站起来就头晕。"
+    },
+    {
+        id: 292,
+        word: "けんたいかん",
+        kanji: "倦怠感",
+        kana: "けんたいかん",
+        meaning: "倦怠感、乏力",
+        example_jp: "全身に倦怠感がある。",
+        example_cn: "全身感到乏力。"
+    },
+    {
+        id: 293,
+        word: "だっすい",
+        kanji: "脱水",
+        kana: "だっすい",
+        meaning: "脱水",
+        example_jp: "脱水を防ぐため水を飲む。",
+        example_cn: "为防止脱水而喝水。"
+    },
+    {
+        id: 294,
+        word: "ねっちゅうしょう",
+        kanji: "熱中症",
+        kana: "ねっちゅうしょう",
+        meaning: "中暑",
+        example_jp: "夏は熱中症に注意する。",
+        example_cn: "夏天注意预防中暑。"
+    },
+    {
+        id: 295,
+        word: "しんさつ",
+        kanji: "診察",
+        kana: "しんさつ",
+        meaning: "诊察",
+        example_jp: "医師の診察を受ける。",
+        example_cn: "接受医生诊察。"
+    },
+    {
+        id: 296,
+        word: "じゅしん",
+        kanji: "受診",
+        kana: "じゅしん",
+        meaning: "就诊",
+        example_jp: "症状が続くなら受診する。",
+        example_cn: "如果症状持续就去就诊。"
+    },
+    {
+        id: 297,
+        word: "けんしん",
+        kanji: "検診",
+        kana: "けんしん",
+        meaning: "疾病筛查、体检",
+        example_jp: "定期的にがん検診を受ける。",
+        example_cn: "定期接受癌症筛查。"
+    },
+    {
+        id: 298,
+        word: "しんだん",
+        kanji: "診断",
+        kana: "しんだん",
+        meaning: "诊断",
+        example_jp: "医師が診断を下した。",
+        example_cn: "医生作出了诊断。"
+    },
+    {
+        id: 299,
+        word: "しょほう",
+        kanji: "処方",
+        kana: "しょほう",
+        meaning: "处方、开药",
+        example_jp: "医師に薬を処方してもらう。",
+        example_cn: "请医生开药。"
+    },
+    {
+        id: 300,
+        word: "ふくよう",
+        kanji: "服用",
+        kana: "ふくよう",
+        meaning: "服药",
+        example_jp: "指示通りに薬を服用する。",
+        example_cn: "按照指示服药。"
+    },
+    {
+        id: 301,
+        word: "ふくさよう",
+        kanji: "副作用",
+        kana: "ふくさよう",
+        meaning: "副作用",
+        example_jp: "薬の副作用について説明を受ける。",
+        example_cn: "接受关于药物副作用的说明。"
+    },
+    {
+        id: 302,
+        word: "ようりょう",
+        kanji: "用量",
+        kana: "ようりょう",
+        meaning: "用量、剂量",
+        example_jp: "薬の用量を守る。",
+        example_cn: "遵守药物剂量规定。"
+    },
+    {
+        id: 303,
+        word: "ちりょう",
+        kanji: "治療",
+        kana: "ちりょう",
+        meaning: "治疗",
+        example_jp: "早期の治療が重要だ。",
+        example_cn: "早期治疗很重要。"
+    },
+    {
+        id: 304,
+        word: "よぼう",
+        kanji: "予防",
+        kana: "よぼう",
+        meaning: "预防",
+        example_jp: "病気の予防に努める。",
+        example_cn: "努力预防疾病。"
+    },
+    {
+        id: 305,
+        word: "かいふく",
+        kanji: "回復",
+        kana: "かいふく",
+        meaning: "恢复",
+        example_jp: "体力が徐々に回復した。",
+        example_cn: "体力逐渐恢复了。"
+    },
+    {
+        id: 306,
+        word: "あっか",
+        kanji: "悪化",
+        kana: "あっか",
+        meaning: "恶化",
+        example_jp: "症状が悪化してきた。",
+        example_cn: "症状开始恶化。"
+    },
+    {
+        id: 307,
+        word: "かんわ",
+        kanji: "緩和",
+        kana: "かんわ",
+        meaning: "缓解",
+        example_jp: "痛みを緩和する。",
+        example_cn: "缓解疼痛。"
+    },
+    {
+        id: 308,
+        word: "ふたん",
+        kanji: "負担",
+        kana: "ふたん",
+        meaning: "负担",
+        example_jp: "胃腸に負担をかける。",
+        example_cn: "给胃肠造成负担。"
+    },
+    {
+        id: 309,
+        word: "せいかつしゅうかん",
+        kanji: "生活習慣",
+        kana: "せいかつしゅうかん",
+        meaning: "生活习惯",
+        example_jp: "生活習慣を見直す。",
+        example_cn: "重新审视生活习惯。"
+    },
+    {
+        id: 310,
+        word: "すいみんぶそく",
+        kanji: "睡眠不足",
+        kana: "すいみんぶそく",
+        meaning: "睡眠不足",
+        example_jp: "睡眠不足で集中できない。",
+        example_cn: "因睡眠不足而无法集中。"
+    },
+    {
+        id: 311,
+        word: "うんどうぶそく",
+        kanji: "運動不足",
+        kana: "うんどうぶそく",
+        meaning: "缺乏运动",
+        example_jp: "散歩で運動不足を解消する。",
+        example_cn: "通过散步改善运动不足。"
+    },
+    {
+        id: 312,
+        word: "しせい",
+        kanji: "姿勢",
+        kana: "しせい",
+        meaning: "姿势",
+        example_jp: "正しい姿勢で座る。",
+        example_cn: "以正确姿势坐着。"
+    },
+    {
+        id: 313,
+        word: "きんりょく",
+        kanji: "筋力",
+        kana: "きんりょく",
+        meaning: "肌肉力量",
+        example_jp: "筋力を維持する。",
+        example_cn: "维持肌肉力量。"
+    },
+    {
+        id: 314,
+        word: "じきゅうりょく",
+        kanji: "持久力",
+        kana: "じきゅうりょく",
+        meaning: "耐力",
+        example_jp: "練習で持久力をつける。",
+        example_cn: "通过练习增强耐力。"
+    },
+    {
+        id: 315,
+        word: "ひろう",
+        kanji: "疲労",
+        kana: "ひろう",
+        meaning: "疲劳",
+        example_jp: "疲労が蓄積している。",
+        example_cn: "疲劳正在累积。"
+    },
+    {
+        id: 316,
+        word: "きゅうよう",
+        kanji: "休養",
+        kana: "きゅうよう",
+        meaning: "休养",
+        example_jp: "十分な休養を取る。",
+        example_cn: "充分休养。"
+    },
+    {
+        id: 317,
+        word: "たいちょう",
+        kanji: "体調",
+        kana: "たいちょう",
+        meaning: "身体状况",
+        example_jp: "体調を崩してしまった。",
+        example_cn: "身体不适了。"
+    },
+    {
+        id: 318,
+        word: "アレルギー",
+        kanji: "アレルギー",
+        kana: "アレルギー",
+        meaning: "过敏",
+        example_jp: "食物アレルギーがある。",
+        example_cn: "有食物过敏。"
+    },
+    {
+        id: 319,
+        word: "えいせい",
+        kanji: "衛生",
+        kana: "えいせい",
+        meaning: "卫生",
+        example_jp: "調理場の衛生を保つ。",
+        example_cn: "保持厨房卫生。"
+    },
+    {
+        id: 320,
+        word: "しょくちゅうどく",
+        kanji: "食中毒",
+        kana: "しょくちゅうどく",
+        meaning: "食物中毒",
+        example_jp: "食中毒を防ぐため手を洗う。",
+        example_cn: "为防止食物中毒而洗手。"
+    },
+
+    // ===== 05. 大学、教育、学术研究（80词，ID 321–400）=====
+    {
+        id: 321,
+        word: "かせつ",
+        kanji: "仮説",
+        kana: "かせつ",
+        meaning: "假设",
+        example_jp: "まず仮説を立てる。",
+        example_cn: "首先提出假设。"
+    },
+    {
+        id: 322,
+        word: "けんしょう",
+        kanji: "検証",
+        kana: "けんしょう",
+        meaning: "验证",
+        example_jp: "実験で仮説を検証する。",
+        example_cn: "通过实验验证假设。"
+    },
+    {
+        id: 323,
+        word: "じったい",
+        kanji: "実態",
+        kana: "じったい",
+        meaning: "实际情况",
+        example_jp: "利用者の実態を把握する。",
+        example_cn: "掌握使用者的实际情况。"
+    },
+    {
+        id: 324,
+        word: "せんこうけんきゅう",
+        kanji: "先行研究",
+        kana: "せんこうけんきゅう",
+        meaning: "既有研究、前人研究",
+        example_jp: "先行研究を調べてから始める。",
+        example_cn: "调查已有研究之后再开始。"
+    },
+    {
+        id: 325,
+        word: "ちょうさたいしょう",
+        kanji: "調査対象",
+        kana: "ちょうさたいしょう",
+        meaning: "调查对象",
+        example_jp: "大学生を調査対象とする。",
+        example_cn: "以大学生为调查对象。"
+    },
+    {
+        id: 326,
+        word: "ひけんしゃ",
+        kanji: "被験者",
+        kana: "ひけんしゃ",
+        meaning: "受试者",
+        example_jp: "被験者に課題を行ってもらう。",
+        example_cn: "请受试者完成任务。"
+    },
+    {
+        id: 327,
+        word: "うらづけ",
+        kanji: "裏付け",
+        kana: "うらづけ",
+        meaning: "佐证、依据",
+        example_jp: "主張の裏付けとなる資料を探す。",
+        example_cn: "寻找能够佐证主张的资料。"
+    },
+    {
+        id: 328,
+        word: "こんきょ",
+        kanji: "根拠",
+        kana: "こんきょ",
+        meaning: "依据",
+        example_jp: "判断の根拠を示す。",
+        example_cn: "说明判断的依据。"
+    },
+    {
+        id: 329,
+        word: "かたより",
+        kanji: "偏り",
+        kana: "かたより",
+        meaning: "偏差、偏向",
+        example_jp: "回答者に年齢の偏りがある。",
+        example_cn: "答题者的年龄分布存在偏差。"
+    },
+    {
+        id: 330,
+        word: "けいこう",
+        kanji: "傾向",
+        kana: "けいこう",
+        meaning: "倾向、趋势",
+        example_jp: "若い人ほどその傾向が強い。",
+        example_cn: "越年轻这种倾向越明显。"
+    },
+    {
+        id: 331,
+        word: "さんこうぶんけん",
+        kanji: "参考文献",
+        kana: "さんこうぶんけん",
+        meaning: "参考文献",
+        example_jp: "末尾に参考文献を載せる。",
+        example_cn: "在末尾列出参考文献。"
+    },
+    {
+        id: 332,
+        word: "こうさつ",
+        kanji: "考察",
+        kana: "こうさつ",
+        meaning: "分析、探讨",
+        example_jp: "実験結果について考察する。",
+        example_cn: "对实验结果进行分析。"
+    },
+    {
+        id: 333,
+        word: "りしゅう",
+        kanji: "履修",
+        kana: "りしゅう",
+        meaning: "修读课程",
+        example_jp: "来学期はこの科目を履修する。",
+        example_cn: "下学期修读这门课。"
+    },
+    {
+        id: 334,
+        word: "たんい",
+        kanji: "単位",
+        kana: "たんい",
+        meaning: "学分、单位",
+        example_jp: "卒業に必要な単位を取る。",
+        example_cn: "取得毕业所需学分。"
+    },
+    {
+        id: 335,
+        word: "ひっしゅう",
+        kanji: "必修",
+        kana: "ひっしゅう",
+        meaning: "必修",
+        example_jp: "この授業は必修科目だ。",
+        example_cn: "这门课是必修课。"
+    },
+    {
+        id: 336,
+        word: "せんたくかもく",
+        kanji: "選択科目",
+        kana: "せんたくかもく",
+        meaning: "选修科目",
+        example_jp: "選択科目を二つ選ぶ。",
+        example_cn: "选择两门选修课。"
+    },
+    {
+        id: 337,
+        word: "こうぎ",
+        kanji: "講義",
+        kana: "こうぎ",
+        meaning: "课堂讲授、讲课",
+        example_jp: "午後の講義に出席する。",
+        example_cn: "参加下午的课程。"
+    },
+    {
+        id: 338,
+        word: "こうえんかい",
+        kanji: "講演会",
+        kana: "こうえんかい",
+        meaning: "演讲会、讲座",
+        example_jp: "専門家の講演会を聞きに行く。",
+        example_cn: "去听专家讲座。"
+    },
+    {
+        id: 339,
+        word: "えんしゅう",
+        kanji: "演習",
+        kana: "えんしゅう",
+        meaning: "练习、研讨课",
+        example_jp: "授業の後半は演習を行う。",
+        example_cn: "课堂后半段进行练习。"
+    },
+    {
+        id: 340,
+        word: "ゼミ",
+        kanji: "ゼミ",
+        kana: "ゼミ",
+        meaning: "研讨班、研究小组",
+        example_jp: "先生のゼミに入った。",
+        example_cn: "加入了老师的研讨班。"
+    },
+    {
+        id: 341,
+        word: "けんきゅうしつ",
+        kanji: "研究室",
+        kana: "けんきゅうしつ",
+        meaning: "实验室、研究室",
+        example_jp: "午後は研究室にいる。",
+        example_cn: "下午在研究室。"
+    },
+    {
+        id: 342,
+        word: "しどうきょういん",
+        kanji: "指導教員",
+        kana: "しどうきょういん",
+        meaning: "指导教师、导师",
+        example_jp: "指導教員に相談してみる。",
+        example_cn: "试着向导师咨询。"
+    },
+    {
+        id: 343,
+        word: "かだい",
+        kanji: "課題",
+        kana: "かだい",
+        meaning: "课题、作业、待解决问题",
+        example_jp: "来週までに課題を提出する。",
+        example_cn: "下周之前提交作业。"
+    },
+    {
+        id: 344,
+        word: "ていしゅつ",
+        kanji: "提出",
+        kana: "ていしゅつ",
+        meaning: "提交",
+        example_jp: "レポートを提出した。",
+        example_cn: "提交了报告。"
+    },
+    {
+        id: 345,
+        word: "てんさく",
+        kanji: "添削",
+        kana: "てんさく",
+        meaning: "批改、修改",
+        example_jp: "作文を添削してもらう。",
+        example_cn: "请人批改作文。"
+    },
+    {
+        id: 346,
+        word: "さいてん",
+        kanji: "採点",
+        kana: "さいてん",
+        meaning: "评分",
+        example_jp: "試験の採点を行う。",
+        example_cn: "给考试评分。"
+    },
+    {
+        id: 347,
+        word: "ひょうか",
+        kanji: "評価",
+        kana: "ひょうか",
+        meaning: "评价、评估",
+        example_jp: "発表内容を評価する。",
+        example_cn: "评价发表内容。"
+    },
+    {
+        id: 348,
+        word: "せいせき",
+        kanji: "成績",
+        kana: "せいせき",
+        meaning: "成绩",
+        example_jp: "前期の成績が出た。",
+        example_cn: "上学期的成绩出来了。"
+    },
+    {
+        id: 349,
+        word: "しゅっせき",
+        kanji: "出席",
+        kana: "しゅっせき",
+        meaning: "出席",
+        example_jp: "出席日数が足りない。",
+        example_cn: "出席天数不足。"
+    },
+    {
+        id: 350,
+        word: "けっせき",
+        kanji: "欠席",
+        kana: "けっせき",
+        meaning: "缺席",
+        example_jp: "用事があって欠席した。",
+        example_cn: "因有事而缺席。"
+    },
+    {
+        id: 351,
+        word: "きゅうこう",
+        kanji: "休講",
+        kana: "きゅうこう",
+        meaning: "停课",
+        example_jp: "今日の授業は休講だ。",
+        example_cn: "今天的课程停课。"
+    },
+    {
+        id: 352,
+        word: "ほこう",
+        kanji: "補講",
+        kana: "ほこう",
+        meaning: "补课",
+        example_jp: "土曜日に補講がある。",
+        example_cn: "星期六有补课。"
+    },
+    {
+        id: 353,
+        word: "じゅこう",
+        kanji: "受講",
+        kana: "じゅこう",
+        meaning: "听课、修课",
+        example_jp: "オンラインで受講できる。",
+        example_cn: "可以在线听课。"
+    },
+    {
+        id: 354,
+        word: "ちょうこう",
+        kanji: "聴講",
+        kana: "ちょうこう",
+        meaning: "旁听",
+        example_jp: "他学部の授業を聴講する。",
+        example_cn: "旁听其他院系的课程。"
+    },
+    {
+        id: 355,
+        word: "がっき",
+        kanji: "学期",
+        kana: "がっき",
+        meaning: "学期",
+        example_jp: "次の学期から留学する。",
+        example_cn: "下学期开始留学。"
+    },
+    {
+        id: 356,
+        word: "せんこう",
+        kanji: "専攻",
+        kana: "せんこう",
+        meaning: "专业、主修",
+        example_jp: "大学で機械工学を専攻する。",
+        example_cn: "在大学主修机械工程。"
+    },
+    {
+        id: 357,
+        word: "がくぶ",
+        kanji: "学部",
+        kana: "がくぶ",
+        meaning: "大学院系、本科阶段",
+        example_jp: "別の学部の学生も参加できる。",
+        example_cn: "其他院系的学生也可以参加。"
+    },
+    {
+        id: 358,
+        word: "だいがくいん",
+        kanji: "大学院",
+        kana: "だいがくいん",
+        meaning: "研究生院",
+        example_jp: "大学院への進学を考えている。",
+        example_cn: "正在考虑升入研究生院。"
+    },
+    {
+        id: 359,
+        word: "しんがく",
+        kanji: "進学",
+        kana: "しんがく",
+        meaning: "升学",
+        example_jp: "卒業後は進学する予定だ。",
+        example_cn: "毕业后计划升学。"
+    },
+    {
+        id: 360,
+        word: "しょうがくきん",
+        kanji: "奨学金",
+        kana: "しょうがくきん",
+        meaning: "奖学金、助学金",
+        example_jp: "奨学金に申し込む。",
+        example_cn: "申请奖学金。"
+    },
+    {
+        id: 361,
+        word: "じゅぎょうりょう",
+        kanji: "授業料",
+        kana: "じゅぎょうりょう",
+        meaning: "学费",
+        example_jp: "授業料を納める。",
+        example_cn: "缴纳学费。"
+    },
+    {
+        id: 362,
+        word: "がくわり",
+        kanji: "学割",
+        kana: "がくわり",
+        meaning: "学生优惠",
+        example_jp: "学生証があれば学割が使える。",
+        example_cn: "有学生证即可享受学生优惠。"
+    },
+    {
+        id: 363,
+        word: "じっしゅう",
+        kanji: "実習",
+        kana: "じっしゅう",
+        meaning: "实习、实践课程",
+        example_jp: "工場で実習を行う。",
+        example_cn: "在工厂进行实习。"
+    },
+    {
+        id: 364,
+        word: "じっけん",
+        kanji: "実験",
+        kana: "じっけん",
+        meaning: "实验",
+        example_jp: "条件を変えて実験する。",
+        example_cn: "改变条件进行实验。"
+    },
+    {
+        id: 365,
+        word: "かんさつ",
+        kanji: "観察",
+        kana: "かんさつ",
+        meaning: "观察",
+        example_jp: "植物の成長を観察する。",
+        example_cn: "观察植物的生长。"
+    },
+    {
+        id: 366,
+        word: "そくてい",
+        kanji: "測定",
+        kana: "そくてい",
+        meaning: "测定",
+        example_jp: "温度を測定する。",
+        example_cn: "测量温度。"
+    },
+    {
+        id: 367,
+        word: "けいそく",
+        kanji: "計測",
+        kana: "けいそく",
+        meaning: "测量、计测",
+        example_jp: "センサーで距離を計測する。",
+        example_cn: "用传感器测量距离。"
+    },
+    {
+        id: 368,
+        word: "しりょう",
+        kanji: "試料",
+        kana: "しりょう",
+        meaning: "试样、样本材料",
+        example_jp: "試料を容器に入れる。",
+        example_cn: "将试样放入容器。"
+    },
+    {
+        id: 369,
+        word: "ひょうほん",
+        kanji: "標本",
+        kana: "ひょうほん",
+        meaning: "标本、样本",
+        example_jp: "昆虫の標本を作る。",
+        example_cn: "制作昆虫标本。"
+    },
+    {
+        id: 370,
+        word: "サンプル",
+        kanji: "サンプル",
+        kana: "サンプル",
+        meaning: "样本、样品",
+        example_jp: "土のサンプルを採取する。",
+        example_cn: "采集土壤样本。"
+    },
+    {
+        id: 371,
+        word: "とうけい",
+        kanji: "統計",
+        kana: "とうけい",
+        meaning: "统计",
+        example_jp: "統計に基づいて分析する。",
+        example_cn: "依据统计数据分析。"
+    },
+    {
+        id: 372,
+        word: "しゅうけい",
+        kanji: "集計",
+        kana: "しゅうけい",
+        meaning: "汇总统计",
+        example_jp: "回答を集計する。",
+        example_cn: "汇总答案。"
+    },
+    {
+        id: 373,
+        word: "わりあい",
+        kanji: "割合",
+        kana: "わりあい",
+        meaning: "比例",
+        example_jp: "賛成した人の割合を調べる。",
+        example_cn: "调查赞成人数的比例。"
+    },
+    {
+        id: 374,
+        word: "へいきんち",
+        kanji: "平均値",
+        kana: "へいきんち",
+        meaning: "平均值",
+        example_jp: "各班の平均値を求める。",
+        example_cn: "求各组的平均值。"
+    },
+    {
+        id: 375,
+        word: "ばらつき",
+        kanji: "ばらつき",
+        kana: "ばらつき",
+        meaning: "离散、差异",
+        example_jp: "測定値にばらつきがある。",
+        example_cn: "测量值存在离散性。"
+    },
+    {
+        id: 376,
+        word: "そうかん",
+        kanji: "相関",
+        kana: "そうかん",
+        meaning: "相关性",
+        example_jp: "二つの項目に相関がある。",
+        example_cn: "两个项目之间存在相关性。"
+    },
+    {
+        id: 377,
+        word: "ぶんせき",
+        kanji: "分析",
+        kana: "ぶんせき",
+        meaning: "分析",
+        example_jp: "データを詳しく分析する。",
+        example_cn: "详细分析数据。"
+    },
+    {
+        id: 378,
+        word: "ひかく",
+        kanji: "比較",
+        kana: "ひかく",
+        meaning: "比较",
+        example_jp: "前年度の結果と比較する。",
+        example_cn: "与上一年度结果比较。"
+    },
+    {
+        id: 379,
+        word: "ぶんるい",
+        kanji: "分類",
+        kana: "ぶんるい",
+        meaning: "分类",
+        example_jp: "回答を内容別に分類する。",
+        example_cn: "按内容对答案分类。"
+    },
+    {
+        id: 380,
+        word: "こうもく",
+        kanji: "項目",
+        kana: "こうもく",
+        meaning: "项目、条目",
+        example_jp: "質問の項目を減らす。",
+        example_cn: "减少提问项目。"
+    },
+    {
+        id: 381,
+        word: "すうち",
+        kanji: "数値",
+        kana: "すうち",
+        meaning: "数值",
+        example_jp: "数値を表にまとめる。",
+        example_cn: "把数值整理成表格。"
+    },
+    {
+        id: 382,
+        word: "しひょう",
+        kanji: "指標",
+        kana: "しひょう",
+        meaning: "指标",
+        example_jp: "満足度を指標として使う。",
+        example_cn: "将满意度用作指标。"
+    },
+    {
+        id: 383,
+        word: "じょうけん",
+        kanji: "条件",
+        kana: "じょうけん",
+        meaning: "条件",
+        example_jp: "同じ条件で実験する。",
+        example_cn: "在相同条件下实验。"
+    },
+    {
+        id: 384,
+        word: "よういん",
+        kanji: "要因",
+        kana: "よういん",
+        meaning: "因素、成因",
+        example_jp: "変化の要因を探る。",
+        example_cn: "探究变化的原因。"
+    },
+    {
+        id: 385,
+        word: "じれい",
+        kanji: "事例",
+        kana: "じれい",
+        meaning: "事例、案例",
+        example_jp: "具体的な事例を紹介する。",
+        example_cn: "介绍具体案例。"
+    },
+    {
+        id: 386,
+        word: "じっしょう",
+        kanji: "実証",
+        kana: "じっしょう",
+        meaning: "实证、证实",
+        example_jp: "効果をデータで実証する。",
+        example_cn: "用数据证实效果。"
+    },
+    {
+        id: 387,
+        word: "さいげん",
+        kanji: "再現",
+        kana: "さいげん",
+        meaning: "再现",
+        example_jp: "同じ結果を再現できた。",
+        example_cn: "成功复现了相同结果。"
+    },
+    {
+        id: 388,
+        word: "だとうせい",
+        kanji: "妥当性",
+        kana: "だとうせい",
+        meaning: "合理性、有效性",
+        example_jp: "調査方法の妥当性を検討する。",
+        example_cn: "探讨调查方法的合理性。"
+    },
+    {
+        id: 389,
+        word: "ろんぶん",
+        kanji: "論文",
+        kana: "ろんぶん",
+        meaning: "论文",
+        example_jp: "研究成果を論文にまとめる。",
+        example_cn: "将研究成果整理成论文。"
+    },
+    {
+        id: 390,
+        word: "ようし",
+        kanji: "要旨",
+        kana: "ようし",
+        meaning: "摘要、主旨",
+        example_jp: "発表の要旨を提出する。",
+        example_cn: "提交发表摘要。"
+    },
+    {
+        id: 391,
+        word: "いんよう",
+        kanji: "引用",
+        kana: "いんよう",
+        meaning: "引用",
+        example_jp: "他の論文から引用する。",
+        example_cn: "从其他论文引用。"
+    },
+    {
+        id: 392,
+        word: "しゅってん",
+        kanji: "出典",
+        kana: "しゅってん",
+        meaning: "出处",
+        example_jp: "図の出典を明記する。",
+        example_cn: "明确标注图片出处。"
+    },
+    {
+        id: 393,
+        word: "しりょう",
+        kanji: "資料",
+        kana: "しりょう",
+        meaning: "资料",
+        example_jp: "説明用の資料を配る。",
+        example_cn: "分发说明资料。"
+    },
+    {
+        id: 394,
+        word: "げんこう",
+        kanji: "原稿",
+        kana: "げんこう",
+        meaning: "原稿、讲稿",
+        example_jp: "発表の原稿を用意する。",
+        example_cn: "准备发表讲稿。"
+    },
+    {
+        id: 395,
+        word: "はっぴょう",
+        kanji: "発表",
+        kana: "はっぴょう",
+        meaning: "发表、报告",
+        example_jp: "研究成果を発表する。",
+        example_cn: "发表研究成果。"
+    },
+    {
+        id: 396,
+        word: "しつぎおうとう",
+        kanji: "質疑応答",
+        kana: "しつぎおうとう",
+        meaning: "问答、提问与回答",
+        example_jp: "最後に質疑応答の時間を設ける。",
+        example_cn: "最后设置问答时间。"
+    },
+    {
+        id: 397,
+        word: "がっかい",
+        kanji: "学会",
+        kana: "がっかい",
+        meaning: "学会、学术会议",
+        example_jp: "学会で発表する。",
+        example_cn: "在学术会议上发表。"
+    },
+    {
+        id: 398,
+        word: "せんもんか",
+        kanji: "専門家",
+        kana: "せんもんか",
+        meaning: "专家",
+        example_jp: "専門家に意見を聞く。",
+        example_cn: "向专家征求意见。"
+    },
+    {
+        id: 399,
+        word: "ちけん",
+        kanji: "知見",
+        kana: "ちけん",
+        meaning: "研究所得认识、见解",
+        example_jp: "新たな知見が得られた。",
+        example_cn: "获得了新的认识。"
+    },
+    {
+        id: 400,
+        word: "けつろん",
+        kanji: "結論",
+        kana: "けつろん",
+        meaning: "结论",
+        example_jp: "調査から結論を導く。",
+        example_cn: "从调查中得出结论。"
+    },
+
+    // ===== 06. 环境、资源、能源（60词，ID 401–460）=====
+    {
+        id: 401,
+        word: "はいきぶつ",
+        kanji: "廃棄物",
+        kana: "はいきぶつ",
+        meaning: "废弃物",
+        example_jp: "工場の廃棄物を適切に処理する。",
+        example_cn: "妥善处理工厂废弃物。"
+    },
+    {
+        id: 402,
+        word: "ごみぶんべつ",
+        kanji: "ごみ分別",
+        kana: "ごみぶんべつ",
+        meaning: "垃圾分类",
+        example_jp: "地域のごみ分別のルールを守る。",
+        example_cn: "遵守当地垃圾分类规则。"
+    },
+    {
+        id: 403,
+        word: "かねんごみ",
+        kanji: "可燃ごみ",
+        kana: "かねんごみ",
+        meaning: "可燃垃圾",
+        example_jp: "可燃ごみは火曜日に出す。",
+        example_cn: "可燃垃圾在星期二投放。"
+    },
+    {
+        id: 404,
+        word: "ふねんごみ",
+        kanji: "不燃ごみ",
+        kana: "ふねんごみ",
+        meaning: "不可燃垃圾",
+        example_jp: "不燃ごみの収集日は月二回だ。",
+        example_cn: "不可燃垃圾每月收集两次。"
+    },
+    {
+        id: 405,
+        word: "そだいごみ",
+        kanji: "粗大ごみ",
+        kana: "そだいごみ",
+        meaning: "大件垃圾",
+        example_jp: "粗大ごみの回収を申し込む。",
+        example_cn: "申请回收大件垃圾。"
+    },
+    {
+        id: 406,
+        word: "しげんごみ",
+        kanji: "資源ごみ",
+        kana: "しげんごみ",
+        meaning: "可回收垃圾",
+        example_jp: "新聞紙を資源ごみとして出す。",
+        example_cn: "把报纸当作可回收垃圾投放。"
+    },
+    {
+        id: 407,
+        word: "かいしゅう",
+        kanji: "回収",
+        kana: "かいしゅう",
+        meaning: "回收",
+        example_jp: "使用済みの容器を回収する。",
+        example_cn: "回收使用过的容器。"
+    },
+    {
+        id: 408,
+        word: "しゅうしゅう",
+        kanji: "収集",
+        kana: "しゅうしゅう",
+        meaning: "收集",
+        example_jp: "ごみの収集時間が変わった。",
+        example_cn: "垃圾收集时间改变了。"
+    },
+    {
+        id: 409,
+        word: "さいりよう",
+        kanji: "再利用",
+        kana: "さいりよう",
+        meaning: "重复利用",
+        example_jp: "空き瓶を再利用する。",
+        example_cn: "重复利用空瓶。"
+    },
+    {
+        id: 410,
+        word: "さいしげんか",
+        kanji: "再資源化",
+        kana: "さいしげんか",
+        meaning: "资源化再利用",
+        example_jp: "廃プラスチックの再資源化を進める。",
+        example_cn: "推进废塑料的资源化。"
+    },
+    {
+        id: 411,
+        word: "リサイクル",
+        kanji: "リサイクル",
+        kana: "リサイクル",
+        meaning: "循环利用",
+        example_jp: "古紙をリサイクルする。",
+        example_cn: "循环利用废纸。"
+    },
+    {
+        id: 412,
+        word: "しょうきゃく",
+        kanji: "焼却",
+        kana: "しょうきゃく",
+        meaning: "焚烧",
+        example_jp: "ごみを施設で焼却する。",
+        example_cn: "在设施内焚烧垃圾。"
+    },
+    {
+        id: 413,
+        word: "うめたて",
+        kanji: "埋め立て",
+        kana: "うめたて",
+        meaning: "填埋、填海",
+        example_jp: "ごみの埋め立て地が不足している。",
+        example_cn: "垃圾填埋场不足。"
+    },
+    {
+        id: 414,
+        word: "はいしゅつりょう",
+        kanji: "排出量",
+        kana: "はいしゅつりょう",
+        meaning: "排放量",
+        example_jp: "二酸化炭素の排出量を減らす。",
+        example_cn: "减少二氧化碳排放量。"
+    },
+    {
+        id: 415,
+        word: "にさんかたんそ",
+        kanji: "二酸化炭素",
+        kana: "にさんかたんそ",
+        meaning: "二氧化碳",
+        example_jp: "二酸化炭素の濃度を測定する。",
+        example_cn: "测量二氧化碳浓度。"
+    },
+    {
+        id: 416,
+        word: "おんしつこうかガス",
+        kanji: "温室効果ガス",
+        kana: "おんしつこうかガス",
+        meaning: "温室气体",
+        example_jp: "温室効果ガスの排出を抑える。",
+        example_cn: "抑制温室气体排放。"
+    },
+    {
+        id: 417,
+        word: "ちきゅうおんだんか",
+        kanji: "地球温暖化",
+        kana: "ちきゅうおんだんか",
+        meaning: "全球变暖",
+        example_jp: "地球温暖化への対策が必要だ。",
+        example_cn: "需要应对全球变暖的措施。"
+    },
+    {
+        id: 418,
+        word: "きこうへんどう",
+        kanji: "気候変動",
+        kana: "きこうへんどう",
+        meaning: "气候变化",
+        example_jp: "気候変動が農業に影響する。",
+        example_cn: "气候变化影响农业。"
+    },
+    {
+        id: 419,
+        word: "たいきおせん",
+        kanji: "大気汚染",
+        kana: "たいきおせん",
+        meaning: "空气污染",
+        example_jp: "大気汚染の原因を調べる。",
+        example_cn: "调查空气污染的原因。"
+    },
+    {
+        id: 420,
+        word: "すいしつ",
+        kanji: "水質",
+        kana: "すいしつ",
+        meaning: "水质",
+        example_jp: "川の水質が改善した。",
+        example_cn: "河流水质改善了。"
+    },
+    {
+        id: 421,
+        word: "おすい",
+        kanji: "汚水",
+        kana: "おすい",
+        meaning: "污水",
+        example_jp: "汚水を処理してから流す。",
+        example_cn: "处理污水之后再排放。"
+    },
+    {
+        id: 422,
+        word: "じょうか",
+        kanji: "浄化",
+        kana: "じょうか",
+        meaning: "净化",
+        example_jp: "汚れた水を浄化する。",
+        example_cn: "净化被污染的水。"
+    },
+    {
+        id: 423,
+        word: "はいすい",
+        kanji: "排水",
+        kana: "はいすい",
+        meaning: "排水",
+        example_jp: "工場の排水を検査する。",
+        example_cn: "检查工厂排水。"
+    },
+    {
+        id: 424,
+        word: "げすいどう",
+        kanji: "下水道",
+        kana: "げすいどう",
+        meaning: "下水道、污水管网",
+        example_jp: "下水道の整備が進む。",
+        example_cn: "下水道建设正在推进。"
+    },
+    {
+        id: 425,
+        word: "すいげん",
+        kanji: "水源",
+        kana: "すいげん",
+        meaning: "水源",
+        example_jp: "森林は重要な水源を守る。",
+        example_cn: "森林保护重要水源。"
+    },
+    {
+        id: 426,
+        word: "せっすい",
+        kanji: "節水",
+        kana: "せっすい",
+        meaning: "节约用水",
+        example_jp: "家庭でも節水を心がける。",
+        example_cn: "在家也注意节约用水。"
+    },
+    {
+        id: 427,
+        word: "せつでん",
+        kanji: "節電",
+        kana: "せつでん",
+        meaning: "节约用电",
+        example_jp: "夏場は節電を呼びかける。",
+        example_cn: "夏季呼吁节约用电。"
+    },
+    {
+        id: 428,
+        word: "しょうエネ",
+        kanji: "省エネ",
+        kana: "しょうエネ",
+        meaning: "节能",
+        example_jp: "省エネ型の家電を選ぶ。",
+        example_cn: "选择节能型家电。"
+    },
+    {
+        id: 429,
+        word: "しょうひでんりょく",
+        kanji: "消費電力",
+        kana: "しょうひでんりょく",
+        meaning: "耗电功率",
+        example_jp: "機器の消費電力を抑える。",
+        example_cn: "降低设备耗电功率。"
+    },
+    {
+        id: 430,
+        word: "はつでん",
+        kanji: "発電",
+        kana: "はつでん",
+        meaning: "发电",
+        example_jp: "太陽光で発電する。",
+        example_cn: "利用太阳能发电。"
+    },
+    {
+        id: 431,
+        word: "たいようこう",
+        kanji: "太陽光",
+        kana: "たいようこう",
+        meaning: "太阳光、太阳能",
+        example_jp: "太陽光を利用した発電が増えた。",
+        example_cn: "利用太阳光发电的情况增加了。"
+    },
+    {
+        id: 432,
+        word: "ふうりょく",
+        kanji: "風力",
+        kana: "ふうりょく",
+        meaning: "风力",
+        example_jp: "風力発電の設備を導入する。",
+        example_cn: "引入风力发电设备。"
+    },
+    {
+        id: 433,
+        word: "さいせいかのうエネルギー",
+        kanji: "再生可能エネルギー",
+        kana: "さいせいかのうエネルギー",
+        meaning: "可再生能源",
+        example_jp: "再生可能エネルギーの普及を目指す。",
+        example_cn: "力争普及可再生能源。"
+    },
+    {
+        id: 434,
+        word: "かせきねんりょう",
+        kanji: "化石燃料",
+        kana: "かせきねんりょう",
+        meaning: "化石燃料",
+        example_jp: "化石燃料への依存を減らす。",
+        example_cn: "减少对化石燃料的依赖。"
+    },
+    {
+        id: 435,
+        word: "ねんりょう",
+        kanji: "燃料",
+        kana: "ねんりょう",
+        meaning: "燃料",
+        example_jp: "車の燃料を節約する。",
+        example_cn: "节约汽车燃料。"
+    },
+    {
+        id: 436,
+        word: "しげん",
+        kanji: "資源",
+        kana: "しげん",
+        meaning: "资源",
+        example_jp: "限りある資源を大切にする。",
+        example_cn: "珍惜有限资源。"
+    },
+    {
+        id: 437,
+        word: "こかつ",
+        kanji: "枯渇",
+        kana: "こかつ",
+        meaning: "枯竭",
+        example_jp: "資源の枯渇が懸念されている。",
+        example_cn: "人们担忧资源枯竭。"
+    },
+    {
+        id: 438,
+        word: "せいたいけい",
+        kanji: "生態系",
+        kana: "せいたいけい",
+        meaning: "生态系统",
+        example_jp: "外来種が生態系に影響する。",
+        example_cn: "外来物种影响生态系统。"
+    },
+    {
+        id: 439,
+        word: "せいぶつたようせい",
+        kanji: "生物多様性",
+        kana: "せいぶつたようせい",
+        meaning: "生物多样性",
+        example_jp: "生物多様性を守る取り組みだ。",
+        example_cn: "这是保护生物多样性的举措。"
+    },
+    {
+        id: 440,
+        word: "がいらいしゅ",
+        kanji: "外来種",
+        kana: "がいらいしゅ",
+        meaning: "外来物种",
+        example_jp: "外来種の広がりを調査する。",
+        example_cn: "调查外来物种的扩散。"
+    },
+    {
+        id: 441,
+        word: "ざいらいしゅ",
+        kanji: "在来種",
+        kana: "ざいらいしゅ",
+        meaning: "本土物种",
+        example_jp: "在来種の植物を保護する。",
+        example_cn: "保护本土植物。"
+    },
+    {
+        id: 442,
+        word: "ぜつめつ",
+        kanji: "絶滅",
+        kana: "ぜつめつ",
+        meaning: "灭绝",
+        example_jp: "絶滅の恐れがある動物だ。",
+        example_cn: "这种动物有灭绝风险。"
+    },
+    {
+        id: 443,
+        word: "ほぜん",
+        kanji: "保全",
+        kana: "ほぜん",
+        meaning: "保护、维护",
+        example_jp: "自然環境の保全に努める。",
+        example_cn: "努力保护自然环境。"
+    },
+    {
+        id: 444,
+        word: "しんりんばっさい",
+        kanji: "森林伐採",
+        kana: "しんりんばっさい",
+        meaning: "森林砍伐",
+        example_jp: "無計画な森林伐採を防ぐ。",
+        example_cn: "防止无计划的森林砍伐。"
+    },
+    {
+        id: 445,
+        word: "しょくりん",
+        kanji: "植林",
+        kana: "しょくりん",
+        meaning: "植树造林",
+        example_jp: "山で植林活動を行う。",
+        example_cn: "在山上开展植树活动。"
+    },
+    {
+        id: 446,
+        word: "りょっか",
+        kanji: "緑化",
+        kana: "りょっか",
+        meaning: "绿化",
+        example_jp: "建物の屋上を緑化する。",
+        example_cn: "绿化建筑物屋顶。"
+    },
+    {
+        id: 447,
+        word: "かんばつ",
+        kanji: "干ばつ",
+        kana: "かんばつ",
+        meaning: "干旱",
+        example_jp: "干ばつで作物が育たない。",
+        example_cn: "因干旱农作物无法生长。"
+    },
+    {
+        id: 448,
+        word: "こうずい",
+        kanji: "洪水",
+        kana: "こうずい",
+        meaning: "洪水",
+        example_jp: "大雨で洪水が発生した。",
+        example_cn: "因暴雨发生了洪水。"
+    },
+    {
+        id: 449,
+        word: "どしゃくずれ",
+        kanji: "土砂崩れ",
+        kana: "どしゃくずれ",
+        meaning: "山体滑坡、塌方",
+        example_jp: "土砂崩れで道路が通れない。",
+        example_cn: "因塌方道路无法通行。"
+    },
+    {
+        id: 450,
+        word: "しんすい",
+        kanji: "浸水",
+        kana: "しんすい",
+        meaning: "进水、水淹",
+        example_jp: "大雨で住宅が浸水した。",
+        example_cn: "住宅因暴雨进水。"
+    },
+    {
+        id: 451,
+        word: "じばん",
+        kanji: "地盤",
+        kana: "じばん",
+        meaning: "地基、地层",
+        example_jp: "建設前に地盤を調べる。",
+        example_cn: "建设前调查地基。"
+    },
+    {
+        id: 452,
+        word: "ぼうさい",
+        kanji: "防災",
+        kana: "ぼうさい",
+        meaning: "防灾",
+        example_jp: "地域で防災訓練を行う。",
+        example_cn: "在社区开展防灾演练。"
+    },
+    {
+        id: 453,
+        word: "ひなん",
+        kanji: "避難",
+        kana: "ひなん",
+        meaning: "避难",
+        example_jp: "安全な場所に避難する。",
+        example_cn: "避难到安全地点。"
+    },
+    {
+        id: 454,
+        word: "びちく",
+        kanji: "備蓄",
+        kana: "びちく",
+        meaning: "储备",
+        example_jp: "非常用の水を備蓄する。",
+        example_cn: "储备应急用水。"
+    },
+    {
+        id: 455,
+        word: "もうしょ",
+        kanji: "猛暑",
+        kana: "もうしょ",
+        meaning: "酷暑",
+        example_jp: "今年は猛暑が続いた。",
+        example_cn: "今年持续酷暑。"
+    },
+    {
+        id: 456,
+        word: "こうすいりょう",
+        kanji: "降水量",
+        kana: "こうすいりょう",
+        meaning: "降水量",
+        example_jp: "この地域は降水量が多い。",
+        example_cn: "这个地区降水量较大。"
+    },
+    {
+        id: 457,
+        word: "せきせつ",
+        kanji: "積雪",
+        kana: "せきせつ",
+        meaning: "积雪",
+        example_jp: "積雪のため運行を見合わせる。",
+        example_cn: "因积雪暂停运行。"
+    },
+    {
+        id: 458,
+        word: "にっしょうじかん",
+        kanji: "日照時間",
+        kana: "にっしょうじかん",
+        meaning: "日照时间",
+        example_jp: "今年は日照時間が短かった。",
+        example_cn: "今年日照时间较短。"
+    },
+    {
+        id: 459,
+        word: "しおのみちひき",
+        kanji: "潮の満ち引き",
+        kana: "しおのみちひき",
+        meaning: "潮汐、涨落潮",
+        example_jp: "潮の満ち引きによって海岸の景色が変わる。",
+        example_cn: "海岸景色随潮汐变化。"
+    },
+    {
+        id: 460,
+        word: "せいそくち",
+        kanji: "生息地",
+        kana: "せいそくち",
+        meaning: "栖息地",
+        example_jp: "野鳥の生息地を守る。",
+        example_cn: "保护野鸟栖息地。"
+    },
+
+    // ===== 07. 行政、社会、公共设施（60词，ID 461–520）=====
+    {
+        id: 461,
+        word: "じょせいきん",
+        kanji: "助成金",
+        kana: "じょせいきん",
+        meaning: "资助金、补助金",
+        example_jp: "活動のための助成金を申請する。",
+        example_cn: "申请活动资助金。"
+    },
+    {
+        id: 462,
+        word: "ほじょきん",
+        kanji: "補助金",
+        kana: "ほじょきん",
+        meaning: "补贴",
+        example_jp: "設備購入に補助金が出る。",
+        example_cn: "购买设备可以获得补贴。"
+    },
+    {
+        id: 463,
+        word: "しんせい",
+        kanji: "申請",
+        kana: "しんせい",
+        meaning: "申请",
+        example_jp: "窓口で申請を行う。",
+        example_cn: "在办事窗口提交申请。"
+    },
+    {
+        id: 464,
+        word: "とどけで",
+        kanji: "届出",
+        kana: "とどけで",
+        meaning: "申报、备案",
+        example_jp: "転居の届出が必要だ。",
+        example_cn: "搬家需要申报。"
+    },
+    {
+        id: 465,
+        word: "まどぐち",
+        kanji: "窓口",
+        kana: "まどぐち",
+        meaning: "办事窗口",
+        example_jp: "詳しくは窓口で聞いてください。",
+        example_cn: "详情请向窗口咨询。"
+    },
+    {
+        id: 466,
+        word: "てつづき",
+        kanji: "手続き",
+        kana: "てつづき",
+        meaning: "手续",
+        example_jp: "入会の手続きを済ませる。",
+        example_cn: "办妥入会手续。"
+    },
+    {
+        id: 467,
+        word: "しょうめいしょ",
+        kanji: "証明書",
+        kana: "しょうめいしょ",
+        meaning: "证明文件",
+        example_jp: "証明書の発行を依頼する。",
+        example_cn: "申请开具证明文件。"
+    },
+    {
+        id: 468,
+        word: "みぶんしょうめいしょ",
+        kanji: "身分証明書",
+        kana: "みぶんしょうめいしょ",
+        meaning: "身份证明",
+        example_jp: "受付で身分証明書を提示する。",
+        example_cn: "在接待处出示身份证明。"
+    },
+    {
+        id: 469,
+        word: "じゅうみんひょう",
+        kanji: "住民票",
+        kana: "じゅうみんひょう",
+        meaning: "居民登记证明",
+        example_jp: "住民票の写しが必要だ。",
+        example_cn: "需要居民登记证明的副本。"
+    },
+    {
+        id: 470,
+        word: "やくしょ",
+        kanji: "役所",
+        kana: "やくしょ",
+        meaning: "政府办事机构",
+        example_jp: "書類を役所に出す。",
+        example_cn: "向政府办事机构提交文件。"
+    },
+    {
+        id: 471,
+        word: "じちたい",
+        kanji: "自治体",
+        kana: "じちたい",
+        meaning: "地方自治体",
+        example_jp: "自治体によって制度が異なる。",
+        example_cn: "制度因地方自治体而异。"
+    },
+    {
+        id: 472,
+        word: "ぎょうせい",
+        kanji: "行政",
+        kana: "ぎょうせい",
+        meaning: "行政",
+        example_jp: "行政のサービスを利用する。",
+        example_cn: "利用行政服务。"
+    },
+    {
+        id: 473,
+        word: "じょうれい",
+        kanji: "条例",
+        kana: "じょうれい",
+        meaning: "地方条例",
+        example_jp: "市の条例が改正された。",
+        example_cn: "市级条例得到修订。"
+    },
+    {
+        id: 474,
+        word: "せいど",
+        kanji: "制度",
+        kana: "せいど",
+        meaning: "制度",
+        example_jp: "新しい支援制度が始まる。",
+        example_cn: "新的援助制度开始实施。"
+    },
+    {
+        id: 475,
+        word: "たいしょうしゃ",
+        kanji: "対象者",
+        kana: "たいしょうしゃ",
+        meaning: "适用对象、目标人群",
+        example_jp: "対象者に案内を送る。",
+        example_cn: "向适用对象发送通知。"
+    },
+    {
+        id: 476,
+        word: "しかく",
+        kanji: "資格",
+        kana: "しかく",
+        meaning: "资格",
+        example_jp: "参加する資格があるか確認する。",
+        example_cn: "确认是否具有参加资格。"
+    },
+    {
+        id: 477,
+        word: "しょとく",
+        kanji: "所得",
+        kana: "しょとく",
+        meaning: "所得、收入",
+        example_jp: "所得に応じて料金が変わる。",
+        example_cn: "费用随收入而变。"
+    },
+    {
+        id: 478,
+        word: "ぜいきん",
+        kanji: "税金",
+        kana: "ぜいきん",
+        meaning: "税款",
+        example_jp: "税金の使い道を調べる。",
+        example_cn: "调查税款用途。"
+    },
+    {
+        id: 479,
+        word: "のうぜい",
+        kanji: "納税",
+        kana: "のうぜい",
+        meaning: "纳税",
+        example_jp: "期限までに納税する。",
+        example_cn: "在期限内纳税。"
+    },
+    {
+        id: 480,
+        word: "ほけんりょう",
+        kanji: "保険料",
+        kana: "ほけんりょう",
+        meaning: "保险费",
+        example_jp: "毎月保険料を払う。",
+        example_cn: "每月缴纳保险费。"
+    },
+    {
+        id: 481,
+        word: "ねんきん",
+        kanji: "年金",
+        kana: "ねんきん",
+        meaning: "养老金",
+        example_jp: "年金の制度について学ぶ。",
+        example_cn: "学习养老金制度。"
+    },
+    {
+        id: 482,
+        word: "きゅうふ",
+        kanji: "給付",
+        kana: "きゅうふ",
+        meaning: "发放、给付",
+        example_jp: "生活費の一部を給付する。",
+        example_cn: "发放部分生活费。"
+    },
+    {
+        id: 483,
+        word: "ふくし",
+        kanji: "福祉",
+        kana: "ふくし",
+        meaning: "社会福利",
+        example_jp: "地域の福祉を充実させる。",
+        example_cn: "完善当地社会福利。"
+    },
+    {
+        id: 484,
+        word: "かいご",
+        kanji: "介護",
+        kana: "かいご",
+        meaning: "护理、照护",
+        example_jp: "家族の介護をしている。",
+        example_cn: "正在照护家人。"
+    },
+    {
+        id: 485,
+        word: "こうれいか",
+        kanji: "高齢化",
+        kana: "こうれいか",
+        meaning: "老龄化",
+        example_jp: "地域の高齢化が進んでいる。",
+        example_cn: "当地老龄化正在加剧。"
+    },
+    {
+        id: 486,
+        word: "しょうしか",
+        kanji: "少子化",
+        kana: "しょうしか",
+        meaning: "少子化",
+        example_jp: "少子化で子供の数が減る。",
+        example_cn: "少子化导致儿童人数减少。"
+    },
+    {
+        id: 487,
+        word: "かそか",
+        kanji: "過疎化",
+        kana: "かそか",
+        meaning: "人口稀疏化",
+        example_jp: "山間部で過疎化が進む。",
+        example_cn: "山区人口稀疏化加剧。"
+    },
+    {
+        id: 488,
+        word: "せたい",
+        kanji: "世帯",
+        kana: "せたい",
+        meaning: "家庭户、住户",
+        example_jp: "一人暮らしの世帯が増えた。",
+        example_cn: "独居家庭户增加了。"
+    },
+    {
+        id: 489,
+        word: "じんこうみつど",
+        kanji: "人口密度",
+        kana: "じんこうみつど",
+        meaning: "人口密度",
+        example_jp: "この市は人口密度が高い。",
+        example_cn: "这座城市人口密度高。"
+    },
+    {
+        id: 490,
+        word: "こうきょうしせつ",
+        kanji: "公共施設",
+        kana: "こうきょうしせつ",
+        meaning: "公共设施",
+        example_jp: "公共施設の利用料金を見直す。",
+        example_cn: "重新审视公共设施使用费。"
+    },
+    {
+        id: 491,
+        word: "こうみんかん",
+        kanji: "公民館",
+        kana: "こうみんかん",
+        meaning: "社区文化活动中心",
+        example_jp: "公民館で料理教室を開く。",
+        example_cn: "在社区活动中心开烹饪课。"
+    },
+    {
+        id: 492,
+        word: "しゅうかいじょ",
+        kanji: "集会所",
+        kana: "しゅうかいじょ",
+        meaning: "集会场所、社区会所",
+        example_jp: "町内の集会所に集まる。",
+        example_cn: "在社区会所集合。"
+    },
+    {
+        id: 493,
+        word: "としょかん",
+        kanji: "図書館",
+        kana: "としょかん",
+        meaning: "图书馆",
+        example_jp: "図書館で本を借りる。",
+        example_cn: "在图书馆借书。"
+    },
+    {
+        id: 494,
+        word: "かしだし",
+        kanji: "貸し出し",
+        kana: "かしだし",
+        meaning: "出借",
+        example_jp: "本の貸し出し期間は二週間だ。",
+        example_cn: "图书外借期限为两周。"
+    },
+    {
+        id: 495,
+        word: "へんきゃく",
+        kanji: "返却",
+        kana: "へんきゃく",
+        meaning: "归还",
+        example_jp: "期限までに本を返却する。",
+        example_cn: "在期限内归还图书。"
+    },
+    {
+        id: 496,
+        word: "りようしゃ",
+        kanji: "利用者",
+        kana: "りようしゃ",
+        meaning: "使用者",
+        example_jp: "施設の利用者が増えている。",
+        example_cn: "设施使用者正在增加。"
+    },
+    {
+        id: 497,
+        word: "りようりょう",
+        kanji: "利用料",
+        kana: "りようりょう",
+        meaning: "使用费",
+        example_jp: "土日は利用料が高い。",
+        example_cn: "周末使用费较高。"
+    },
+    {
+        id: 498,
+        word: "いじひ",
+        kanji: "維持費",
+        kana: "いじひ",
+        meaning: "维护费用",
+        example_jp: "施設の維持費がかかる。",
+        example_cn: "设施需要维护费用。"
+    },
+    {
+        id: 499,
+        word: "せいび",
+        kanji: "整備",
+        kana: "せいび",
+        meaning: "整备、完善",
+        example_jp: "歩道の整備を進める。",
+        example_cn: "推进人行道建设。"
+    },
+    {
+        id: 500,
+        word: "かいしゅう",
+        kanji: "改修",
+        kana: "かいしゅう",
+        meaning: "翻修、改建",
+        example_jp: "老朽化した施設を改修する。",
+        example_cn: "翻修老化的设施。"
+    },
+    {
+        id: 501,
+        word: "ろうきゅうか",
+        kanji: "老朽化",
+        kana: "ろうきゅうか",
+        meaning: "老化、年久失修",
+        example_jp: "橋の老朽化が問題になっている。",
+        example_cn: "桥梁老化成为问题。"
+    },
+    {
+        id: 502,
+        word: "ちいきじゅうみん",
+        kanji: "地域住民",
+        kana: "ちいきじゅうみん",
+        meaning: "当地居民",
+        example_jp: "地域住民の意見を聞く。",
+        example_cn: "听取当地居民意见。"
+    },
+    {
+        id: 503,
+        word: "ちょうないかい",
+        kanji: "町内会",
+        kana: "ちょうないかい",
+        meaning: "社区居民会",
+        example_jp: "町内会で清掃活動を行う。",
+        example_cn: "社区居民会开展清扫活动。"
+    },
+    {
+        id: 504,
+        word: "ボランティア",
+        kanji: "ボランティア",
+        kana: "ボランティア",
+        meaning: "志愿者、志愿服务",
+        example_jp: "清掃のボランティアを募集する。",
+        example_cn: "招募清扫志愿者。"
+    },
+    {
+        id: 505,
+        word: "きふ",
+        kanji: "寄付",
+        kana: "きふ",
+        meaning: "捐赠",
+        example_jp: "不要な本を寄付する。",
+        example_cn: "捐赠不再需要的书。"
+    },
+    {
+        id: 506,
+        word: "ぼきん",
+        kanji: "募金",
+        kana: "ぼきん",
+        meaning: "募捐",
+        example_jp: "駅前で募金活動を行う。",
+        example_cn: "在车站前开展募捐活动。"
+    },
+    {
+        id: 507,
+        word: "しえん",
+        kanji: "支援",
+        kana: "しえん",
+        meaning: "援助、支持",
+        example_jp: "子育てを支援する制度だ。",
+        example_cn: "这是支持育儿的制度。"
+    },
+    {
+        id: 508,
+        word: "けいはつ",
+        kanji: "啓発",
+        kana: "けいはつ",
+        meaning: "宣传教育、提高意识",
+        example_jp: "交通安全の啓発活動を行う。",
+        example_cn: "开展交通安全宣传教育活动。"
+    },
+    {
+        id: 509,
+        word: "ぼうはん",
+        kanji: "防犯",
+        kana: "ぼうはん",
+        meaning: "防范犯罪",
+        example_jp: "夜間の防犯対策を強化する。",
+        example_cn: "加强夜间治安防范措施。"
+    },
+    {
+        id: 510,
+        word: "こうつうきせい",
+        kanji: "交通規制",
+        kana: "こうつうきせい",
+        meaning: "交通管制",
+        example_jp: "祭りのため交通規制が行われる。",
+        example_cn: "因节庆活动实行交通管制。"
+    },
+    {
+        id: 511,
+        word: "じゅうたい",
+        kanji: "渋滞",
+        kana: "じゅうたい",
+        meaning: "交通堵塞",
+        example_jp: "朝は道路が渋滞する。",
+        example_cn: "早上道路拥堵。"
+    },
+    {
+        id: 512,
+        word: "うかい",
+        kanji: "迂回",
+        kana: "うかい",
+        meaning: "绕行",
+        example_jp: "工事中なので迂回してください。",
+        example_cn: "正在施工，请绕行。"
+    },
+    {
+        id: 513,
+        word: "うんきゅう",
+        kanji: "運休",
+        kana: "うんきゅう",
+        meaning: "停运",
+        example_jp: "雪のため電車が運休した。",
+        example_cn: "电车因下雪停运。"
+    },
+    {
+        id: 514,
+        word: "ぞうびん",
+        kanji: "増便",
+        kana: "ぞうびん",
+        meaning: "增加班次",
+        example_jp: "休日はバスを増便する。",
+        example_cn: "节假日增加公交班次。"
+    },
+    {
+        id: 515,
+        word: "げんびん",
+        kanji: "減便",
+        kana: "げんびん",
+        meaning: "减少班次",
+        example_jp: "利用者が減って減便された。",
+        example_cn: "因乘客减少而缩减班次。"
+    },
+    {
+        id: 516,
+        word: "のりつぎ",
+        kanji: "乗り継ぎ",
+        kana: "のりつぎ",
+        meaning: "换乘、转乘",
+        example_jp: "バスの乗り継ぎが不便だ。",
+        example_cn: "公交换乘不方便。"
+    },
+    {
+        id: 517,
+        word: "バリアフリー",
+        kanji: "バリアフリー",
+        kana: "バリアフリー",
+        meaning: "无障碍设计",
+        example_jp: "駅のバリアフリー化を進める。",
+        example_cn: "推进车站无障碍改造。"
+    },
+    {
+        id: 518,
+        word: "よろん",
+        kanji: "世論",
+        kana: "よろん",
+        meaning: "舆论",
+        example_jp: "世論調査の結果が出た。",
+        example_cn: "民意调查结果出来了。"
+    },
+    {
+        id: 519,
+        word: "いしきちょうさ",
+        kanji: "意識調査",
+        kana: "いしきちょうさ",
+        meaning: "观念、意识调查",
+        example_jp: "住民の意識調査を実施する。",
+        example_cn: "实施居民意识调查。"
+    },
+    {
+        id: 520,
+        word: "ごうい",
+        kanji: "合意",
+        kana: "ごうい",
+        meaning: "达成一致、共识",
+        example_jp: "話し合いで合意に達した。",
+        example_cn: "通过讨论达成一致。"
+    },
+
+    // ===== 08. 艺术、文化、建筑、展览（60词，ID 521–580）=====
+    {
+        id: 521,
+        word: "てんらんかい",
+        kanji: "展覧会",
+        kana: "てんらんかい",
+        meaning: "展览会",
+        example_jp: "美術館で展覧会が開かれる。",
+        example_cn: "美术馆举办展览会。"
+    },
+    {
+        id: 522,
+        word: "てんじ",
+        kanji: "展示",
+        kana: "てんじ",
+        meaning: "展示、陈列",
+        example_jp: "入口付近に作品を展示する。",
+        example_cn: "在入口附近展示作品。"
+    },
+    {
+        id: 523,
+        word: "じょうせつてん",
+        kanji: "常設展",
+        kana: "じょうせつてん",
+        meaning: "常设展览",
+        example_jp: "常設展はいつでも見られる。",
+        example_cn: "常设展览随时可以参观。"
+    },
+    {
+        id: 524,
+        word: "きかくてん",
+        kanji: "企画展",
+        kana: "きかくてん",
+        meaning: "专题展览",
+        example_jp: "来月から特別な企画展が始まる。",
+        example_cn: "下月开始特别专题展览。"
+    },
+    {
+        id: 525,
+        word: "しょぞう",
+        kanji: "所蔵",
+        kana: "しょぞう",
+        meaning: "收藏、馆藏",
+        example_jp: "美術館が所蔵する絵画だ。",
+        example_cn: "这是美术馆收藏的绘画。"
+    },
+    {
+        id: 526,
+        word: "しゅうぞう",
+        kanji: "収蔵",
+        kana: "しゅうぞう",
+        meaning: "入藏、收藏",
+        example_jp: "作品を博物館に収蔵する。",
+        example_cn: "将作品收入博物馆收藏。"
+    },
+    {
+        id: 527,
+        word: "かんしょう",
+        kanji: "鑑賞",
+        kana: "かんしょう",
+        meaning: "鉴赏、欣赏",
+        example_jp: "絵画をゆっくり鑑賞する。",
+        example_cn: "慢慢欣赏绘画。"
+    },
+    {
+        id: 528,
+        word: "さくひん",
+        kanji: "作品",
+        kana: "さくひん",
+        meaning: "作品",
+        example_jp: "作者の初期の作品を紹介する。",
+        example_cn: "介绍作者早期作品。"
+    },
+    {
+        id: 529,
+        word: "さっか",
+        kanji: "作家",
+        kana: "さっか",
+        meaning: "作家、艺术创作者",
+        example_jp: "地元の作家を招く。",
+        example_cn: "邀请当地艺术创作者。"
+    },
+    {
+        id: 530,
+        word: "がか",
+        kanji: "画家",
+        kana: "がか",
+        meaning: "画家",
+        example_jp: "有名な画家の作品だ。",
+        example_cn: "这是著名画家的作品。"
+    },
+    {
+        id: 531,
+        word: "かいが",
+        kanji: "絵画",
+        kana: "かいが",
+        meaning: "绘画",
+        example_jp: "西洋の絵画を学ぶ。",
+        example_cn: "学习西方绘画。"
+    },
+    {
+        id: 532,
+        word: "ちょうこく",
+        kanji: "彫刻",
+        kana: "ちょうこく",
+        meaning: "雕刻、雕塑",
+        example_jp: "木で彫刻を作る。",
+        example_cn: "用木头制作雕塑。"
+    },
+    {
+        id: 533,
+        word: "とうげい",
+        kanji: "陶芸",
+        kana: "とうげい",
+        meaning: "陶艺",
+        example_jp: "地域の陶芸教室に通う。",
+        example_cn: "参加社区陶艺课。"
+    },
+    {
+        id: 534,
+        word: "こうげいひん",
+        kanji: "工芸品",
+        kana: "こうげいひん",
+        meaning: "工艺品",
+        example_jp: "伝統的な工芸品を展示する。",
+        example_cn: "展示传统工艺品。"
+    },
+    {
+        id: 535,
+        word: "うつわ",
+        kanji: "器",
+        kana: "うつわ",
+        meaning: "器皿",
+        example_jp: "料理に合う器を選ぶ。",
+        example_cn: "选择适合菜肴的器皿。"
+    },
+    {
+        id: 536,
+        word: "しっき",
+        kanji: "漆器",
+        kana: "しっき",
+        meaning: "漆器",
+        example_jp: "地元で作られた漆器だ。",
+        example_cn: "这是当地制作的漆器。"
+    },
+    {
+        id: 537,
+        word: "おりもの",
+        kanji: "織物",
+        kana: "おりもの",
+        meaning: "织物",
+        example_jp: "伝統的な織物を紹介する。",
+        example_cn: "介绍传统织物。"
+    },
+    {
+        id: 538,
+        word: "せんしょく",
+        kanji: "染色",
+        kana: "せんしょく",
+        meaning: "染色",
+        example_jp: "布の染色を体験する。",
+        example_cn: "体验布料染色。"
+    },
+    {
+        id: 539,
+        word: "ぎほう",
+        kanji: "技法",
+        kana: "ぎほう",
+        meaning: "技法",
+        example_jp: "独特な技法で絵を描く。",
+        example_cn: "用独特技法作画。"
+    },
+    {
+        id: 540,
+        word: "こうず",
+        kanji: "構図",
+        kana: "こうず",
+        meaning: "构图",
+        example_jp: "写真の構図を考える。",
+        example_cn: "思考照片的构图。"
+    },
+    {
+        id: 541,
+        word: "いろあい",
+        kanji: "色合い",
+        kana: "いろあい",
+        meaning: "色调、色彩搭配",
+        example_jp: "柔らかい色合いが特徴だ。",
+        example_cn: "特点是色调柔和。"
+    },
+    {
+        id: 542,
+        word: "しつかん",
+        kanji: "質感",
+        kana: "しつかん",
+        meaning: "质感",
+        example_jp: "木の質感を生かす。",
+        example_cn: "发挥木材的质感。"
+    },
+    {
+        id: 543,
+        word: "したえ",
+        kanji: "下絵",
+        kana: "したえ",
+        meaning: "草图、底稿",
+        example_jp: "まず下絵を描く。",
+        example_cn: "先画底稿。"
+    },
+    {
+        id: 544,
+        word: "だいざい",
+        kanji: "題材",
+        kana: "だいざい",
+        meaning: "题材",
+        example_jp: "自然を題材にした作品だ。",
+        example_cn: "这是以自然为题材的作品。"
+    },
+    {
+        id: 545,
+        word: "モチーフ",
+        kanji: "モチーフ",
+        kana: "モチーフ",
+        meaning: "创作主题、图案",
+        example_jp: "鳥をモチーフにしたデザインだ。",
+        example_cn: "这是以鸟为主题的设计。"
+    },
+    {
+        id: 546,
+        word: "しょうめい",
+        kanji: "照明",
+        kana: "しょうめい",
+        meaning: "照明、灯光",
+        example_jp: "作品に合わせて照明を調整する。",
+        example_cn: "根据作品调整灯光。"
+    },
+    {
+        id: 547,
+        word: "はいち",
+        kanji: "配置",
+        kana: "はいち",
+        meaning: "布置、配置",
+        example_jp: "展示品の配置を変える。",
+        example_cn: "改变展品布置。"
+    },
+    {
+        id: 548,
+        word: "どうせん",
+        kanji: "動線",
+        kana: "どうせん",
+        meaning: "行走路线、动线",
+        example_jp: "来場者の動線を考える。",
+        example_cn: "考虑来访者的行走路线。"
+    },
+    {
+        id: 549,
+        word: "かいせつ",
+        kanji: "解説",
+        kana: "かいせつ",
+        meaning: "解说",
+        example_jp: "作品の解説を聞く。",
+        example_cn: "听作品解说。"
+    },
+    {
+        id: 550,
+        word: "おんせいガイド",
+        kanji: "音声ガイド",
+        kana: "おんせいガイド",
+        meaning: "语音导览",
+        example_jp: "入口で音声ガイドを借りる。",
+        example_cn: "在入口借用语音导览。"
+    },
+    {
+        id: 551,
+        word: "がくげいいん",
+        kanji: "学芸員",
+        kana: "がくげいいん",
+        meaning: "博物馆策展、馆务专业人员",
+        example_jp: "学芸員に展示について聞く。",
+        example_cn: "向馆员询问展览情况。"
+    },
+    {
+        id: 552,
+        word: "ぶんかざい",
+        kanji: "文化財",
+        kana: "ぶんかざい",
+        meaning: "文化遗产、文物",
+        example_jp: "貴重な文化財を保護する。",
+        example_cn: "保护珍贵文化遗产。"
+    },
+    {
+        id: 553,
+        word: "しせき",
+        kanji: "史跡",
+        kana: "しせき",
+        meaning: "历史遗迹",
+        example_jp: "町に残る史跡を巡る。",
+        example_cn: "游览城镇保留的历史遗迹。"
+    },
+    {
+        id: 554,
+        word: "いせき",
+        kanji: "遺跡",
+        kana: "いせき",
+        meaning: "遗址",
+        example_jp: "古い遺跡が見つかった。",
+        example_cn: "发现了古老遗址。"
+    },
+    {
+        id: 555,
+        word: "はっくつ",
+        kanji: "発掘",
+        kana: "はっくつ",
+        meaning: "发掘",
+        example_jp: "土器を発掘した。",
+        example_cn: "发掘出了陶器。"
+    },
+    {
+        id: 556,
+        word: "どき",
+        kanji: "土器",
+        kana: "どき",
+        meaning: "陶器、古代陶制器皿",
+        example_jp: "縄文時代の土器が出土した。",
+        example_cn: "出土了绳文时代陶器。"
+    },
+    {
+        id: 557,
+        word: "かいづか",
+        kanji: "貝塚",
+        kana: "かいづか",
+        meaning: "贝冢、古代贝壳堆积遗址",
+        example_jp: "貝塚から当時の生活を知る。",
+        example_cn: "通过贝冢了解当时生活。"
+    },
+    {
+        id: 558,
+        word: "しゅうふく",
+        kanji: "修復",
+        kana: "しゅうふく",
+        meaning: "修复",
+        example_jp: "傷んだ絵を修復する。",
+        example_cn: "修复受损的画作。"
+    },
+    {
+        id: 559,
+        word: "ほぞん",
+        kanji: "保存",
+        kana: "ほぞん",
+        meaning: "保存",
+        example_jp: "適切な環境で保存する。",
+        example_cn: "在适当环境中保存。"
+    },
+    {
+        id: 560,
+        word: "でんしょう",
+        kanji: "伝承",
+        kana: "でんしょう",
+        meaning: "传承、口头流传",
+        example_jp: "地域の祭りを伝承する。",
+        example_cn: "传承当地节庆活动。"
+    },
+    {
+        id: 561,
+        word: "でんとう",
+        kanji: "伝統",
+        kana: "でんとう",
+        meaning: "传统",
+        example_jp: "昔からの伝統を守る。",
+        example_cn: "保护自古流传的传统。"
+    },
+    {
+        id: 562,
+        word: "けいしょう",
+        kanji: "継承",
+        kana: "けいしょう",
+        meaning: "继承、传承",
+        example_jp: "職人の技を継承する。",
+        example_cn: "传承工匠技艺。"
+    },
+    {
+        id: 563,
+        word: "しょくにん",
+        kanji: "職人",
+        kana: "しょくにん",
+        meaning: "工匠",
+        example_jp: "熟練した職人が作る。",
+        example_cn: "由熟练工匠制作。"
+    },
+    {
+        id: 564,
+        word: "けんちく",
+        kanji: "建築",
+        kana: "けんちく",
+        meaning: "建筑",
+        example_jp: "近代建築に興味がある。",
+        example_cn: "对近代建筑感兴趣。"
+    },
+    {
+        id: 565,
+        word: "けんぞうぶつ",
+        kanji: "建造物",
+        kana: "けんぞうぶつ",
+        meaning: "建筑物、构筑物",
+        example_jp: "歴史的な建造物を保存する。",
+        example_cn: "保存历史建筑物。"
+    },
+    {
+        id: 566,
+        word: "がいかん",
+        kanji: "外観",
+        kana: "がいかん",
+        meaning: "外观",
+        example_jp: "建物の外観を変えない。",
+        example_cn: "不改变建筑外观。"
+    },
+    {
+        id: 567,
+        word: "ないそう",
+        kanji: "内装",
+        kana: "ないそう",
+        meaning: "室内装修",
+        example_jp: "店の内装を新しくする。",
+        example_cn: "翻新店铺室内装修。"
+    },
+    {
+        id: 568,
+        word: "てんじょう",
+        kanji: "天井",
+        kana: "てんじょう",
+        meaning: "天花板",
+        example_jp: "天井が高くて開放的だ。",
+        example_cn: "天花板很高，空间开阔。"
+    },
+    {
+        id: 569,
+        word: "はしら",
+        kanji: "柱",
+        kana: "はしら",
+        meaning: "柱子",
+        example_jp: "太い柱で屋根を支える。",
+        example_cn: "用粗柱支撑屋顶。"
+    },
+    {
+        id: 570,
+        word: "はり",
+        kanji: "梁",
+        kana: "はり",
+        meaning: "梁",
+        example_jp: "木の梁が見える建物だ。",
+        example_cn: "这是能看到木梁的建筑。"
+    },
+    {
+        id: 571,
+        word: "やね",
+        kanji: "屋根",
+        kana: "やね",
+        meaning: "屋顶",
+        example_jp: "屋根の形に特徴がある。",
+        example_cn: "屋顶形状有特色。"
+    },
+    {
+        id: 572,
+        word: "まどり",
+        kanji: "間取り",
+        kana: "まどり",
+        meaning: "房屋布局",
+        example_jp: "使いやすい間取りを考える。",
+        example_cn: "考虑便于使用的房屋布局。"
+    },
+    {
+        id: 573,
+        word: "さいこう",
+        kanji: "採光",
+        kana: "さいこう",
+        meaning: "采光",
+        example_jp: "窓を増やして採光を改善する。",
+        example_cn: "增加窗户以改善采光。"
+    },
+    {
+        id: 574,
+        word: "つうふう",
+        kanji: "通風",
+        kana: "つうふう",
+        meaning: "通风",
+        example_jp: "通風のよい家にする。",
+        example_cn: "建成通风良好的房屋。"
+    },
+    {
+        id: 575,
+        word: "たいしん",
+        kanji: "耐震",
+        kana: "たいしん",
+        meaning: "抗震",
+        example_jp: "建物の耐震性能を調べる。",
+        example_cn: "调查建筑物的抗震性能。"
+    },
+    {
+        id: 576,
+        word: "けいかん",
+        kanji: "景観",
+        kana: "けいかん",
+        meaning: "景观",
+        example_jp: "町の景観を損なわない。",
+        example_cn: "不破坏城镇景观。"
+    },
+    {
+        id: 577,
+        word: "こうえん",
+        kanji: "公演",
+        kana: "こうえん",
+        meaning: "演出",
+        example_jp: "夜の公演を見に行く。",
+        example_cn: "去看晚间演出。"
+    },
+    {
+        id: 578,
+        word: "えんもく",
+        kanji: "演目",
+        kana: "えんもく",
+        meaning: "演出节目",
+        example_jp: "今日の演目を確認する。",
+        example_cn: "确认今天的演出节目。"
+    },
+    {
+        id: 579,
+        word: "ぶたいそうち",
+        kanji: "舞台装置",
+        kana: "ぶたいそうち",
+        meaning: "舞台装置",
+        example_jp: "舞台装置の設置を手伝う。",
+        example_cn: "协助安装舞台装置。"
+    },
+    {
+        id: 580,
+        word: "じょうえん",
+        kanji: "上演",
+        kana: "じょうえん",
+        meaning: "上演",
+        example_jp: "新しい劇を上演する。",
+        example_cn: "上演新戏剧。"
+    },
+
+    // ===== 09. 日常事务、活动安排（60词，ID 581–640）=====
+    {
+        id: 581,
+        word: "もうしこみ",
+        kanji: "申し込み",
+        kana: "もうしこみ",
+        meaning: "报名、申请",
+        example_jp: "申し込みは今週中にお願いします。",
+        example_cn: "请在本周内报名。"
+    },
+    {
+        id: 582,
+        word: "うけつけ",
+        kanji: "受付",
+        kana: "うけつけ",
+        meaning: "受理、接待、签到处",
+        example_jp: "受付は九時から始まる。",
+        example_cn: "九点开始办理登记。"
+    },
+    {
+        id: 583,
+        word: "せんちゃくじゅん",
+        kanji: "先着順",
+        kana: "せんちゃくじゅん",
+        meaning: "先到先得",
+        example_jp: "参加者は先着順で決める。",
+        example_cn: "按先到先得确定参加者。"
+    },
+    {
+        id: 584,
+        word: "ちゅうせん",
+        kanji: "抽選",
+        kana: "ちゅうせん",
+        meaning: "抽签",
+        example_jp: "希望者が多ければ抽選する。",
+        example_cn: "如果报名者多就抽签。"
+    },
+    {
+        id: 585,
+        word: "ていいん",
+        kanji: "定員",
+        kana: "ていいん",
+        meaning: "限额、规定人数",
+        example_jp: "定員に達したら締め切る。",
+        example_cn: "达到人数上限便截止报名。"
+    },
+    {
+        id: 586,
+        word: "さんかひ",
+        kanji: "参加費",
+        kana: "さんかひ",
+        meaning: "参加费",
+        example_jp: "当日参加費を払う。",
+        example_cn: "当天支付参加费。"
+    },
+    {
+        id: 587,
+        word: "かいひ",
+        kanji: "会費",
+        kana: "かいひ",
+        meaning: "会费",
+        example_jp: "毎月会費を集める。",
+        example_cn: "每月收取会费。"
+    },
+    {
+        id: 588,
+        word: "にゅうじょうけん",
+        kanji: "入場券",
+        kana: "にゅうじょうけん",
+        meaning: "入场券",
+        example_jp: "入場券を入口で提示する。",
+        example_cn: "在入口出示入场券。"
+    },
+    {
+        id: 589,
+        word: "せいりけん",
+        kanji: "整理券",
+        kana: "せいりけん",
+        meaning: "排队号码券、整理券",
+        example_jp: "朝から整理券を配る。",
+        example_cn: "从早上开始发放号码券。"
+    },
+    {
+        id: 590,
+        word: "まえうりけん",
+        kanji: "前売り券",
+        kana: "まえうりけん",
+        meaning: "预售票",
+        example_jp: "前売り券のほうが安い。",
+        example_cn: "预售票比较便宜。"
+    },
+    {
+        id: 591,
+        word: "とうじつけん",
+        kanji: "当日券",
+        kana: "とうじつけん",
+        meaning: "当天销售的票",
+        example_jp: "当日券が残っている。",
+        example_cn: "还有当天票。"
+    },
+    {
+        id: 592,
+        word: "にゅうじょう",
+        kanji: "入場",
+        kana: "にゅうじょう",
+        meaning: "入场",
+        example_jp: "開演前に入場する。",
+        example_cn: "开演前入场。"
+    },
+    {
+        id: 593,
+        word: "かいじょう",
+        kanji: "開場",
+        kana: "かいじょう",
+        meaning: "开放入场",
+        example_jp: "開場は午後一時だ。",
+        example_cn: "下午一点开始入场。"
+    },
+    {
+        id: 594,
+        word: "かいえん",
+        kanji: "開演",
+        kana: "かいえん",
+        meaning: "演出开始",
+        example_jp: "開演まであと十分だ。",
+        example_cn: "距离演出开始还有十分钟。"
+    },
+    {
+        id: 595,
+        word: "しゅうごう",
+        kanji: "集合",
+        kana: "しゅうごう",
+        meaning: "集合",
+        example_jp: "駅前に九時集合だ。",
+        example_cn: "九点在车站前集合。"
+    },
+    {
+        id: 596,
+        word: "かいさん",
+        kanji: "解散",
+        kana: "かいさん",
+        meaning: "解散",
+        example_jp: "現地で解散する。",
+        example_cn: "就地解散。"
+    },
+    {
+        id: 597,
+        word: "いんそつ",
+        kanji: "引率",
+        kana: "いんそつ",
+        meaning: "带队、领队",
+        example_jp: "先生が学生を引率する。",
+        example_cn: "老师带领学生。"
+    },
+    {
+        id: 598,
+        word: "つきそい",
+        kanji: "付き添い",
+        kana: "つきそい",
+        meaning: "陪同人员、陪同",
+        example_jp: "子供には付き添いが必要だ。",
+        example_cn: "儿童需要有人陪同。"
+    },
+    {
+        id: 599,
+        word: "けんがく",
+        kanji: "見学",
+        kana: "けんがく",
+        meaning: "参观学习",
+        example_jp: "工場を見学する。",
+        example_cn: "参观工厂。"
+    },
+    {
+        id: 600,
+        word: "したみ",
+        kanji: "下見",
+        kana: "したみ",
+        meaning: "事先实地查看",
+        example_jp: "会場の下見に行く。",
+        example_cn: "去提前查看会场。"
+    },
+    {
+        id: 601,
+        word: "かいじょう",
+        kanji: "会場",
+        kana: "かいじょう",
+        meaning: "会场",
+        example_jp: "会場までの地図を送る。",
+        example_cn: "发送前往会场的地图。"
+    },
+    {
+        id: 602,
+        word: "ひかえしつ",
+        kanji: "控室",
+        kana: "ひかえしつ",
+        meaning: "休息室、候场室",
+        example_jp: "出演者は控室で待つ。",
+        example_cn: "出演者在候场室等待。"
+    },
+    {
+        id: 603,
+        word: "うけつけがかり",
+        kanji: "受付係",
+        kana: "うけつけがかり",
+        meaning: "接待人员",
+        example_jp: "受付係を二人決める。",
+        example_cn: "确定两名接待人员。"
+    },
+    {
+        id: 604,
+        word: "かかりいん",
+        kanji: "係員",
+        kana: "かかりいん",
+        meaning: "工作人员",
+        example_jp: "係員の指示に従う。",
+        example_cn: "遵循工作人员指示。"
+    },
+    {
+        id: 605,
+        word: "しゅさい",
+        kanji: "主催",
+        kana: "しゅさい",
+        meaning: "主办",
+        example_jp: "市が講演会を主催する。",
+        example_cn: "市政府主办讲座。"
+    },
+    {
+        id: 606,
+        word: "きょうさい",
+        kanji: "共催",
+        kana: "きょうさい",
+        meaning: "联合主办",
+        example_jp: "大学と市の共催で行う。",
+        example_cn: "由大学和市政府联合主办。"
+    },
+    {
+        id: 607,
+        word: "きょうさん",
+        kanji: "協賛",
+        kana: "きょうさん",
+        meaning: "赞助、协办支持",
+        example_jp: "地元企業の協賛を得た。",
+        example_cn: "获得当地企业赞助。"
+    },
+    {
+        id: 608,
+        word: "こうえん",
+        kanji: "後援",
+        kana: "こうえん",
+        meaning: "支持、名义支持",
+        example_jp: "市の後援を受けて開催する。",
+        example_cn: "在市政府支持下举办。"
+    },
+    {
+        id: 609,
+        word: "かいさい",
+        kanji: "開催",
+        kana: "かいさい",
+        meaning: "举办",
+        example_jp: "来月展覧会を開催する。",
+        example_cn: "下月举办展览会。"
+    },
+    {
+        id: 610,
+        word: "ちゅうし",
+        kanji: "中止",
+        kana: "ちゅうし",
+        meaning: "取消、中止",
+        example_jp: "雨で試合が中止になった。",
+        example_cn: "比赛因雨取消了。"
+    },
+    {
+        id: 611,
+        word: "じゅんえん",
+        kanji: "順延",
+        kana: "じゅんえん",
+        meaning: "依次延期、顺延",
+        example_jp: "雨天の場合は翌日に順延する。",
+        example_cn: "如遇雨天顺延至次日。"
+    },
+    {
+        id: 612,
+        word: "ふりかえ",
+        kanji: "振り替え",
+        kana: "ふりかえ",
+        meaning: "调换、补办、改期",
+        example_jp: "休講分の振り替え授業を行う。",
+        example_cn: "安排停课部分的补课。"
+    },
+    {
+        id: 613,
+        word: "よびび",
+        kanji: "予備日",
+        kana: "よびび",
+        meaning: "备用日期",
+        example_jp: "日曜日を予備日にしておく。",
+        example_cn: "将星期日设为备用日期。"
+    },
+    {
+        id: 614,
+        word: "つごう",
+        kanji: "都合",
+        kana: "つごう",
+        meaning: "时间方便与否、情况",
+        example_jp: "明日の都合はいかがですか。",
+        example_cn: "明天您方便吗？"
+    },
+    {
+        id: 615,
+        word: "あき",
+        kanji: "空き",
+        kana: "あき",
+        meaning: "空位、空闲",
+        example_jp: "午後の時間帯に空きがある。",
+        example_cn: "下午时段有空位。"
+    },
+    {
+        id: 616,
+        word: "まんせき",
+        kanji: "満席",
+        kana: "まんせき",
+        meaning: "满座",
+        example_jp: "午後の回は満席です。",
+        example_cn: "下午场已经满座。"
+    },
+    {
+        id: 617,
+        word: "よやく",
+        kanji: "予約",
+        kana: "よやく",
+        meaning: "预约",
+        example_jp: "電話で予約する。",
+        example_cn: "通过电话预约。"
+    },
+    {
+        id: 618,
+        word: "とりけし",
+        kanji: "取り消し",
+        kana: "とりけし",
+        meaning: "取消、撤销",
+        example_jp: "予約の取り消しをお願いする。",
+        example_cn: "请求取消预约。"
+    },
+    {
+        id: 619,
+        word: "もちもの",
+        kanji: "持ち物",
+        kana: "もちもの",
+        meaning: "携带物品",
+        example_jp: "当日の持ち物を確認する。",
+        example_cn: "确认当天携带的物品。"
+    },
+    {
+        id: 620,
+        word: "かしきり",
+        kanji: "貸し切り",
+        kana: "かしきり",
+        meaning: "包场、包租",
+        example_jp: "午後は団体の貸し切りだ。",
+        example_cn: "下午被团体包场了。"
+    },
+    {
+        id: 621,
+        word: "レンタル",
+        kanji: "レンタル",
+        kana: "レンタル",
+        meaning: "租赁",
+        example_jp: "道具をレンタルできる。",
+        example_cn: "可以租借工具。"
+    },
+    {
+        id: 622,
+        word: "へんきゃくぐち",
+        kanji: "返却口",
+        kana: "へんきゃくぐち",
+        meaning: "归还口",
+        example_jp: "本を返却口に入れる。",
+        example_cn: "将书放入归还口。"
+    },
+    {
+        id: 623,
+        word: "じさん",
+        kanji: "持参",
+        kana: "じさん",
+        meaning: "自带、携带前来",
+        example_jp: "筆記用具を持参してください。",
+        example_cn: "请自带书写用具。"
+    },
+    {
+        id: 624,
+        word: "はいふ",
+        kanji: "配布",
+        kana: "はいふ",
+        meaning: "分发",
+        example_jp: "受付で資料を配布する。",
+        example_cn: "在接待处发放资料。"
+    },
+    {
+        id: 625,
+        word: "けいじ",
+        kanji: "掲示",
+        kana: "けいじ",
+        meaning: "张贴、公告",
+        example_jp: "変更点を入口に掲示する。",
+        example_cn: "在入口张贴变更事项。"
+    },
+    {
+        id: 626,
+        word: "けいじばん",
+        kanji: "掲示板",
+        kana: "けいじばん",
+        meaning: "公告栏",
+        example_jp: "掲示板で連絡事項を確認する。",
+        example_cn: "在公告栏确认通知事项。"
+    },
+    {
+        id: 627,
+        word: "あんないじょう",
+        kanji: "案内状",
+        kana: "あんないじょう",
+        meaning: "邀请函、通知函",
+        example_jp: "参加者に案内状を送る。",
+        example_cn: "向参加者发送通知函。"
+    },
+    {
+        id: 628,
+        word: "めいぼ",
+        kanji: "名簿",
+        kana: "めいぼ",
+        meaning: "名册",
+        example_jp: "参加者の名簿を作る。",
+        example_cn: "制作参加者名册。"
+    },
+    {
+        id: 629,
+        word: "きにゅうらん",
+        kanji: "記入欄",
+        kana: "きにゅうらん",
+        meaning: "填写栏",
+        example_jp: "名前の記入欄を設ける。",
+        example_cn: "设置姓名填写栏。"
+    },
+    {
+        id: 630,
+        word: "アンケート",
+        kanji: "アンケート",
+        kana: "アンケート",
+        meaning: "问卷调查",
+        example_jp: "終了後にアンケートに答える。",
+        example_cn: "结束后填写问卷。"
+    },
+    {
+        id: 631,
+        word: "とくめい",
+        kanji: "匿名",
+        kana: "とくめい",
+        meaning: "匿名",
+        example_jp: "匿名で回答できる。",
+        example_cn: "可以匿名回答。"
+    },
+    {
+        id: 632,
+        word: "かいとう",
+        kanji: "回答",
+        kana: "かいとう",
+        meaning: "回答、答卷",
+        example_jp: "質問に回答してください。",
+        example_cn: "请回答问题。"
+    },
+    {
+        id: 633,
+        word: "せんたくし",
+        kanji: "選択肢",
+        kana: "せんたくし",
+        meaning: "选项",
+        example_jp: "選択肢から一つ選ぶ。",
+        example_cn: "从选项中选一个。"
+    },
+    {
+        id: 634,
+        word: "きじゅつしき",
+        kanji: "記述式",
+        kana: "きじゅつしき",
+        meaning: "书面作答式、开放式",
+        example_jp: "最後の質問は記述式だ。",
+        example_cn: "最后一道问题是开放式的。"
+    },
+    {
+        id: 635,
+        word: "ひっす",
+        kanji: "必須",
+        kana: "ひっす",
+        meaning: "必须、必填",
+        example_jp: "この項目は入力が必須だ。",
+        example_cn: "这一项必须填写。"
+    },
+    {
+        id: 636,
+        word: "にんい",
+        kanji: "任意",
+        kana: "にんい",
+        meaning: "自愿、任选",
+        example_jp: "名前の記入は任意です。",
+        example_cn: "姓名可自愿填写。"
+    },
+    {
+        id: 637,
+        word: "もちかえり",
+        kanji: "持ち帰り",
+        kana: "もちかえり",
+        meaning: "带回、外带",
+        example_jp: "資料は持ち帰りが可能だ。",
+        example_cn: "资料可以带回。"
+    },
+    {
+        id: 638,
+        word: "かたづけ",
+        kanji: "片付け",
+        kana: "かたづけ",
+        meaning: "收拾、整理",
+        example_jp: "終了後の片付けを手伝う。",
+        example_cn: "协助活动结束后的收拾工作。"
+    },
+    {
+        id: 639,
+        word: "てっしゅう",
+        kanji: "撤収",
+        kana: "てっしゅう",
+        meaning: "撤场、撤离",
+        example_jp: "六時までに撤収する。",
+        example_cn: "六点前完成撤场。"
+    },
+    {
+        id: 640,
+        word: "わすれもの",
+        kanji: "忘れ物",
+        kana: "わすれもの",
+        meaning: "遗忘的物品",
+        example_jp: "忘れ物がないか確認する。",
+        example_cn: "确认有没有遗忘物品。"
+    },
+
+    // ===== 10. 跨题材常用动词、搭配与表达（160词，ID 641–800）=====
+    {
+        id: 641,
+        word: "とりくむ",
+        kanji: "取り組む",
+        kana: "とりくむ",
+        meaning: "着手、致力于",
+        example_jp: "新しい課題に取り組む。",
+        example_cn: "着手解决新课题。"
+    },
+    {
+        id: 642,
+        word: "みなおす",
+        kanji: "見直す",
+        kana: "みなおす",
+        meaning: "重新审视、修改",
+        example_jp: "今の計画を見直す。",
+        example_cn: "重新审视当前计划。"
+    },
+    {
+        id: 643,
+        word: "みおくる",
+        kanji: "見送る",
+        kana: "みおくる",
+        meaning: "暂缓、放弃实施、送别",
+        example_jp: "今回は導入を見送ることにした。",
+        example_cn: "这次决定暂缓引进。"
+    },
+    {
+        id: 644,
+        word: "みあわせる",
+        kanji: "見合わせる",
+        kana: "みあわせる",
+        meaning: "暂缓、暂停",
+        example_jp: "悪天候のため運行を見合わせる。",
+        example_cn: "因天气恶劣而暂停运行。"
+    },
+    {
+        id: 645,
+        word: "とりやめる",
+        kanji: "取りやめる",
+        kana: "とりやめる",
+        meaning: "取消原定事项",
+        example_jp: "屋外での開催を取りやめる。",
+        example_cn: "取消原定的户外举办计划。"
+    },
+    {
+        id: 646,
+        word: "きりかえる",
+        kanji: "切り替える",
+        kana: "きりかえる",
+        meaning: "切换、改用",
+        example_jp: "紙の資料から電子版に切り替える。",
+        example_cn: "从纸质资料切换到电子版。"
+    },
+    {
+        id: 647,
+        word: "おきかえる",
+        kanji: "置き換える",
+        kana: "おきかえる",
+        meaning: "替换、置换",
+        example_jp: "古い部品を新しいものに置き換える。",
+        example_cn: "用新零件替换旧零件。"
+    },
+    {
+        id: 648,
+        word: "とりいれる",
+        kanji: "取り入れる",
+        kana: "とりいれる",
+        meaning: "引入、吸收",
+        example_jp: "利用者の意見を取り入れる。",
+        example_cn: "采纳使用者的意见。"
+    },
+    {
+        id: 649,
+        word: "とりあげる",
+        kanji: "取り上げる",
+        kana: "とりあげる",
+        meaning: "选取、讨论、报道",
+        example_jp: "次の会議でこの問題を取り上げる。",
+        example_cn: "在下次会议上讨论这个问题。"
+    },
+    {
+        id: 650,
+        word: "とりのぞく",
+        kanji: "取り除く",
+        kana: "とりのぞく",
+        meaning: "去除",
+        example_jp: "表面の汚れを取り除く。",
+        example_cn: "去除表面污垢。"
+    },
+    {
+        id: 651,
+        word: "はぶく",
+        kanji: "省く",
+        kana: "はぶく",
+        meaning: "省略、去掉",
+        example_jp: "不要な工程を省く。",
+        example_cn: "省去不必要的工序。"
+    },
+    {
+        id: 652,
+        word: "けずる",
+        kanji: "削る",
+        kana: "けずる",
+        meaning: "削减、削去",
+        example_jp: "広告費を削る。",
+        example_cn: "削减广告费。"
+    },
+    {
+        id: 653,
+        word: "しぼる",
+        kanji: "絞る",
+        kana: "しぼる",
+        meaning: "缩小范围、集中、挤压",
+        example_jp: "調査対象を三つに絞る。",
+        example_cn: "将调查对象缩小为三个。"
+    },
+    {
+        id: 654,
+        word: "ひろげる",
+        kanji: "広げる",
+        kana: "ひろげる",
+        meaning: "扩大、展开",
+        example_jp: "活動の範囲を広げる。",
+        example_cn: "扩大活动范围。"
+    },
+    {
+        id: 655,
+        word: "かくじゅう",
+        kanji: "拡充",
+        kana: "かくじゅう",
+        meaning: "扩充、完善",
+        example_jp: "相談窓口を拡充する。",
+        example_cn: "扩充咨询窗口。"
+    },
+    {
+        id: 656,
+        word: "しゅくしょう",
+        kanji: "縮小",
+        kana: "しゅくしょう",
+        meaning: "缩小",
+        example_jp: "事業の規模を縮小する。",
+        example_cn: "缩小业务规模。"
+    },
+    {
+        id: 657,
+        word: "ぞうせつ",
+        kanji: "増設",
+        kana: "ぞうせつ",
+        meaning: "增设",
+        example_jp: "会場にトイレを増設する。",
+        example_cn: "在会场增设厕所。"
+    },
+    {
+        id: 658,
+        word: "もうける",
+        kanji: "設ける",
+        kana: "もうける",
+        meaning: "设置、安排",
+        example_jp: "質問の時間を設ける。",
+        example_cn: "安排提问时间。"
+    },
+    {
+        id: 659,
+        word: "そなえる",
+        kanji: "備える",
+        kana: "そなえる",
+        meaning: "准备、防备、配备",
+        example_jp: "災害に備える。",
+        example_cn: "为灾害做好准备。"
+    },
+    {
+        id: 660,
+        word: "そなえつける",
+        kanji: "備え付ける",
+        kana: "そなえつける",
+        meaning: "安装、配备",
+        example_jp: "部屋に非常用の電話を備え付ける。",
+        example_cn: "在房间安装应急电话。"
+    },
+    {
+        id: 661,
+        word: "とりつける",
+        kanji: "取り付ける",
+        kana: "とりつける",
+        meaning: "安装、装上、取得",
+        example_jp: "壁に棚を取り付ける。",
+        example_cn: "在墙上安装架子。"
+    },
+    {
+        id: 662,
+        word: "とりはずす",
+        kanji: "取り外す",
+        kana: "とりはずす",
+        meaning: "拆下、卸下",
+        example_jp: "使わない部品を取り外す。",
+        example_cn: "拆下不用的零件。"
+    },
+    {
+        id: 663,
+        word: "さしかえる",
+        kanji: "差し替える",
+        kana: "さしかえる",
+        meaning: "替换、调换",
+        example_jp: "古い写真を新しいものに差し替える。",
+        example_cn: "将旧照片换成新照片。"
+    },
+    {
+        id: 664,
+        word: "つけたす",
+        kanji: "付け足す",
+        kana: "つけたす",
+        meaning: "追加、补充",
+        example_jp: "説明を少し付け足す。",
+        example_cn: "稍微补充一些说明。"
+    },
+    {
+        id: 665,
+        word: "おぎなう",
+        kanji: "補う",
+        kana: "おぎなう",
+        meaning: "弥补、补足",
+        example_jp: "不足分を別の材料で補う。",
+        example_cn: "用其他材料补足不足部分。"
+    },
+    {
+        id: 666,
+        word: "ほじゅう",
+        kanji: "補充",
+        kana: "ほじゅう",
+        meaning: "补充、补货",
+        example_jp: "なくなった商品を補充する。",
+        example_cn: "补充售罄的商品。"
+    },
+    {
+        id: 667,
+        word: "うめる",
+        kanji: "埋める",
+        kana: "うめる",
+        meaning: "填补、填满",
+        example_jp: "欠員を埋める必要がある。",
+        example_cn: "需要填补人员空缺。"
+    },
+    {
+        id: 668,
+        word: "まかなう",
+        kanji: "賄う",
+        kana: "まかなう",
+        meaning: "供给、负担费用",
+        example_jp: "費用を会費で賄う。",
+        example_cn: "用会费支付费用。"
+    },
+    {
+        id: 669,
+        word: "わりあてる",
+        kanji: "割り当てる",
+        kana: "わりあてる",
+        meaning: "分派、分配",
+        example_jp: "各自に役割を割り当てる。",
+        example_cn: "给每个人分派职责。"
+    },
+    {
+        id: 670,
+        word: "ふりわける",
+        kanji: "振り分ける",
+        kana: "ふりわける",
+        meaning: "分配、分类",
+        example_jp: "参加者を二つの班に振り分ける。",
+        example_cn: "将参加者分为两组。"
+    },
+    {
+        id: 671,
+        word: "ひきうける",
+        kanji: "引き受ける",
+        kana: "ひきうける",
+        meaning: "接受、承担",
+        example_jp: "司会の役を引き受ける。",
+        example_cn: "承担主持工作。"
+    },
+    {
+        id: 672,
+        word: "まかせる",
+        kanji: "任せる",
+        kana: "まかせる",
+        meaning: "委托、交给",
+        example_jp: "受付の仕事は彼に任せる。",
+        example_cn: "把接待工作交给他。"
+    },
+    {
+        id: 673,
+        word: "かねる",
+        kanji: "兼ねる",
+        kana: "かねる",
+        meaning: "兼任、兼具",
+        example_jp: "この部屋は会議室も兼ねる。",
+        example_cn: "这个房间也兼作会议室。"
+    },
+    {
+        id: 674,
+        word: "うけおう",
+        kanji: "請け負う",
+        kana: "うけおう",
+        meaning: "承包、承接",
+        example_jp: "会社が工事を請け負う。",
+        example_cn: "公司承包工程。"
+    },
+    {
+        id: 675,
+        word: "たずさわる",
+        kanji: "携わる",
+        kana: "たずさわる",
+        meaning: "从事、参与",
+        example_jp: "商品開発に携わる仕事だ。",
+        example_cn: "这是从事商品开发的工作。"
+    },
+    {
+        id: 676,
+        word: "てがける",
+        kanji: "手がける",
+        kana: "てがける",
+        meaning: "着手做、负责制作",
+        example_jp: "新しい製品を手がける。",
+        example_cn: "负责开发新产品。"
+    },
+    {
+        id: 677,
+        word: "たちあげる",
+        kanji: "立ち上げる",
+        kana: "たちあげる",
+        meaning: "启动、创立",
+        example_jp: "新しい事業を立ち上げる。",
+        example_cn: "创立新业务。"
+    },
+    {
+        id: 678,
+        word: "たてなおす",
+        kanji: "立て直す",
+        kana: "たてなおす",
+        meaning: "重建、整顿",
+        example_jp: "経営を立て直す必要がある。",
+        example_cn: "需要重整经营。"
+    },
+    {
+        id: 679,
+        word: "ねる",
+        kanji: "練る",
+        kana: "ねる",
+        meaning: "推敲、制定",
+        example_jp: "具体的な計画を練る。",
+        example_cn: "仔细制定具体计划。"
+    },
+    {
+        id: 680,
+        word: "つめる",
+        kanji: "詰める",
+        kana: "つめる",
+        meaning: "敲定细节、填紧、缩短",
+        example_jp: "計画の細部を詰める。",
+        example_cn: "敲定计划细节。"
+    },
+    {
+        id: 681,
+        word: "はあく",
+        kanji: "把握",
+        kana: "はあく",
+        meaning: "掌握、了解",
+        example_jp: "現場の状況を把握する。",
+        example_cn: "掌握现场情况。"
+    },
+    {
+        id: 682,
+        word: "ふまえる",
+        kanji: "踏まえる",
+        kana: "ふまえる",
+        meaning: "以……为依据、考虑到",
+        example_jp: "調査結果を踏まえると結論が変わる。",
+        example_cn: "考虑调查结果后，结论会改变。"
+    },
+    {
+        id: 683,
+        word: "てらしあわせる",
+        kanji: "照らし合わせる",
+        kana: "てらしあわせる",
+        meaning: "对照、核对",
+        example_jp: "記録と実際の数値を照らし合わせる。",
+        example_cn: "将记录与实际数值核对。"
+    },
+    {
+        id: 684,
+        word: "つきあわせる",
+        kanji: "突き合わせる",
+        kana: "つきあわせる",
+        meaning: "核对、比对",
+        example_jp: "二つの資料を突き合わせる。",
+        example_cn: "将两份资料进行核对。"
+    },
+    {
+        id: 685,
+        word: "みきわめる",
+        kanji: "見極める",
+        kana: "みきわめる",
+        meaning: "辨明、看准",
+        example_jp: "原因を正確に見極める。",
+        example_cn: "准确辨明原因。"
+    },
+    {
+        id: 686,
+        word: "みぬく",
+        kanji: "見抜く",
+        kana: "みぬく",
+        meaning: "看穿、识破",
+        example_jp: "問題点を見抜く力が必要だ。",
+        example_cn: "需要看穿问题所在的能力。"
+    },
+    {
+        id: 687,
+        word: "さぐる",
+        kanji: "探る",
+        kana: "さぐる",
+        meaning: "探查、探究",
+        example_jp: "原因を探るために調査する。",
+        example_cn: "为探究原因而调查。"
+    },
+    {
+        id: 688,
+        word: "あらいだす",
+        kanji: "洗い出す",
+        kana: "あらいだす",
+        meaning: "全面找出、梳理",
+        example_jp: "問題点をすべて洗い出す。",
+        example_cn: "把问题点全部找出来。"
+    },
+    {
+        id: 689,
+        word: "ひろいあげる",
+        kanji: "拾い上げる",
+        kana: "ひろいあげる",
+        meaning: "拾起、收集、汲取",
+        example_jp: "現場の声を拾い上げる。",
+        example_cn: "收集一线人员的意见。"
+    },
+    {
+        id: 690,
+        word: "よみとる",
+        kanji: "読み取る",
+        kana: "よみとる",
+        meaning: "读取、理解",
+        example_jp: "グラフから傾向を読み取る。",
+        example_cn: "从图表读出趋势。"
+    },
+    {
+        id: 691,
+        word: "みおとす",
+        kanji: "見落とす",
+        kana: "みおとす",
+        meaning: "漏看、忽略",
+        example_jp: "重要な点を見落とすことがある。",
+        example_cn: "有时会遗漏重要之处。"
+    },
+    {
+        id: 692,
+        word: "ききとる",
+        kanji: "聞き取る",
+        kana: "ききとる",
+        meaning: "听清、听取",
+        example_jp: "利用者の要望を聞き取る。",
+        example_cn: "听取使用者的需求。"
+    },
+    {
+        id: 693,
+        word: "ききだす",
+        kanji: "聞き出す",
+        kana: "ききだす",
+        meaning: "询问出、打听到",
+        example_jp: "本人から事情を聞き出す。",
+        example_cn: "向本人询问具体情况。"
+    },
+    {
+        id: 694,
+        word: "ひきだす",
+        kanji: "引き出す",
+        kana: "ひきだす",
+        meaning: "引出、激发",
+        example_jp: "子供の意欲を引き出す。",
+        example_cn: "激发孩子的积极性。"
+    },
+    {
+        id: 695,
+        word: "わりだす",
+        kanji: "割り出す",
+        kana: "わりだす",
+        meaning: "计算得出、查明",
+        example_jp: "記録から平均値を割り出す。",
+        example_cn: "根据记录计算出平均值。"
+    },
+    {
+        id: 696,
+        word: "わる",
+        kanji: "割る",
+        kana: "わる",
+        meaning: "低于、分割、除以",
+        example_jp: "売上が去年の水準を割る見込みだ。",
+        example_cn: "预计销售额将低于去年水平。"
+    },
+    {
+        id: 697,
+        word: "うわまわる",
+        kanji: "上回る",
+        kana: "うわまわる",
+        meaning: "超过",
+        example_jp: "参加者数が予想を上回る。",
+        example_cn: "参加人数超过预期。"
+    },
+    {
+        id: 698,
+        word: "したまわる",
+        kanji: "下回る",
+        kana: "したまわる",
+        meaning: "低于",
+        example_jp: "結果が目標値を下回る。",
+        example_cn: "结果低于目标值。"
+    },
+    {
+        id: 699,
+        word: "たっする",
+        kanji: "達する",
+        kana: "たっする",
+        meaning: "达到",
+        example_jp: "応募者数が定員に達する。",
+        example_cn: "报名人数达到限额。"
+    },
+    {
+        id: 700,
+        word: "しめる",
+        kanji: "占める",
+        kana: "しめる",
+        meaning: "占据、占比",
+        example_jp: "女性が全体の半分を占める。",
+        example_cn: "女性占总人数的一半。"
+    },
+    {
+        id: 701,
+        word: "かたよる",
+        kanji: "偏る",
+        kana: "かたよる",
+        meaning: "偏向、分布不均",
+        example_jp: "利用者の年齢層が偏る。",
+        example_cn: "使用者年龄层分布不均。"
+    },
+    {
+        id: 702,
+        word: "ばらつく",
+        kanji: "ばらつく",
+        kana: "ばらつく",
+        meaning: "分散、参差不齐",
+        example_jp: "結果が大きくばらつくことがある。",
+        example_cn: "结果有时差异很大。"
+    },
+    {
+        id: 703,
+        word: "ばらす",
+        kanji: "ばらす",
+        kana: "ばらす",
+        meaning: "拆散、泄露",
+        example_jp: "装置を一度ばらす必要がある。",
+        example_cn: "需要先把装置拆开。"
+    },
+    {
+        id: 704,
+        word: "すいい",
+        kanji: "推移",
+        kana: "すいい",
+        meaning: "变化过程、走势",
+        example_jp: "売上の推移をグラフにする。",
+        example_cn: "将销售额变化趋势制作成图表。"
+    },
+    {
+        id: 705,
+        word: "すいそく",
+        kanji: "推測",
+        kana: "すいそく",
+        meaning: "推测",
+        example_jp: "データから原因を推測する。",
+        example_cn: "根据数据推测原因。"
+    },
+    {
+        id: 706,
+        word: "みこむ",
+        kanji: "見込む",
+        kana: "みこむ",
+        meaning: "预计、估计、期待",
+        example_jp: "来年の売上増加を見込む。",
+        example_cn: "预计明年销售额增长。"
+    },
+    {
+        id: 707,
+        word: "みつもる",
+        kanji: "見積もる",
+        kana: "みつもる",
+        meaning: "估算",
+        example_jp: "必要な時間を見積もる。",
+        example_cn: "估算所需时间。"
+    },
+    {
+        id: 708,
+        word: "そうてい",
+        kanji: "想定",
+        kana: "そうてい",
+        meaning: "假定、预想",
+        example_jp: "雨の場合を想定して準備する。",
+        example_cn: "预想下雨的情况并做好准备。"
+    },
+    {
+        id: 709,
+        word: "ぜんてい",
+        kanji: "前提",
+        kana: "ぜんてい",
+        meaning: "前提",
+        example_jp: "参加できることを前提に話す。",
+        example_cn: "以能够参加为前提讨论。"
+    },
+    {
+        id: 710,
+        word: "かてい",
+        kanji: "仮定",
+        kana: "かてい",
+        meaning: "假定",
+        example_jp: "条件が同じだと仮定する。",
+        example_cn: "假定条件相同。"
+    },
+    {
+        id: 711,
+        word: "はんだん",
+        kanji: "判断",
+        kana: "はんだん",
+        meaning: "判断",
+        example_jp: "結果を見て判断する。",
+        example_cn: "根据结果作出判断。"
+    },
+    {
+        id: 712,
+        word: "けんとう",
+        kanji: "検討",
+        kana: "けんとう",
+        meaning: "研究考虑、探讨",
+        example_jp: "別の方法も検討する。",
+        example_cn: "也考虑其他方法。"
+    },
+    {
+        id: 713,
+        word: "ぎんみ",
+        kanji: "吟味",
+        kana: "ぎんみ",
+        meaning: "仔细斟酌、审查",
+        example_jp: "材料を十分に吟味する。",
+        example_cn: "仔细挑选材料。"
+    },
+    {
+        id: 714,
+        word: "だきょう",
+        kanji: "妥協",
+        kana: "だきょう",
+        meaning: "妥协",
+        example_jp: "品質については妥協しない。",
+        example_cn: "在质量上不妥协。"
+    },
+    {
+        id: 715,
+        word: "がっち",
+        kanji: "合致",
+        kana: "がっち",
+        meaning: "一致、符合",
+        example_jp: "条件に合致する商品を探す。",
+        example_cn: "寻找符合条件的商品。"
+    },
+    {
+        id: 716,
+        word: "がいとう",
+        kanji: "該当",
+        kana: "がいとう",
+        meaning: "符合、属于",
+        example_jp: "この条件に該当する人は少ない。",
+        example_cn: "符合此条件的人很少。"
+    },
+    {
+        id: 717,
+        word: "そうとう",
+        kanji: "相当",
+        kana: "そうとう",
+        meaning: "相当于、相当程度",
+        example_jp: "一か月分の費用に相当する。",
+        example_cn: "相当于一个月的费用。"
+    },
+    {
+        id: 718,
+        word: "そうい",
+        kanji: "相違",
+        kana: "そうい",
+        meaning: "差异、不一致",
+        example_jp: "両者の意見に相違がある。",
+        example_cn: "双方意见存在差异。"
+    },
+    {
+        id: 719,
+        word: "ゆうせん",
+        kanji: "優先",
+        kana: "ゆうせん",
+        meaning: "优先",
+        example_jp: "安全を優先して作業する。",
+        example_cn: "以安全为优先开展工作。"
+    },
+    {
+        id: 720,
+        word: "こうりょ",
+        kanji: "考慮",
+        kana: "こうりょ",
+        meaning: "考虑",
+        example_jp: "利用者の年齢を考慮する。",
+        example_cn: "考虑使用者的年龄。"
+    },
+    {
+        id: 721,
+        word: "いかす",
+        kanji: "生かす",
+        kana: "いかす",
+        meaning: "发挥、有效利用",
+        example_jp: "これまでの経験を生かす。",
+        example_cn: "发挥以往经验的作用。"
+    },
+    {
+        id: 722,
+        word: "やくだつ",
+        kanji: "役立つ",
+        kana: "やくだつ",
+        meaning: "有用、起作用",
+        example_jp: "この資料は調査に役立つ。",
+        example_cn: "这份资料对调查有帮助。"
+    },
+    {
+        id: 723,
+        word: "つながる",
+        kanji: "つながる",
+        kana: "つながる",
+        meaning: "导致、促成、联系起来",
+        example_jp: "改善が経費の削減につながる。",
+        example_cn: "改进有助于削减经费。"
+    },
+    {
+        id: 724,
+        word: "うながす",
+        kanji: "促す",
+        kana: "うながす",
+        meaning: "促使、敦促",
+        example_jp: "参加者の理解を促す。",
+        example_cn: "促进参加者的理解。"
+    },
+    {
+        id: 725,
+        word: "そくしん",
+        kanji: "促進",
+        kana: "そくしん",
+        meaning: "促进",
+        example_jp: "地域の交流を促進する。",
+        example_cn: "促进地区交流。"
+    },
+    {
+        id: 726,
+        word: "さまたげる",
+        kanji: "妨げる",
+        kana: "さまたげる",
+        meaning: "妨碍",
+        example_jp: "騒音が集中を妨げる。",
+        example_cn: "噪音妨碍集中注意力。"
+    },
+    {
+        id: 727,
+        word: "はばむ",
+        kanji: "阻む",
+        kana: "はばむ",
+        meaning: "阻挡、阻碍",
+        example_jp: "資金不足が開発を阻む。",
+        example_cn: "资金不足阻碍开发。"
+    },
+    {
+        id: 728,
+        word: "おさえる",
+        kanji: "抑える",
+        kana: "おさえる",
+        meaning: "控制、抑制",
+        example_jp: "費用をなるべく抑える。",
+        example_cn: "尽量控制费用。"
+    },
+    {
+        id: 729,
+        word: "ひかえる",
+        kanji: "控える",
+        kana: "ひかえる",
+        meaning: "节制、避免、即将面临",
+        example_jp: "外出を控えるようにする。",
+        example_cn: "尽量避免外出。"
+    },
+    {
+        id: 730,
+        word: "ふせぐ",
+        kanji: "防ぐ",
+        kana: "ふせぐ",
+        meaning: "预防、防止",
+        example_jp: "事故を未然に防ぐ。",
+        example_cn: "防患于未然。"
+    },
+    {
+        id: 731,
+        word: "そこなう",
+        kanji: "損なう",
+        kana: "そこなう",
+        meaning: "损害、损坏",
+        example_jp: "景観を損なう恐れがある。",
+        example_cn: "有损害景观的风险。"
+    },
+    {
+        id: 732,
+        word: "そんしつ",
+        kanji: "損失",
+        kana: "そんしつ",
+        meaning: "损失",
+        example_jp: "故障による損失が大きい。",
+        example_cn: "故障造成的损失很大。"
+    },
+    {
+        id: 733,
+        word: "もれる",
+        kanji: "漏れる",
+        kana: "もれる",
+        meaning: "泄漏、遗漏",
+        example_jp: "容器から水が漏れる。",
+        example_cn: "水从容器中漏出。"
+    },
+    {
+        id: 734,
+        word: "もらす",
+        kanji: "漏らす",
+        kana: "もらす",
+        meaning: "泄漏、遗漏",
+        example_jp: "個人情報を漏らすことはない。",
+        example_cn: "不会泄露个人信息。"
+    },
+    {
+        id: 735,
+        word: "りゅうしゅつ",
+        kanji: "流出",
+        kana: "りゅうしゅつ",
+        meaning: "流失、流出",
+        example_jp: "栄養素の流出を防ぐ。",
+        example_cn: "防止营养素流失。"
+    },
+    {
+        id: 736,
+        word: "ちくせき",
+        kanji: "蓄積",
+        kana: "ちくせき",
+        meaning: "积累、蓄积",
+        example_jp: "データを蓄積して分析する。",
+        example_cn: "积累数据并进行分析。"
+    },
+    {
+        id: 737,
+        word: "すいとる",
+        kanji: "吸い取る",
+        kana: "すいとる",
+        meaning: "吸取、吸走",
+        example_jp: "布で余分な水分を吸い取る。",
+        example_cn: "用布吸走多余水分。"
+    },
+    {
+        id: 738,
+        word: "しんとう",
+        kanji: "浸透",
+        kana: "しんとう",
+        meaning: "渗透、普及",
+        example_jp: "新しい考え方が社会に浸透する。",
+        example_cn: "新的观念逐渐深入社会。"
+    },
+    {
+        id: 739,
+        word: "とける",
+        kanji: "溶ける",
+        kana: "とける",
+        meaning: "溶解、融化",
+        example_jp: "砂糖が水に溶ける。",
+        example_cn: "砂糖溶于水。"
+    },
+    {
+        id: 740,
+        word: "とかす",
+        kanji: "溶かす",
+        kana: "とかす",
+        meaning: "使溶解、融化",
+        example_jp: "砂糖をお湯に溶かす。",
+        example_cn: "把砂糖溶于热水。"
+    },
+    {
+        id: 741,
+        word: "かたまる",
+        kanji: "固まる",
+        kana: "かたまる",
+        meaning: "凝固、固定、聚集",
+        example_jp: "冷えると材料が固まる。",
+        example_cn: "材料冷却后凝固。"
+    },
+    {
+        id: 742,
+        word: "かためる",
+        kanji: "固める",
+        kana: "かためる",
+        meaning: "使凝固、巩固、确定",
+        example_jp: "ゼリーを冷やして固める。",
+        example_cn: "将果冻冷却凝固。"
+    },
+    {
+        id: 743,
+        word: "まぜる",
+        kanji: "混ぜる",
+        kana: "まぜる",
+        meaning: "混合",
+        example_jp: "二種類の材料を混ぜる。",
+        example_cn: "混合两种材料。"
+    },
+    {
+        id: 744,
+        word: "うすめる",
+        kanji: "薄める",
+        kana: "うすめる",
+        meaning: "稀释",
+        example_jp: "原液を水で薄める。",
+        example_cn: "用水稀释原液。"
+    },
+    {
+        id: 745,
+        word: "のうど",
+        kanji: "濃度",
+        kana: "のうど",
+        meaning: "浓度",
+        example_jp: "溶液の濃度を一定にする。",
+        example_cn: "保持溶液浓度恒定。"
+    },
+    {
+        id: 746,
+        word: "ふくらむ",
+        kanji: "膨らむ",
+        kana: "ふくらむ",
+        meaning: "膨胀、鼓起",
+        example_jp: "温めると空気が膨らむ。",
+        example_cn: "加热后空气膨胀。"
+    },
+    {
+        id: 747,
+        word: "ちぢむ",
+        kanji: "縮む",
+        kana: "ちぢむ",
+        meaning: "缩小、收缩",
+        example_jp: "洗濯すると布が縮む。",
+        example_cn: "布料洗涤后缩水。"
+    },
+    {
+        id: 748,
+        word: "ちぢめる",
+        kanji: "縮める",
+        kana: "ちぢめる",
+        meaning: "缩短、缩小",
+        example_jp: "作業時間を縮める。",
+        example_cn: "缩短作业时间。"
+    },
+    {
+        id: 749,
+        word: "ゆるむ",
+        kanji: "緩む",
+        kana: "ゆるむ",
+        meaning: "松动、变松",
+        example_jp: "振動でねじが緩む。",
+        example_cn: "螺丝因振动而松动。"
+    },
+    {
+        id: 750,
+        word: "しめる",
+        kanji: "締める",
+        kana: "しめる",
+        meaning: "拧紧、系紧、结算",
+        example_jp: "ねじをしっかり締める。",
+        example_cn: "把螺丝拧紧。"
+    },
+    {
+        id: 751,
+        word: "ふさぐ",
+        kanji: "塞ぐ",
+        kana: "ふさぐ",
+        meaning: "堵住、挡住",
+        example_jp: "穴をテープで塞ぐ。",
+        example_cn: "用胶带堵住孔洞。"
+    },
+    {
+        id: 752,
+        word: "つまる",
+        kanji: "詰まる",
+        kana: "つまる",
+        meaning: "堵塞、卡住",
+        example_jp: "排水口にごみが詰まる。",
+        example_cn: "垃圾堵住排水口。"
+    },
+    {
+        id: 753,
+        word: "ずれる",
+        kanji: "ずれる",
+        kana: "ずれる",
+        meaning: "偏移、错位、推迟",
+        example_jp: "予定の時刻が少しずれることになった。",
+        example_cn: "预定时间将略有变动。"
+    },
+    {
+        id: 754,
+        word: "ずらす",
+        kanji: "ずらす",
+        kana: "ずらす",
+        meaning: "错开、移动",
+        example_jp: "昼休みの時間をずらす。",
+        example_cn: "错开午休时间。"
+    },
+    {
+        id: 755,
+        word: "かたむく",
+        kanji: "傾く",
+        kana: "かたむく",
+        meaning: "倾斜、倾向",
+        example_jp: "重さで棚が傾く。",
+        example_cn: "架子因重量而倾斜。"
+    },
+    {
+        id: 756,
+        word: "ささえる",
+        kanji: "支える",
+        kana: "ささえる",
+        meaning: "支撑、支持",
+        example_jp: "柱で建物を支える。",
+        example_cn: "用柱子支撑建筑。"
+    },
+    {
+        id: 757,
+        word: "たえる",
+        kanji: "耐える",
+        kana: "たえる",
+        meaning: "承受、忍耐",
+        example_jp: "大きな荷重に耐える構造だ。",
+        example_cn: "这是能承受较大载荷的结构。"
+    },
+    {
+        id: 758,
+        word: "もつ",
+        kanji: "持つ",
+        kana: "もつ",
+        meaning: "持续、耐用、持有",
+        example_jp: "この電池なら一日持つ。",
+        example_cn: "这种电池可以撑一天。"
+    },
+    {
+        id: 759,
+        word: "にぶい",
+        kanji: "鈍い",
+        kana: "にぶい",
+        meaning: "迟钝、不灵敏",
+        example_jp: "センサーの反応が鈍い。",
+        example_cn: "传感器反应迟钝。"
+    },
+    {
+        id: 760,
+        word: "いちじるしい",
+        kanji: "著しい",
+        kana: "いちじるしい",
+        meaning: "显著的、明显的",
+        example_jp: "技術の進歩が著しい。",
+        example_cn: "技术进步显著。"
+    },
+    {
+        id: 761,
+        word: "すすめる",
+        kanji: "進める",
+        kana: "すすめる",
+        meaning: "推进、开展",
+        example_jp: "予定通り作業を進める。",
+        example_cn: "按计划推进工作。"
+    },
+    {
+        id: 762,
+        word: "すすむ",
+        kanji: "進む",
+        kana: "すすむ",
+        meaning: "进展、前进",
+        example_jp: "作業は予定通り進む。",
+        example_cn: "工作按计划推进。"
+    },
+    {
+        id: 763,
+        word: "とどこおる",
+        kanji: "滞る",
+        kana: "とどこおる",
+        meaning: "停滞、拖延",
+        example_jp: "人手不足で作業が滞る。",
+        example_cn: "因人手不足工作停滞。"
+    },
+    {
+        id: 764,
+        word: "はかどる",
+        kanji: "はかどる",
+        kana: "はかどる",
+        meaning: "进展顺利",
+        example_jp: "新しい機械で作業がはかどる。",
+        example_cn: "使用新机器后工作进展顺利。"
+    },
+    {
+        id: 765,
+        word: "まにあう",
+        kanji: "間に合う",
+        kana: "まにあう",
+        meaning: "赶得上、来得及",
+        example_jp: "今からでも締め切りに間に合う。",
+        example_cn: "从现在开始也赶得上截止日期。"
+    },
+    {
+        id: 766,
+        word: "おいつく",
+        kanji: "追いつく",
+        kana: "おいつく",
+        meaning: "赶上、跟上",
+        example_jp: "需要の増加に供給が追いつくまで時間がかかる。",
+        example_cn: "供应跟上需求增长需要时间。"
+    },
+    {
+        id: 767,
+        word: "おいこす",
+        kanji: "追い越す",
+        kana: "おいこす",
+        meaning: "超过、超越",
+        example_jp: "前の車を追い越す。",
+        example_cn: "超过前面的车。"
+    },
+    {
+        id: 768,
+        word: "すませる",
+        kanji: "済ませる",
+        kana: "すませる",
+        meaning: "办完、完成",
+        example_jp: "受付を先に済ませる。",
+        example_cn: "先办完登记。"
+    },
+    {
+        id: 769,
+        word: "おえる",
+        kanji: "終える",
+        kana: "おえる",
+        meaning: "结束、完成",
+        example_jp: "午前中に作業を終える。",
+        example_cn: "上午完成工作。"
+    },
+    {
+        id: 770,
+        word: "しあげる",
+        kanji: "仕上げる",
+        kana: "しあげる",
+        meaning: "完成、做好最后加工",
+        example_jp: "今日中に原稿を仕上げる。",
+        example_cn: "今天之内完成讲稿。"
+    },
+    {
+        id: 771,
+        word: "ととのえる",
+        kanji: "整える",
+        kana: "ととのえる",
+        meaning: "整理、整备",
+        example_jp: "実験の環境を整える。",
+        example_cn: "布置好实验环境。"
+    },
+    {
+        id: 772,
+        word: "ととのう",
+        kanji: "整う",
+        kana: "ととのう",
+        meaning: "准备就绪、齐备",
+        example_jp: "準備が整うまで待つ。",
+        example_cn: "等到准备就绪。"
+    },
+    {
+        id: 773,
+        word: "かくほ",
+        kanji: "確保",
+        kana: "かくほ",
+        meaning: "确保、争取到",
+        example_jp: "必要な人員を確保する。",
+        example_cn: "确保所需人员。"
+    },
+    {
+        id: 774,
+        word: "いじ",
+        kanji: "維持",
+        kana: "いじ",
+        meaning: "维持",
+        example_jp: "現在の水準を維持する。",
+        example_cn: "维持现有水平。"
+    },
+    {
+        id: 775,
+        word: "こうじょう",
+        kanji: "向上",
+        kana: "こうじょう",
+        meaning: "提高",
+        example_jp: "作業の質を向上させる。",
+        example_cn: "提高工作质量。"
+    },
+    {
+        id: 776,
+        word: "かいぜん",
+        kanji: "改善",
+        kana: "かいぜん",
+        meaning: "改善",
+        example_jp: "使いにくい点を改善する。",
+        example_cn: "改善不方便使用的地方。"
+    },
+    {
+        id: 777,
+        word: "かいしょう",
+        kanji: "解消",
+        kana: "かいしょう",
+        meaning: "消除、解决",
+        example_jp: "人手不足を解消する。",
+        example_cn: "解决人手不足的问题。"
+    },
+    {
+        id: 778,
+        word: "こくふく",
+        kanji: "克服",
+        kana: "こくふく",
+        meaning: "克服",
+        example_jp: "技術的な課題を克服する。",
+        example_cn: "克服技术难题。"
+    },
+    {
+        id: 779,
+        word: "ていちゃく",
+        kanji: "定着",
+        kana: "ていちゃく",
+        meaning: "固定下来、扎根",
+        example_jp: "新しい習慣が定着する。",
+        example_cn: "新习惯逐渐形成。"
+    },
+    {
+        id: 780,
+        word: "ふきゅう",
+        kanji: "普及",
+        kana: "ふきゅう",
+        meaning: "普及",
+        example_jp: "新技術の普及が進む。",
+        example_cn: "新技术的普及正在推进。"
+    },
+    {
+        id: 781,
+        word: "どうにゅう",
+        kanji: "導入",
+        kana: "どうにゅう",
+        meaning: "引进、采用",
+        example_jp: "新しい仕組みを導入する。",
+        example_cn: "引入新机制。"
+    },
+    {
+        id: 782,
+        word: "じっし",
+        kanji: "実施",
+        kana: "じっし",
+        meaning: "实施",
+        example_jp: "来週調査を実施する。",
+        example_cn: "下周实施调查。"
+    },
+    {
+        id: 783,
+        word: "すいこう",
+        kanji: "遂行",
+        kana: "すいこう",
+        meaning: "执行、完成",
+        example_jp: "計画を着実に遂行する。",
+        example_cn: "稳步执行计划。"
+    },
+    {
+        id: 784,
+        word: "けいぞく",
+        kanji: "継続",
+        kana: "けいぞく",
+        meaning: "持续、继续",
+        example_jp: "来年も活動を継続する。",
+        example_cn: "明年也继续开展活动。"
+    },
+    {
+        id: 785,
+        word: "ちゅうだん",
+        kanji: "中断",
+        kana: "ちゅうだん",
+        meaning: "中断",
+        example_jp: "機械の故障で作業を中断した。",
+        example_cn: "因机器故障中断了工作。"
+    },
+    {
+        id: 786,
+        word: "さいかい",
+        kanji: "再開",
+        kana: "さいかい",
+        meaning: "重新开始、恢复",
+        example_jp: "午後から作業を再開する。",
+        example_cn: "从下午起恢复工作。"
+    },
+    {
+        id: 787,
+        word: "のばす",
+        kanji: "延ばす",
+        kana: "のばす",
+        meaning: "延长、推迟",
+        example_jp: "提出期限を一日延ばす。",
+        example_cn: "将提交期限延长一天。"
+    },
+    {
+        id: 788,
+        word: "のばす",
+        kanji: "伸ばす",
+        kana: "のばす",
+        meaning: "伸长、提高、发展",
+        example_jp: "売上をさらに伸ばす。",
+        example_cn: "进一步提高销售额。"
+    },
+    {
+        id: 789,
+        word: "くりあげる",
+        kanji: "繰り上げる",
+        kana: "くりあげる",
+        meaning: "提前",
+        example_jp: "開始時刻を一時間繰り上げる。",
+        example_cn: "将开始时间提前一小时。"
+    },
+    {
+        id: 790,
+        word: "くりさげる",
+        kanji: "繰り下げる",
+        kana: "くりさげる",
+        meaning: "推迟",
+        example_jp: "開始時刻を一時間繰り下げる。",
+        example_cn: "将开始时间推迟一小时。"
+    },
+    {
+        id: 791,
+        word: "へんこう",
+        kanji: "変更",
+        kana: "へんこう",
+        meaning: "变更",
+        example_jp: "集合場所を変更する。",
+        example_cn: "变更集合地点。"
+    },
+    {
+        id: 792,
+        word: "しゅうせい",
+        kanji: "修正",
+        kana: "しゅうせい",
+        meaning: "修正、修改",
+        example_jp: "資料の誤りを修正する。",
+        example_cn: "修改资料中的错误。"
+    },
+    {
+        id: 793,
+        word: "ていせい",
+        kanji: "訂正",
+        kana: "ていせい",
+        meaning: "订正、纠错",
+        example_jp: "誤った日付を訂正する。",
+        example_cn: "订正错误日期。"
+    },
+    {
+        id: 794,
+        word: "てっかい",
+        kanji: "撤回",
+        kana: "てっかい",
+        meaning: "撤回",
+        example_jp: "先ほどの提案を撤回する。",
+        example_cn: "撤回刚才的提案。"
+    },
+    {
+        id: 795,
+        word: "ほりゅう",
+        kanji: "保留",
+        kana: "ほりゅう",
+        meaning: "暂时保留、搁置",
+        example_jp: "結論は保留にする。",
+        example_cn: "暂时不作结论。"
+    },
+    {
+        id: 796,
+        word: "しょうりゃく",
+        kanji: "省略",
+        kana: "しょうりゃく",
+        meaning: "省略",
+        example_jp: "詳しい説明は省略する。",
+        example_cn: "省略详细说明。"
+    },
+    {
+        id: 797,
+        word: "とりまとめる",
+        kanji: "取りまとめる",
+        kana: "とりまとめる",
+        meaning: "汇总、整理汇集",
+        example_jp: "各班の意見を取りまとめる。",
+        example_cn: "汇总各组的意见。"
+    },
+    {
+        id: 798,
+        word: "あまる",
+        kanji: "余る",
+        kana: "あまる",
+        meaning: "剩余、多出来",
+        example_jp: "材料が少し余る。",
+        example_cn: "材料会剩下一点。"
+    },
+    {
+        id: 799,
+        word: "よゆう",
+        kanji: "余裕",
+        kana: "よゆう",
+        meaning: "余裕、富余",
+        example_jp: "時間に余裕を持って出かける。",
+        example_cn: "留出充足时间再出门。"
+    },
+    {
+        id: 800,
+        word: "ふそく",
+        kanji: "不足",
+        kana: "ふそく",
+        meaning: "不足、短缺",
+        example_jp: "会場の設備が不足している。",
+        example_cn: "会场设备不足。"
+    },
+
+];
+
+    </script>
 </head>
 <body>
 <div id="app">
@@ -110,9 +7337,28 @@
                 <option value="personal">🌟 随手记生词题库</option>
                 <option value="kanji">✍️ 汉字练习题库</option>
                 <option value="falseFriends">⚠️ 汉字陷阱 (同形异义)</option>
+                <option value="listening">🎧 N1 听力专项词库（800词）</option>
             </select>
         </div>
 
+        <div id="listening-tools" class="settings-box hidden" style="border-left-color:#3498db;background:#eef7ff;">
+            <strong style="color:#2980b9;">🎧 听力专项・快速筛查</strong>
+            <select id="listening-domain" style="margin:8px 0;">
+                <option value="1-800">全部领域（800词）</option>
+                <option value="1-100">01. 企业经营、职场、商务（100词）</option>
+                <option value="101-180">02. 科学、机械、技术、产品开发（80词）</option>
+                <option value="181-260">03. 农业、种植、食品加工（80词）</option>
+                <option value="261-320">04. 医疗、营养、健康（60词）</option>
+                <option value="321-400">05. 大学、教育、学术研究（80词）</option>
+                <option value="401-460">06. 环境、资源、能源（60词）</option>
+                <option value="461-520">07. 行政、社会、公共设施（60词）</option>
+                <option value="521-580">08. 艺术、文化、建筑、展览（60词）</option>
+                <option value="581-640">09. 日常事务、活动安排（60词）</option>
+                <option value="641-800">10. 跨题材常用动词、搭配与表达（160词）</option>
+            </select>
+            <p style="font-size:12px; color:#7f8c8d;">仅听发音，不显示词形或例句；可单独听例句。每词只判定一次，不插入重复题；记录照常保存。</p>
+            <button class="btn btn-primary" style="width:100%;margin:0;" onclick="startListeningScreen()">🎧 开始一轮听力筛查</button>
+        </div>
         <div class="settings-box" style="border-left-color: #2ecc71; background: #f0fdf4;">
             <strong style="color: #27ae60;">🎯 今日の学習目標（統合モード）</strong>
             <p style="font-size: 11px; color: #7f8c8d; margin: 5px 0 10px 0;">忘却曲線に基づき、復習が必要な単語を最優先で抽出し、残りの枠を新規単語で自動的に埋めます。</p>
@@ -142,6 +7388,7 @@
             <select id="prompt-type-select" onchange="localStorage.setItem('n1_prompt_type', this.value)" style="margin-top: 5px; margin-bottom: 10px;">
                 <option value="standard">漢字・標準表記 (默认)</option>
                 <option value="kana">ひらがな・発音 (防盲猜)</option>
+                <option value="audio">🎧 仅音频（不显示文字）</option>
             </select>
             <br>
             <strong style="color: #d35400;">🔄 出題順序：</strong>
@@ -243,6 +7490,7 @@
                 <span id="prompt-speak" class="speak-btn hidden" onclick="speakCurrentWord()" title="单词发音">🔊</span>
             </div>
             <div id="word-history-blocks"></div>
+            <button id="audio-example-btn" class="btn btn-secondary hidden" onclick="speakExample()">🔊 只听例句</button>
             <div id="answer-section" class="hidden" style="width: 100%;">
                 <hr style="border-top: 1px dashed #ecf0f1; margin: 15px 0;">
                 <div style="display: flex; justify-content: center; align-items: center; margin-bottom: 10px;">
@@ -357,12 +7605,31 @@
 
     function switchDictionary() {
         activeBankName = document.getElementById('dictionary-select').value;
+        updateListeningTools();
+        if (activeBankName === 'listening') {
+            document.getElementById('study-mode-select').value = 'jp2cn';
+            document.getElementById('prompt-type-select').value = 'audio';
+        } else {
+            document.getElementById('prompt-type-select').value = localStorage.getItem('n1_prompt_type') || 'standard';
+        }
         cleanUpDuplicateLogs(); 
         updateHistoryCalendar(); 
         updateDueCountDisplay();
     }
 
+    function updateListeningTools() {
+        document.getElementById('listening-tools').classList.toggle('hidden', activeBankName !== 'listening');
+    }
+
+    function startListeningScreen() {
+        if (activeBankName !== 'listening') return;
+        let [start, end] = document.getElementById('listening-domain').value.split('-').map(Number);
+        let words = listeningBank.filter(w => w.id >= start && w.id <= end);
+        sessionMode = 'screening'; initSession(words);
+    }
+
     function getCurrentBank() {
+        if (activeBankName === 'listening') return listeningBank;
         if (activeBankName === 'hiragana') return typeof hiraganaBank !== 'undefined' ? hiraganaBank : [];
         if (activeBankName === 'kundoku') return typeof kundokuBank !== 'undefined' ? kundokuBank : [];
         if (activeBankName === 'personal') return typeof personalBank !== 'undefined' ? personalBank : [];
@@ -375,6 +7642,7 @@
         if (activeBankName === 'personal') return 'vocab_logs_personal';
         if (activeBankName === 'kanji') return 'vocab_logs_kanji';
         if (activeBankName === 'falseFriends') return 'vocab_logs_falsefriends';
+        if (activeBankName === 'listening') return 'vocab_logs_listening';
         return activeBankName === 'hiragana' ? 'vocab_logs' : 'vocab_logs_kundoku'; 
     }
     
@@ -382,6 +7650,7 @@
         if (activeBankName === 'personal') return 'srs_data_personal';
         if (activeBankName === 'kanji') return 'srs_data_kanji';
         if (activeBankName === 'falseFriends') return 'srs_data_falsefriends';
+        if (activeBankName === 'listening') return 'srs_data_listening';
         return activeBankName === 'hiragana' ? 'srs_data' : 'srs_data_kundoku'; 
     }
 
@@ -515,11 +7784,13 @@
             personal: JSON.parse(localStorage.getItem('vocab_logs_personal') || '[]'),
             kanji: JSON.parse(localStorage.getItem('vocab_logs_kanji') || '[]'),
             falseFriends: JSON.parse(localStorage.getItem('vocab_logs_falsefriends') || '[]'),
+            listening: JSON.parse(localStorage.getItem('vocab_logs_listening') || '[]'),
             srs_hiragana: JSON.parse(localStorage.getItem('srs_data') || '{}'),
             srs_kundoku: JSON.parse(localStorage.getItem('srs_data_kundoku') || '{}'),
             srs_personal: JSON.parse(localStorage.getItem('srs_data_personal') || '{}'),
             srs_kanji: JSON.parse(localStorage.getItem('srs_data_kanji') || '{}'),
-            srs_falseFriends: JSON.parse(localStorage.getItem('srs_data_falsefriends') || '{}')
+            srs_falseFriends: JSON.parse(localStorage.getItem('srs_data_falsefriends') || '{}'),
+            srs_listening: JSON.parse(localStorage.getItem('srs_data_listening') || '{}')
         };
     }
 
@@ -549,6 +7820,8 @@
         if (data.srs_personal) localStorage.setItem('srs_data_personal', JSON.stringify(data.srs_personal));
         if (data.srs_kanji) localStorage.setItem('srs_data_kanji', JSON.stringify(data.srs_kanji));
         if (data.srs_falseFriends) localStorage.setItem('srs_data_falsefriends', JSON.stringify(data.srs_falseFriends));
+        if (data.listening) localStorage.setItem('vocab_logs_listening', JSON.stringify(data.listening));
+        if (data.srs_listening) localStorage.setItem('srs_data_listening', JSON.stringify(data.srs_listening));
         cleanUpDuplicateLogs(); updateHistoryCalendar(); updateDueCountDisplay();
     }
 
@@ -558,8 +7831,8 @@
         localStorage.setItem('cloud_bin_id', binId); localStorage.setItem('cloud_api_key', apiKey);
         let rawData = getCombinedLogs();
         let payloadData = {
-            h: minifyLogs(rawData.hiragana), k: minifyLogs(rawData.kundoku), p: minifyLogs(rawData.personal), kj: minifyLogs(rawData.kanji), ff: minifyLogs(rawData.falseFriends),
-            sh: minifySRS(rawData.srs_hiragana), sk: minifySRS(rawData.srs_kundoku), sp: minifySRS(rawData.srs_personal), skj: minifySRS(rawData.srs_kanji), sff: minifySRS(rawData.srs_falseFriends)
+            h: minifyLogs(rawData.hiragana), k: minifyLogs(rawData.kundoku), p: minifyLogs(rawData.personal), kj: minifyLogs(rawData.kanji), ff: minifyLogs(rawData.falseFriends), li: minifyLogs(rawData.listening),
+            sh: minifySRS(rawData.srs_hiragana), sk: minifySRS(rawData.srs_kundoku), sp: minifySRS(rawData.srs_personal), skj: minifySRS(rawData.srs_kanji), sff: minifySRS(rawData.srs_falseFriends), sli: minifySRS(rawData.srs_listening)
         };
         let compressedData = LZString.compressToBase64(JSON.stringify(payloadData)); let payload = { data: compressedData, compressed: true };
         let btn = document.getElementById('btn-upload'); btn.innerText = "上传中...";
@@ -590,7 +7863,10 @@
                     srs_kundoku: finalData.sk ? unminifySRS(finalData.sk) : (finalData.srs_kundoku || {}),
                     srs_personal: finalData.sp ? unminifySRS(finalData.sp) : (finalData.srs_personal || {}),
                     srs_kanji: finalData.skj ? unminifySRS(finalData.skj) : (finalData.srs_kanji || {}),
-                    srs_falseFriends: finalData.sff ? unminifySRS(finalData.sff) : (finalData.srs_falseFriends || {})
+                    srs_falseFriends: finalData.sff ? unminifySRS(finalData.sff) : (finalData.srs_falseFriends || {}),
+                    // 旧版云备份无听力数据时不覆盖本地新题库记录。
+                    listening: finalData.li !== undefined ? unminifyLogs(finalData.li) : finalData.listening,
+                    srs_listening: finalData.sli !== undefined ? unminifySRS(finalData.sli) : finalData.srs_listening
                 };
                 restoreCombinedLogs(restored); alert("🎉 同期成功！"); closeSyncModal();
             } else { let err = await response.json(); alert(`❌ Error: ${err.message}`); }
@@ -613,6 +7889,7 @@
         if (confirm("⚠️ 警告：全ての記録を消去しますか？")) {
             localStorage.removeItem('vocab_logs'); localStorage.removeItem('vocab_logs_kundoku'); localStorage.removeItem('vocab_logs_personal'); localStorage.removeItem('vocab_logs_kanji'); localStorage.removeItem('vocab_logs_falsefriends');
             localStorage.removeItem('srs_data'); localStorage.removeItem('srs_data_kundoku'); localStorage.removeItem('srs_data_personal'); localStorage.removeItem('srs_data_kanji'); localStorage.removeItem('srs_data_falsefriends');
+            localStorage.removeItem('vocab_logs_listening'); localStorage.removeItem('srs_data_listening');
             updateHistoryCalendar(); updateDueCountDisplay(); alert("🗑️ 消去しました！");
         }
     }
@@ -658,9 +7935,11 @@
         queue = finalWords; historyStack = []; firstImpressions = {}; currentIndex = 0; relearnSteps = {};
         currentStudyMode = document.getElementById('study-mode-select').value || 'jp2cn';
         currentRequiredSteps = parseInt(document.getElementById('relearn-steps-select').value) || 2;
-        currentPromptType = document.getElementById('prompt-type-select').value || 'standard'; 
+        currentPromptType = document.getElementById('prompt-type-select').value || 'standard';
+        if (sessionMode === 'screening') { currentStudyMode = 'jp2cn'; currentPromptType = 'audio'; } 
         clearSessionBackup(); hideAllViews(); document.getElementById('study-view').classList.remove('hidden');
         history.pushState({ isStudying: true }, '', '#study'); renderWord();
+        if (sessionMode === 'screening') saveSessionBackup();
     }
 
     function renderWord() {
@@ -677,8 +7956,10 @@
         let displayKanji = (word.kanji && word.kanji.trim() !== "") ? word.kanji : word.word;
         let displayKana = word.kana || word.word;
 
+        document.getElementById('audio-example-btn').classList.add('hidden');
         if (currentStudyMode === 'jp2cn') {
-            if (currentPromptType === 'kana') { pe.innerText = displayKana; aT.innerText = displayKanji; aT.style.display = 'block'; } 
+            if (currentPromptType === 'audio') { pe.innerText = '听音辨义'; aT.innerText = displayKanji; aT.style.display = 'block'; }
+            else if (currentPromptType === 'kana') { pe.innerText = displayKana; aT.innerText = displayKanji; aT.style.display = 'block'; } 
             else { pe.innerText = displayKanji; aT.style.display = 'none'; }
             
             mE.innerText = word.meaning; mE.style.display = 'block'; ps.classList.remove('hidden'); as.classList.add('hidden'); 
@@ -702,6 +7983,10 @@
                 exContainer.classList.remove('hidden'); 
                 exSecContainer.classList.add('hidden'); exPSpeak.classList.remove('hidden'); exSSpeak.classList.add('hidden');
             } else { exContainer.classList.add('hidden'); }
+            if (currentPromptType === 'audio') {
+                exContainer.classList.add('hidden');
+                if (word.example_jp) document.getElementById('audio-example-btn').classList.remove('hidden');
+            }
             speakCurrentWord(); 
             
         } else { 
@@ -723,7 +8008,8 @@
     }
 
     function showAnswer() {
-        triggerVibration('heavy'); document.getElementById('answer-section').classList.remove('hidden'); 
+        triggerVibration('heavy'); document.getElementById('answer-section').classList.remove('hidden');
+        document.getElementById('audio-example-btn').classList.add('hidden'); 
         
         // 🌟 点击解答后：恢复原始未打码的例句
         let exPrimary = document.getElementById('ex-primary');
@@ -742,6 +8028,7 @@
         if (isFirstAppearance) firstImpressions[word.id] = status;
         let previousStep = relearnSteps[word.id]; historyStack.push({ index: currentIndex, status: status, isFirst: isFirstAppearance, prevStep: previousStep });
         
+        if (sessionMode === 'screening') { currentIndex++; saveSessionBackup(); renderWord(); return; }
         if (status === 'forgotten') { relearnSteps[word.id] = Math.max(0, (previousStep || 0) - 1); queue.splice(currentIndex + 4, 0, word); } 
         else if (status === 'known') {
             if (!isFirstAppearance) { 
@@ -756,7 +8043,7 @@
     function goBack() {
         if (historyStack.length === 0) return; 
         let lastAction = historyStack.pop(); let targetIndex = lastAction.index; let targetWord = queue[targetIndex];
-        let wasInjected = (lastAction.status === 'forgotten' || (lastAction.status === 'known' && !lastAction.isFirst && (lastAction.prevStep || 0) < currentRequiredSteps - 1));
+        let wasInjected = sessionMode !== 'screening' && (lastAction.status === 'forgotten' || (lastAction.status === 'known' && !lastAction.isFirst && (lastAction.prevStep || 0) < currentRequiredSteps - 1));
         if (wasInjected) { for (let i = queue.length - 1; i > targetIndex; i--) { if (queue[i].id === targetWord.id) { queue.splice(i, 1); break; } } }
         if (lastAction.isFirst) delete firstImpressions[targetWord.id];
         if (lastAction.prevStep === undefined) delete relearnSteps[targetWord.id]; else relearnSteps[targetWord.id] = lastAction.prevStep;
@@ -825,7 +8112,7 @@
     function closeWordDetail() { document.getElementById('word-detail-modal').classList.add('hidden'); }
 
     (function autoFixCorruptedDates() {
-        ['srs_data', 'srs_data_kundoku', 'srs_data_personal', 'srs_data_kanji', 'srs_data_falsefriends'].forEach(key => {
+        ['srs_data', 'srs_data_kundoku', 'srs_data_personal', 'srs_data_kanji', 'srs_data_falsefriends', 'srs_data_listening'].forEach(key => {
             let bank = JSON.parse(localStorage.getItem(key) || '{}'); let fixed = false;
             for (let id in bank) { if (bank[id].i > 180) { bank[id].i = 180; let nd = new Date(); nd.setDate(nd.getDate() + 180); bank[id].d = nd.toISOString().split('T')[0]; fixed = true; } }
             if (fixed) localStorage.setItem(key, JSON.stringify(bank));
@@ -844,7 +8131,7 @@
             setTimeout(() => {
                 if (confirm("中断された学習セッションがあります。続きから再開しますか？\n（キャンセルすると破棄されます）")) {
                     let backup = JSON.parse(backupStr); queue = backup.queue; historyStack = backup.historyStack; firstImpressions = backup.firstImpressions; currentIndex = backup.currentIndex; relearnSteps = backup.relearnSteps || {}; currentStudyMode = backup.currentStudyMode; sessionMode = backup.sessionMode || 'normal'; currentRequiredSteps = backup.currentRequiredSteps || parseInt(document.getElementById('relearn-steps-select').value) || 2; currentPromptType = backup.currentPromptType || 'standard';
-                    if (backup.activeBankName) { activeBankName = backup.activeBankName; document.getElementById('dictionary-select').value = activeBankName; }
+                    if (backup.activeBankName) { activeBankName = backup.activeBankName; document.getElementById('dictionary-select').value = activeBankName; updateListeningTools(); if (activeBankName === 'listening') document.getElementById('prompt-type-select').value = currentPromptType; }
                     hideAllViews(); document.getElementById('study-view').classList.remove('hidden'); history.pushState({ isStudying: true }, '', '#study'); renderWord();
                 } else { clearSessionBackup(); }
             }, 300);
